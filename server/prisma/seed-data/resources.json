@@ -1,0 +1,58 @@
+[
+  {
+    "id": "res_chn_a",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "name": "Studio Floor A",
+    "type": "STUDIO"
+  },
+  {
+    "id": "res_chn_b",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "name": "Studio Floor B",
+    "type": "STUDIO"
+  },
+  {
+    "id": "res_chn_drone",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "name": "DJI Mavic 3 Pro",
+    "type": "EQUIPMENT"
+  },
+  {
+    "id": "res_cbe_a",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "name": "Main Studio",
+    "type": "STUDIO"
+  },
+  {
+    "id": "res_cbe_van",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "name": "Crew Van",
+    "type": "VEHICLE"
+  },
+  {
+    "id": "res_mdu_a",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "name": "Studio Room",
+    "type": "STUDIO"
+  },
+  {
+    "id": "res_blr_a",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "name": "Cyclorama Studio",
+    "type": "STUDIO"
+  },
+  {
+    "id": "res_blr_light",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "name": "Profoto lighting kit",
+    "type": "EQUIPMENT"
+  }
+]

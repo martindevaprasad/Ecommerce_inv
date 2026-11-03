@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import clsx from "clsx";
+import { IconSettings } from "@tabler/icons-react";
+import { api } from "@/lib/api";
+import { useAction } from "@/lib/hooks";
+import { useOrg } from "@/lib/session";
+import { dateTime } from "@/lib/format";
+import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows } from "@/components/ui";
+
+const COLORS = ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
+
+export default function Settings() {
+  const { organization: org } = useOrg();
+  const [f, setF] = useState({ name: org.name, businessType: org.businessType, email: org.email ?? "", phone: org.phone ?? "", brandColor: org.brandColor });
+  const save = useAction(() => api.patch("/organizations/current", f), { success: "Settings saved", invalidate: [["org"], ["me"]] });
+  const audit = useQuery({ queryKey: ["audit"], queryFn: () => api.get<{ data: { id: string; actorName: string; action: string; entity: string; createdAt: string }[] }>("/audit").then((r) => r.data) });
+
+  return (
+    <div className="mx-auto max-w-4xl">
+      <PageHeader icon={<IconSettings />} title="Settings" description="Organization profile, branding and security log" />
+      <div className="space-y-6">
+        <Card title="Organization profile" action={<Badge tone="brand">{org.plan} plan</Badge>}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Name"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
+            <Field label="Business type"><Input value={f.businessType} onChange={(e) => setF({ ...f, businessType: e.target.value })} /></Field>
+            <Field label="Email"><Input value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
+            <Field label="Phone"><Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
+            <Field label="Workspace URL" hint="Contact support to change"><Input value={`/o/${org.slug}`} disabled /></Field>
+            <Field label="Currency · Time zone"><Input value={`${org.currency} · ${org.timezone}`} disabled /></Field>
+            <Field label="Brand colour" className="sm:col-span-2">
+              <div className="flex gap-2">
+                {COLORS.map((c) => (
+                  <button key={c} type="button" onClick={() => setF({ ...f, brandColor: c })} className={clsx("h-8 w-8 rounded-full ring-offset-2", f.brandColor === c && "ring-2 ring-ink-900")} style={{ background: c }} aria-label={c} />
+                ))}
+              </div>
+            </Field>
+          </div>
+          <div className="mt-5 flex justify-end"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></div>
+        </Card>
+
+        <Card title="Audit log" description="Security-relevant actions in this organization" bodyClassName="p-0">
+          {audit.isLoading ? <SkeletonRows rows={6} /> : (
+            <ul className="max-h-[420px] divide-y divide-ink-100 overflow-y-auto scrollbar-thin">
+              {audit.data?.map((a) => (
+                <li key={a.id} className="flex items-center gap-3 px-5 py-2.5 text-sm">
+                  <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs text-ink-700">{a.action}</code>
+                  <span className="flex-1 text-ink-600">{a.actorName}</span>
+                  <span className="text-xs text-ink-400">{dateTime(a.createdAt)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}

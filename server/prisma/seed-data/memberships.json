@@ -1,0 +1,140 @@
+[
+  {
+    "id": "mem_arjun",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_arjun",
+    "role": "OWNER",
+    "title": "Founder & Lead Photographer",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_priya",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_priya",
+    "role": "BRANCH_MANAGER",
+    "title": "Chennai Branch Manager",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_chn"
+    ]
+  },
+  {
+    "id": "mem_karthik",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_karthik",
+    "role": "SALES_MANAGER",
+    "title": "Head of Sales",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_divya",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_divya",
+    "role": "SALES_EXECUTIVE",
+    "title": "Sales Executive",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_cbe"
+    ]
+  },
+  {
+    "id": "mem_vikram",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_vikram",
+    "role": "PHOTOGRAPHER",
+    "title": "Senior Photographer",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_cbe"
+    ]
+  },
+  {
+    "id": "mem_sneha",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_sneha",
+    "role": "PHOTOGRAPHER",
+    "title": "Candid Photographer",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_chn"
+    ]
+  },
+  {
+    "id": "mem_lokesh",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_lokesh",
+    "role": "PHOTOGRAPHER",
+    "title": "Cinematographer",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_mdu"
+    ]
+  },
+  {
+    "id": "mem_rahul",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_rahul",
+    "role": "EDITOR",
+    "title": "Lead Editor",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_meena",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_meena",
+    "role": "ACCOUNTANT",
+    "title": "Accounts",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_anitha",
+    "organizationId": "org_lenscraft",
+    "userId": "usr_anitha",
+    "role": "COORDINATOR",
+    "title": "Studio Coordinator",
+    "branchScope": "SELECTED",
+    "branches": [
+      "br_chn"
+    ]
+  },
+  {
+    "id": "mem_arjun_px",
+    "organizationId": "org_pixelstory",
+    "userId": "usr_arjun",
+    "role": "ADMIN",
+    "title": "Consulting Partner",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_neha",
+    "organizationId": "org_pixelstory",
+    "userId": "usr_neha",
+    "role": "OWNER",
+    "title": "Founder",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_ravi",
+    "organizationId": "org_pixelstory",
+    "userId": "usr_ravi",
+    "role": "PHOTOGRAPHER",
+    "title": "Studio Photographer",
+    "branchScope": "ALL",
+    "branches": []
+  },
+  {
+    "id": "mem_asha",
+    "organizationId": "org_pixelstory",
+    "userId": "usr_asha",
+    "role": "SALES_EXECUTIVE",
+    "title": "Client Relations",
+    "branchScope": "ALL",
+    "branches": []
+  }
+]

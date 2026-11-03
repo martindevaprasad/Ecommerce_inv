@@ -1,0 +1,79 @@
+import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import clsx from "clsx";
+import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+
+export function Field({ label, error, hint, children, className, required }: { label?: string; error?: string; hint?: string; children: ReactNode; className?: string; required?: boolean }) {
+  return (
+    <div className={className}>
+      {label && (
+        <label className="label">
+          {label}
+          {required && <span className="ml-0.5 text-rose-500">*</span>}
+        </label>
+      )}
+      {children}
+      {error ? <p className="mt-1.5 text-xs font-medium text-rose-600">{error}</p> : hint ? <p className="mt-1.5 text-xs text-ink-500">{hint}</p> : null}
+    </div>
+  );
+}
+
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input({ className, invalid, ...rest }, ref) {
+  return <input ref={ref} className={clsx("input", invalid && "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15", className)} {...rest} />;
+});
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
+  return <textarea ref={ref} className={clsx("input min-h-[88px] resize-y", className)} {...rest} />;
+});
+
+export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
+  return (
+    <div className="relative">
+      <select ref={ref} className={clsx("input cursor-pointer appearance-none pr-9", className)} {...rest}>
+        {children}
+      </select>
+      <IconChevronDown size={15} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+    </div>
+  );
+});
+
+/** Pill search field. */
+export function SearchInput({ value, onChange, placeholder = "Search…", className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
+  return (
+    <div className={clsx("relative", className)}>
+      <IconSearch size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+      <input className="input rounded-full pl-10 pr-9" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      {value && (
+        <button type="button" onClick={() => onChange("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700" aria-label="Clear">
+          <IconX size={13} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Pill segmented control — the standard filter pattern across list pages. */
+export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; count?: number }[]; className?: string }) {
+  return (
+    <div className={clsx("inline-flex h-10 items-center gap-0.5 rounded-full border border-ink-200/80 bg-ink-100/70 p-1", className)}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          onClick={() => onChange(o.value)}
+          className={clsx(
+            "flex h-full items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-all",
+            value === o.value ? "bg-surface text-ink-900 shadow-[0_1px_3px_rgb(0_0_0/0.08)] dark:bg-white/10" : "text-ink-500 hover:text-ink-800",
+          )}
+        >
+          {o.label}
+          {o.count != null && <span className={clsx("min-w-[20px] rounded-full px-1.5 text-center text-[10.5px] tabular-nums", value === o.value ? "bg-ink-900 text-ink-50" : "bg-ink-200/70 text-ink-500")}>{o.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Horizontal bar of filters + actions above a data table. */
+export function Toolbar({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={clsx("mb-4 flex flex-wrap items-center gap-2", className)}>{children}</div>;
+}

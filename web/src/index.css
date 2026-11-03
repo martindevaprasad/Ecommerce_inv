@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────
+   RGB channels so Tailwind opacity modifiers work (bg-ink-900/40). */
+@layer base {
+  :root {
+    --canvas: 245 244 248;
+    --surface: 255 255 255;
+    --glass: 255 255 255;
+    --glass-alpha: 0.8;
+    --glass-border: 255 255 255;
+    --glass-border-alpha: 0.85;
+
+    --ink-50: 248 248 251;
+    --ink-100: 241 240 246;
+    --ink-200: 229 228 236;
+    --ink-300: 208 207 218;
+    --ink-400: 152 151 166;
+    --ink-500: 112 111 126;
+    --ink-600: 82 81 96;
+    --ink-700: 58 57 70;
+    --ink-800: 36 35 46;
+    --ink-900: 18 18 26;
+    --ink-950: 8 8 12;
+
+    /* brand-* resolve to the light or dark variant applyBrand() writes */
+    --brand-50: var(--brand-50-l, 243 242 255);
+    --brand-100: var(--brand-100-l, 232 230 255);
+    --brand-200: var(--brand-200-l, 209 205 255);
+    --brand-300: var(--brand-300-l, 170 164 252);
+    --brand-500: var(--brand-500-l, 99 91 245);
+    --brand-600: var(--brand-600-l, 79 70 229);
+    --brand-700: var(--brand-700-l, 63 55 190);
+
+    --shadow-soft: 0 1px 2px rgb(20 18 50 / 0.04), 0 10px 30px -14px rgb(20 18 50 / 0.12);
+    color-scheme: light;
+  }
+
+  .dark {
+    --canvas: 9 9 11;
+    --surface: 22 22 27;
+    --glass: 255 255 255;
+    --glass-alpha: 0.04;
+    --glass-border: 255 255 255;
+    --glass-border-alpha: 0.075;
+
+    --ink-50: 18 18 22;
+    --ink-100: 30 30 36;
+    --ink-200: 44 44 52;
+    --ink-300: 66 66 76;
+    --ink-400: 112 112 124;
+    --ink-500: 150 150 162;
+    --ink-600: 182 182 192;
+    --ink-700: 208 208 216;
+    --ink-800: 228 228 234;
+    --ink-900: 245 245 248;
+    --ink-950: 252 252 253;
+
+    --brand-50: var(--brand-50-d, 28 26 56);
+    --brand-100: var(--brand-100-d, 40 36 86);
+    --brand-200: var(--brand-200-d, 66 60 140);
+    --brand-300: var(--brand-300-d, 96 88 190);
+    --brand-500: var(--brand-500-d, 139 132 255);
+    --brand-600: var(--brand-600-d, 120 112 250);
+    --brand-700: var(--brand-700-d, 190 186 255);
+
+    --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 40px -20px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  /* Soft gradient-mesh canvas. Painted on a fixed, GPU-composited layer —
+     not `background-attachment: fixed`, which forces a full repaint on every
+     scroll frame and makes the app feel stuck. */
+  body {
+    @apply min-h-screen font-sans text-[13.5px] leading-[1.5] text-ink-800;
+    background-color: rgb(var(--canvas));
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateZ(0);
+    background-image:
+      radial-gradient(60rem 40rem at -10% -10%, rgb(255 214 190 / 0.55), transparent 60%),
+      radial-gradient(50rem 36rem at 110% -5%, rgb(205 196 255 / 0.55), transparent 60%),
+      radial-gradient(55rem 40rem at 105% 110%, rgb(255 196 220 / 0.45), transparent 60%),
+      radial-gradient(45rem 30rem at -5% 105%, rgb(190 228 255 / 0.4), transparent 60%);
+  }
+  .dark body::before {
+    background-image:
+      radial-gradient(55rem 35rem at 0% -10%, rgb(110 90 255 / 0.16), transparent 60%),
+      radial-gradient(45rem 30rem at 105% 0%, rgb(236 72 153 / 0.08), transparent 60%),
+      radial-gradient(50rem 35rem at 100% 110%, rgb(163 230 53 / 0.06), transparent 60%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-[-0.02em] text-ink-900;
+  }
+  ::selection {
+    @apply bg-brand-500/25;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-canvas;
+  }
+  td, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+}
+
+@layer components {
+  /* Translucent panel — the base surface for every card. No backdrop blur
+     here: dozens of live blurs make scrolling janky. Blur is reserved for a
+     few floating layers (.glass-blur). */
+  .card {
+    @apply rounded-[22px];
+    background-color: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+    box-shadow: var(--shadow-soft);
+  }
+  .card-solid {
+    @apply rounded-[22px] border border-ink-200/70 bg-surface;
+    box-shadow: var(--shadow-soft);
+  }
+  .glass {
+    background-color: rgb(var(--glass) / var(--glass-alpha));
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  }
+  .glass-blur {
+    @apply backdrop-blur-xl;
+    background-color: rgb(var(--surface) / 0.78);
+    border: 1px solid rgb(var(--glass-border) / var(--glass-border-alpha));
+  }
+
+  .input {
+    @apply block h-10 w-full rounded-xl border border-ink-200 bg-surface/90 px-3.5 text-[13.5px] text-ink-900 placeholder:text-ink-400
+      transition hover:border-ink-300 focus:border-brand-500 focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  textarea.input {
+    @apply h-auto py-2.5;
+  }
+  .label {
+    @apply mb-1.5 block text-[12.5px] font-medium text-ink-600;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-ink-400;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded-md border border-ink-200 bg-surface px-1 font-sans text-[10.5px] font-medium text-ink-500;
+  }
+  .pill {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-full border border-ink-200 bg-surface/80 px-3 text-[12.5px] font-medium text-ink-700;
+  }
+
+  /* Tables: airy rows, quiet header, rounded hover highlight. */
+  /* Cells never wrap — long values stay on one line and the table scrolls
+     horizontally inside its card instead of growing tall, broken rows. */
+  .table-head {
+    @apply h-11 whitespace-nowrap border-b border-ink-200/70 px-4 text-left text-[12px] font-medium text-ink-400;
+  }
+  .table-cell {
+    @apply h-[60px] whitespace-nowrap border-b border-ink-100 px-4 align-middle transition-colors;
+  }
+  .table-head:first-child,
+  .table-cell:first-child {
+    @apply pl-6;
+  }
+  .table-head:last-child,
+  .table-cell:last-child {
+    @apply pr-6;
+  }
+  tbody tr:last-child > .table-cell {
+    @apply border-b-0;
+  }
+  tbody tr:hover > .table-cell {
+    background-color: rgb(var(--ink-100) / 0.65);
+    border-color: transparent;
+  }
+  tbody tr:hover > .table-cell:first-child {
+    @apply rounded-l-2xl;
+  }
+  tbody tr:hover > .table-cell:last-child {
+    @apply rounded-r-2xl;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--ink-300)) transparent;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgb(var(--ink-200) / 0.5) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--ink-200) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .bg-hatch {
+    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.55) 0 2px, transparent 2px 8px);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-br from-ink-900 to-ink-500 bg-clip-text text-transparent;
+  }
+}
+
+/* ─── Dark-mode compatibility for fixed palette tints ──────────────────────
+   Pages use light tints (bg-amber-50, text-emerald-700…) for status; in dark
+   mode re-map them to translucent fills and lighter text so nothing glares. */
+.dark .bg-white { background-color: rgb(var(--surface)); }
+.dark .bg-white\/80 { background-color: rgb(var(--surface) / 0.8); }
+.dark .ring-white { --tw-ring-color: rgb(var(--surface)); }
+
+.dark .bg-emerald-50, .dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.12); }
+.dark .bg-amber-50, .dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.12); }
+.dark .bg-rose-50, .dark .bg-rose-100 { background-color: rgb(244 63 94 / 0.12); }
+.dark .bg-sky-50, .dark .bg-sky-100 { background-color: rgb(14 165 233 / 0.12); }
+.dark .bg-cyan-50, .dark .bg-cyan-100 { background-color: rgb(6 182 212 / 0.12); }
+.dark .bg-pink-50, .dark .bg-pink-100 { background-color: rgb(236 72 153 / 0.12); }
+.dark .bg-lime-50, .dark .bg-lime-100 { background-color: rgb(163 230 53 / 0.12); }
+.dark .bg-violet-50, .dark .bg-violet-100, .dark .bg-fuchsia-100 { background-color: rgb(167 139 250 / 0.14); }
+
+.dark .text-emerald-600, .dark .text-emerald-700, .dark .text-emerald-800 { color: rgb(110 231 183); }
+.dark .text-amber-600, .dark .text-amber-700, .dark .text-amber-800, .dark .text-amber-900 { color: rgb(252 211 77); }
+.dark .text-rose-600, .dark .text-rose-700 { color: rgb(253 164 175); }
+.dark .text-sky-600, .dark .text-sky-700, .dark .text-sky-800 { color: rgb(125 211 252); }
+.dark .text-cyan-700, .dark .text-cyan-800 { color: rgb(103 232 249); }
+.dark .text-pink-700, .dark .text-pink-800 { color: rgb(249 168 212); }
+.dark .text-lime-700 { color: rgb(190 242 100); }
+.dark .text-violet-700, .dark .text-fuchsia-700 { color: rgb(196 181 253); }
+
+.dark .border-emerald-200 { border-color: rgb(16 185 129 / 0.3); }
+.dark .border-amber-200 { border-color: rgb(245 158 11 / 0.3); }
+.dark .border-rose-200 { border-color: rgb(244 63 94 / 0.3); }
+.dark .ring-emerald-200 { --tw-ring-color: rgb(16 185 129 / 0.3); }
+.dark .ring-amber-200 { --tw-ring-color: rgb(245 158 11 / 0.3); }
+.dark .ring-rose-200 { --tw-ring-color: rgb(244 63 94 / 0.3); }
+.dark .ring-sky-200 { --tw-ring-color: rgb(14 165 233 / 0.3); }
+.dark .ring-cyan-200 { --tw-ring-color: rgb(6 182 212 / 0.3); }
+.dark .ring-pink-200 { --tw-ring-color: rgb(236 72 153 / 0.3); }

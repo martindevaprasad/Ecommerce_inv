@@ -1,0 +1,166 @@
+[
+  {
+    "id": "pkg_ess",
+    "organizationId": "org_lenscraft",
+    "name": "Essential",
+    "description": "One photographer, 6 hours, 300 edited photographs",
+    "price": 15000,
+    "hours": 6,
+    "photographers": 1,
+    "deliverables": 300,
+    "advancePercent": 30,
+    "featured": false,
+    "items": [
+      [
+        "svc_wed",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_prem",
+    "organizationId": "org_lenscraft",
+    "name": "Premium",
+    "description": "Two photographers, candid + traditional, online gallery",
+    "price": 35000,
+    "hours": 10,
+    "photographers": 2,
+    "deliverables": 600,
+    "advancePercent": 30,
+    "featured": true,
+    "items": [
+      [
+        "svc_wed",
+        1
+      ],
+      [
+        "svc_cand",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_comp",
+    "organizationId": "org_lenscraft",
+    "name": "Wedding Complete",
+    "description": "Multi-event coverage, cinematography, drone and premium album",
+    "price": 85000,
+    "hours": 24,
+    "photographers": 3,
+    "deliverables": 1500,
+    "advancePercent": 40,
+    "featured": true,
+    "items": [
+      [
+        "svc_wed",
+        2
+      ],
+      [
+        "svc_cand",
+        2
+      ],
+      [
+        "svc_cine",
+        1
+      ],
+      [
+        "svc_drone",
+        1
+      ],
+      [
+        "svc_album",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_prewed",
+    "organizationId": "org_lenscraft",
+    "name": "Pre-wedding Story",
+    "description": "Half-day outdoor shoot with 2 looks",
+    "price": 30000,
+    "hours": 5,
+    "photographers": 1,
+    "deliverables": 120,
+    "advancePercent": 50,
+    "featured": false,
+    "items": [
+      [
+        "svc_prew",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_little",
+    "organizationId": "org_lenscraft",
+    "name": "Little Moments",
+    "description": "Maternity or newborn studio session",
+    "price": 12000,
+    "hours": 3,
+    "photographers": 1,
+    "deliverables": 60,
+    "advancePercent": 50,
+    "featured": false,
+    "items": [
+      [
+        "svc_new",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_px_port",
+    "organizationId": "org_pixelstory",
+    "name": "Portrait Hour",
+    "description": "1 hour studio session, 20 retouched images",
+    "price": 6000,
+    "hours": 1,
+    "photographers": 1,
+    "deliverables": 20,
+    "advancePercent": 100,
+    "featured": true,
+    "items": [
+      [
+        "svc_px_port",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "pkg_px_team",
+    "organizationId": "org_pixelstory",
+    "name": "Team Headshots (25)",
+    "description": "On-site headshots for up to 25 people",
+    "price": 32000,
+    "hours": 4,
+    "photographers": 1,
+    "deliverables": 25,
+    "advancePercent": 50,
+    "featured": false,
+    "items": [
+      [
+        "svc_px_head",
+        25
+      ]
+    ]
+  },
+  {
+    "id": "pkg_px_cat",
+    "organizationId": "org_pixelstory",
+    "name": "Catalogue Batch (50)",
+    "description": "50 SKU white-background product images",
+    "price": 38000,
+    "hours": 8,
+    "photographers": 1,
+    "deliverables": 50,
+    "advancePercent": 50,
+    "featured": false,
+    "items": [
+      [
+        "svc_px_prod",
+        50
+      ]
+    ]
+  }
+]

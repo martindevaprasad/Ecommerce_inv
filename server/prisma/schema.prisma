@@ -1,0 +1,541 @@
+// ShutterDesk — photography CRM data model.
+//
+// Runs on Neon PostgreSQL in development and on Vercel. Variable names match
+// what `neon deploy` writes to .env.local and the Neon–Vercel integration sets:
+// DATABASE_URL          — pooled connection used by the app at runtime.
+// DATABASE_URL_UNPOOLED — direct connection used by `prisma migrate`.
+// Status-like columns are strings; allowed values live in src/shared/domain.ts.
+// Money is stored as whole currency units (Int).
+//
+// Tenant isolation: every business table carries organizationId, and every
+// query in src/modules goes through the request's resolved tenant context.
+
+generator client {
+  provider      = "prisma-client-js"
+  // rhel-openssl-3.0.x is the Vercel serverless runtime.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// ─── Identity ────────────────────────────────────────────────────────────────
+
+model User {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  phone        String?
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ─── Tenancy ─────────────────────────────────────────────────────────────────
+
+model Organization {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  businessType String
+  email        String?
+  phone        String?
+  country      String   @default("India")
+  currency     String   @default("INR")
+  timezone     String   @default("Asia/Kolkata")
+  plan         String   @default("TRIAL")
+  brandColor   String   @default("#6d28d9")
+  // Comma-separated onboarding steps already completed.
+  onboarding   String   @default("")
+  createdAt    DateTime @default(now())
+
+  branches     Branch[]
+  memberships  Membership[]
+  customers    Customer[]
+  leads        Lead[]
+  services     Service[]
+  packages     Package[]
+  bookings     Booking[]
+  invoices     Invoice[]
+  payments     Payment[]
+  expenses     Expense[]
+  tasks        Task[]
+  galleries    Gallery[]
+  resources    Resource[]
+  quotations   Quotation[]
+  auditLogs    AuditLog[]
+}
+
+model Branch {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  code           String
+  city           String
+  state          String?
+  address        String?
+  phone          String?
+  isPrimary      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  memberships BranchMembership[]
+  customers   Customer[]
+  leads       Lead[]
+  bookings    Booking[]
+  resources   Resource[]
+  expenses    Expense[]
+  tasks       Task[]
+
+  @@unique([organizationId, code])
+  @@index([organizationId])
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Role preset key, see ROLE_PERMISSIONS in src/shared/permissions.ts
+  role           String
+  title          String?
+  // ALL = every branch, SELECTED = only rows in BranchMembership
+  branchScope    String       @default("ALL")
+  status         String       @default("ACTIVE")
+  createdAt      DateTime     @default(now())
+
+  branches        BranchMembership[]
+  assignedLeads   Lead[]
+  assignments     BookingAssignment[]
+  tasks           Task[]
+  leadActivities  LeadActivity[]
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model BranchMembership {
+  id           String     @id @default(cuid())
+  membershipId String
+  membership   Membership @relation(fields: [membershipId], references: [id], onDelete: Cascade)
+  branchId     String
+  branch       Branch     @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([membershipId, branchId])
+}
+
+// ─── CRM ─────────────────────────────────────────────────────────────────────
+
+model Customer {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String?
+  branch         Branch?      @relation(fields: [branchId], references: [id])
+  name           String
+  email          String?
+  phone          String?
+  city           String?
+  type           String       @default("INDIVIDUAL")
+  source         String?
+  tags           String       @default("")
+  notes          String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  leads      Lead[]
+  bookings   Booking[]
+  invoices   Invoice[]
+  payments   Payment[]
+  galleries  Gallery[]
+  quotations Quotation[]
+
+  @@index([organizationId, createdAt])
+  @@index([organizationId, email])
+  @@index([organizationId, phone])
+}
+
+model Lead {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String
+  branch         Branch       @relation(fields: [branchId], references: [id])
+  customerId     String?
+  customer       Customer?    @relation(fields: [customerId], references: [id])
+  name           String
+  email          String?
+  phone          String?
+  source         String
+  eventType      String
+  eventDate      DateTime?
+  location       String?
+  budget         Int?
+  status         String       @default("NEW")
+  priority       String       @default("MEDIUM")
+  assignedToId   String?
+  assignedTo     Membership?  @relation(fields: [assignedToId], references: [id])
+  nextFollowUp   DateTime?
+  lostReason     String?
+  notes          String?
+  bookingId      String?      @unique
+  booking        Booking?     @relation(fields: [bookingId], references: [id])
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  activities LeadActivity[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, branchId])
+}
+
+model LeadActivity {
+  id             String      @id @default(cuid())
+  organizationId String
+  leadId         String
+  lead           Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type           String
+  body           String
+  membershipId   String?
+  membership     Membership? @relation(fields: [membershipId], references: [id])
+  createdAt      DateTime    @default(now())
+
+  @@index([leadId, createdAt])
+}
+
+// ─── Catalog ─────────────────────────────────────────────────────────────────
+
+model Service {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  category       String
+  description    String?
+  basePrice      Int
+  unit           String        @default("FIXED")
+  active         Boolean       @default(true)
+  packageItems   PackageItem[]
+
+  @@index([organizationId])
+}
+
+model Package {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  description    String?
+  price          Int
+  hours          Int
+  photographers  Int           @default(1)
+  deliverables   Int
+  advancePercent Int           @default(30)
+  featured       Boolean       @default(false)
+  active         Boolean       @default(true)
+  items          PackageItem[]
+  bookings       Booking[]
+
+  @@index([organizationId])
+}
+
+model PackageItem {
+  id        String  @id @default(cuid())
+  packageId String
+  package   Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+  quantity  Int     @default(1)
+}
+
+// ─── Bookings & scheduling ───────────────────────────────────────────────────
+
+model Booking {
+  id               String       @id @default(cuid())
+  organizationId   String
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId         String
+  branch           Branch       @relation(fields: [branchId], references: [id])
+  number           String
+  customerId       String
+  customer         Customer     @relation(fields: [customerId], references: [id])
+  packageId        String?
+  package          Package?     @relation(fields: [packageId], references: [id])
+  // Frozen copy of package name/price/terms at booking time (JSON string).
+  packageSnapshot  String?
+  title            String
+  eventType        String
+  status           String       @default("DRAFT")
+  totalAmount      Int
+  discount         Int          @default(0)
+  taxAmount        Int          @default(0)
+  deliveryDeadline DateTime?
+  notes            String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  lead         Lead?
+  events       BookingEvent[]
+  assignments  BookingAssignment[]
+  reservations ResourceReservation[]
+  invoices     Invoice[]
+  payments     Payment[]
+  tasks        Task[]
+  galleries    Gallery[]
+  quotations   Quotation[]
+  history      BookingHistory[]
+
+  @@unique([organizationId, number])
+  @@index([organizationId, status])
+  @@index([organizationId, branchId])
+}
+
+model BookingEvent {
+  id             String   @id @default(cuid())
+  organizationId String
+  bookingId      String
+  booking        Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  name           String
+  startsAt       DateTime
+  endsAt         DateTime
+  venue          String?
+  city           String?
+
+  @@index([organizationId, startsAt])
+}
+
+model BookingAssignment {
+  id             String     @id @default(cuid())
+  organizationId String
+  bookingId      String
+  booking        Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  membershipId   String
+  membership     Membership @relation(fields: [membershipId], references: [id])
+  role           String
+
+  @@unique([bookingId, membershipId])
+  @@index([membershipId])
+}
+
+model BookingHistory {
+  id             String   @id @default(cuid())
+  organizationId String
+  bookingId      String
+  booking        Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  fromStatus     String?
+  toStatus       String
+  note           String?
+  actorName      String?
+  createdAt      DateTime @default(now())
+
+  @@index([bookingId, createdAt])
+}
+
+model Resource {
+  id             String                @id @default(cuid())
+  organizationId String
+  organization   Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String
+  branch         Branch                @relation(fields: [branchId], references: [id])
+  name           String
+  type           String
+  reservations   ResourceReservation[]
+}
+
+// Overlap checks run inside the booking transaction
+// (src/modules/bookings/service.ts). A future migration can add a Postgres
+// exclusion constraint over (resourceId, tstzrange) for HELD/CONFIRMED rows.
+model ResourceReservation {
+  id             String   @id @default(cuid())
+  organizationId String
+  resourceId     String
+  resource       Resource @relation(fields: [resourceId], references: [id])
+  bookingId      String
+  booking        Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  startsAt       DateTime
+  endsAt         DateTime
+  status         String   @default("CONFIRMED")
+
+  @@index([resourceId, startsAt])
+}
+
+// ─── Finance ─────────────────────────────────────────────────────────────────
+
+model Quotation {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  number         String
+  customerId     String
+  customer       Customer     @relation(fields: [customerId], references: [id])
+  bookingId      String?
+  booking        Booking?     @relation(fields: [bookingId], references: [id])
+  status         String       @default("DRAFT")
+  total          Int
+  validUntil     DateTime
+  createdAt      DateTime     @default(now())
+
+  @@unique([organizationId, number])
+}
+
+model Invoice {
+  id             String        @id @default(cuid())
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  number         String
+  bookingId      String
+  booking        Booking       @relation(fields: [bookingId], references: [id])
+  customerId     String
+  customer       Customer      @relation(fields: [customerId], references: [id])
+  issueDate      DateTime
+  dueDate        DateTime
+  status         String        @default("ISSUED")
+  subtotal       Int
+  tax            Int
+  total          Int
+  amountPaid     Int           @default(0)
+  items          InvoiceItem[]
+  payments       Payment[]
+
+  @@unique([organizationId, number])
+  @@index([organizationId, status])
+}
+
+model InvoiceItem {
+  id          String  @id @default(cuid())
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  description String
+  quantity    Int
+  unitPrice   Int
+  amount      Int
+}
+
+model Payment {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invoiceId      String?
+  invoice        Invoice?     @relation(fields: [invoiceId], references: [id])
+  bookingId      String
+  booking        Booking      @relation(fields: [bookingId], references: [id])
+  customerId     String
+  customer       Customer     @relation(fields: [customerId], references: [id])
+  amount         Int
+  method         String
+  kind           String       @default("PARTIAL")
+  reference      String?
+  status         String       @default("SUCCEEDED")
+  // Client-supplied key so retried requests never record a payment twice.
+  idempotencyKey String?
+  paidAt         DateTime
+
+  @@unique([organizationId, idempotencyKey])
+  @@index([organizationId, paidAt])
+}
+
+model Expense {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String?
+  branch         Branch?      @relation(fields: [branchId], references: [id])
+  category       String
+  description    String
+  amount         Int
+  date           DateTime
+
+  @@index([organizationId, date])
+}
+
+// ─── Work & media ────────────────────────────────────────────────────────────
+
+model Task {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String?
+  branch         Branch?      @relation(fields: [branchId], references: [id])
+  bookingId      String?
+  booking        Booking?     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  title          String
+  type           String
+  status         String       @default("TODO")
+  priority       String       @default("MEDIUM")
+  dueDate        DateTime?
+  assigneeId     String?
+  assignee       Membership?  @relation(fields: [assigneeId], references: [id])
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, status])
+  @@index([assigneeId])
+}
+
+model Gallery {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  bookingId      String
+  booking        Booking      @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  customerId     String
+  customer       Customer     @relation(fields: [customerId], references: [id])
+  title          String
+  status         String       @default("PROCESSING")
+  coverUrl       String?
+  selectionLimit Int?
+  publishedAt    DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime     @default(now())
+  assets         MediaAsset[]
+
+  @@index([organizationId, status])
+}
+
+// Binaries live in object storage; the DB only keeps metadata + storage key.
+model MediaAsset {
+  id             String   @id @default(cuid())
+  organizationId String
+  galleryId      String
+  gallery        Gallery  @relation(fields: [galleryId], references: [id], onDelete: Cascade)
+  fileName       String
+  storageKey     String
+  previewUrl     String
+  width          Int
+  height         Int
+  sizeBytes      Int
+  status         String   @default("READY")
+  selected       Boolean  @default(false)
+  comment        String?
+  createdAt      DateTime @default(now())
+
+  @@index([galleryId])
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  actorName      String
+  action         String
+  entity         String
+  entityId       String?
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId, createdAt])
+}

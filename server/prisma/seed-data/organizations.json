@@ -1,0 +1,30 @@
+[
+  {
+    "id": "org_lenscraft",
+    "name": "LensCraft Photography",
+    "slug": "lenscraft",
+    "businessType": "Wedding Photography",
+    "email": "hello@lenscraft.in",
+    "phone": "+91 44 4000 1200",
+    "country": "India",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "plan": "GROWTH",
+    "brandColor": "#7c3aed",
+    "onboarding": "account,organization,branch,services,packages,team,import"
+  },
+  {
+    "id": "org_pixelstory",
+    "name": "Pixel Story Studios",
+    "slug": "pixelstory",
+    "businessType": "Portrait & Commercial",
+    "email": "studio@pixelstory.in",
+    "phone": "+91 80 4100 7788",
+    "country": "India",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "plan": "STARTER",
+    "brandColor": "#0891b2",
+    "onboarding": "account,organization,branch,services"
+  }
+]

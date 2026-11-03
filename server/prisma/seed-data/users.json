@@ -1,0 +1,80 @@
+[
+  {
+    "id": "usr_arjun",
+    "name": "Arjun Menon",
+    "email": "arjun@lenscraft.in",
+    "phone": "+91 98400 11111"
+  },
+  {
+    "id": "usr_priya",
+    "name": "Priya Raman",
+    "email": "priya@lenscraft.in",
+    "phone": "+91 98400 22222"
+  },
+  {
+    "id": "usr_karthik",
+    "name": "Karthik Subramanian",
+    "email": "karthik@lenscraft.in",
+    "phone": "+91 98400 33333"
+  },
+  {
+    "id": "usr_divya",
+    "name": "Divya Natarajan",
+    "email": "divya@lenscraft.in",
+    "phone": "+91 98400 44444"
+  },
+  {
+    "id": "usr_vikram",
+    "name": "Vikram Rao",
+    "email": "vikram@lenscraft.in",
+    "phone": "+91 98400 55555"
+  },
+  {
+    "id": "usr_sneha",
+    "name": "Sneha Iyer",
+    "email": "sneha@lenscraft.in",
+    "phone": "+91 98400 66666"
+  },
+  {
+    "id": "usr_lokesh",
+    "name": "Lokesh Pandian",
+    "email": "lokesh@lenscraft.in",
+    "phone": "+91 98400 77777"
+  },
+  {
+    "id": "usr_rahul",
+    "name": "Rahul Das",
+    "email": "rahul@lenscraft.in",
+    "phone": "+91 98400 88888"
+  },
+  {
+    "id": "usr_meena",
+    "name": "Meena Krishnan",
+    "email": "meena@lenscraft.in",
+    "phone": "+91 98400 99999"
+  },
+  {
+    "id": "usr_anitha",
+    "name": "Anitha Joseph",
+    "email": "anitha@lenscraft.in",
+    "phone": "+91 98401 12121"
+  },
+  {
+    "id": "usr_neha",
+    "name": "Neha Kapoor",
+    "email": "neha@pixelstory.in",
+    "phone": "+91 99000 10101"
+  },
+  {
+    "id": "usr_ravi",
+    "name": "Ravi Shetty",
+    "email": "ravi@pixelstory.in",
+    "phone": "+91 99000 20202"
+  },
+  {
+    "id": "usr_asha",
+    "name": "Asha Gowda",
+    "email": "asha@pixelstory.in",
+    "phone": "+91 99000 30303"
+  }
+]

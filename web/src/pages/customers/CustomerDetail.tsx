@@ -1,0 +1,193 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { IconArrowLeft, IconBrandWhatsapp, IconCalendarPlus, IconMail, IconMapPin, IconPhone, IconPhoto } from "@tabler/icons-react";
+import { LEAD_SOURCE_LABEL, type LeadSource } from "@shared/domain";
+import { api } from "@/lib/api";
+import { useCan } from "@/lib/session";
+import { useBreadcrumb } from "@/lib/hooks";
+import { date, money } from "@/lib/format";
+import type { Customer } from "@/lib/types";
+import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, LeadStatusBadge, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
+
+interface Detail {
+  customer: Customer & { branch: { id: string; name: string } | null };
+  bookings: { id: string; number: string; title: string; status: string; totalAmount: number; eventType: string; events: { startsAt: string; venue: string | null }[]; branch: { name: string } }[];
+  leads: { id: string; status: string; eventType: string; createdAt: string; budget: number | null; source: string }[];
+  invoices: { id: string; number: string; status: string; total: number; amountPaid: number; dueDate: string }[];
+  payments: { id: string; amount: number; method: string; paidAt: string; kind: string }[];
+  galleries: { id: string; title: string; status: string; coverUrl: string | null; _count: { assets: number } }[];
+}
+
+export default function CustomerDetail() {
+  const { id } = useParams();
+  const can = useCan();
+  const [tab, setTab] = useState<"bookings" | "leads" | "finance" | "galleries">("bookings");
+  const q = useQuery({ queryKey: ["customer", id], queryFn: () => api.get<{ data: Detail }>(`/customers/${id}`).then((r) => r.data) });
+  useBreadcrumb(q.data?.customer.name);
+
+  if (q.error) return <ErrorState error={q.error} />;
+  if (!q.data) return <div className="card"><SkeletonRows rows={8} /></div>;
+  const { customer: c, bookings, leads, invoices, payments, galleries } = q.data;
+  const ltv = invoices.reduce((s, i) => s + i.total, 0);
+  const due = invoices.reduce((s, i) => s + i.total - i.amountPaid, 0);
+  const digits = c.phone?.replace(/\D/g, "");
+
+  return (
+    <div>
+      <Link to="/customers" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-ink-800"><IconArrowLeft size={16} /> Customers</Link>
+
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+        {/* Profile */}
+        <div className="space-y-4">
+          <div className="card overflow-hidden">
+            <div className="relative h-20 bg-gradient-to-br from-brand-600 via-brand-500 to-sky-400">
+              <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:14px_14px]" />
+            </div>
+            <div className="px-5 pb-5">
+            <div className="-mt-9 flex items-end gap-4">
+              <Avatar name={c.name} size="xl" className="!ring-4" />
+              <div className="min-w-0 pb-1">
+                <h1 className="truncate text-xl font-bold">{c.name}</h1>
+                <p className="text-[12.5px] text-ink-500">{c.type === "BUSINESS" ? "Business client" : "Individual"} · since {date(c.createdAt, "MMM yyyy")}</p>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1">{c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}</div>
+            <div className="mt-4 flex gap-2">
+              {c.phone && <a href={`tel:${c.phone}`} className="flex-1"><Button size="sm" className="w-full justify-center" icon={<IconPhone size={15} />}>Call</Button></a>}
+              {digits && <a href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer" className="flex-1"><Button size="sm" className="w-full justify-center" icon={<IconBrandWhatsapp size={15} />}>WhatsApp</Button></a>}
+              {c.email && <a href={`mailto:${c.email}`}><Button size="icon" aria-label="Email"><IconMail size={16} /></Button></a>}
+            </div>
+            <dl className="mt-4 divide-y divide-ink-100 border-t border-ink-100">
+              <KeyValue label="Phone">{c.phone ?? "—"}</KeyValue>
+              <KeyValue label="Email"><span className="break-all">{c.email ?? "—"}</span></KeyValue>
+              <KeyValue label="City"><span className="inline-flex items-center gap-1"><IconMapPin size={14} className="text-ink-400" />{c.city ?? "—"}</span></KeyValue>
+              <KeyValue label="Home branch">{c.branch?.name ?? "—"}</KeyValue>
+              <KeyValue label="Source">{c.source ? LEAD_SOURCE_LABEL[c.source as LeadSource] ?? c.source : "—"}</KeyValue>
+            </dl>
+            {c.notes && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{c.notes}</p>}
+            </div>
+          </div>
+
+          {can("finance.read") && (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="card p-4"><p className="text-xs text-ink-500">Lifetime value</p><p className="mt-1 font-display text-lg font-bold">{money(ltv)}</p></div>
+              <div className="card p-4"><p className="text-xs text-ink-500">Balance due</p><p className={`mt-1 font-display text-lg font-bold ${due ? "text-rose-600" : ""}`}>{money(due)}</p></div>
+            </div>
+          )}
+        </div>
+
+        {/* 360° activity */}
+        <div className="min-w-0">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <Tabs
+              value={tab}
+              onChange={setTab}
+              tabs={[
+                { value: "bookings", label: "Bookings", count: bookings.length },
+                { value: "leads", label: "Enquiries", count: leads.length },
+                ...(can("finance.read") ? [{ value: "finance" as const, label: "Invoices & payments", count: invoices.length }] : []),
+                { value: "galleries", label: "Galleries", count: galleries.length },
+              ]}
+            />
+            {can("bookings.create") && (
+              <Link to={`/bookings/new?customerId=${c.id}`}><Button variant="primary" size="sm" icon={<IconCalendarPlus size={15} />}>New booking</Button></Link>
+            )}
+          </div>
+
+          {tab === "bookings" && (
+            <Card bodyClassName="p-0">
+              {!bookings.length ? <EmptyState title="No bookings yet" /> : (
+                <ul className="divide-y divide-ink-100">
+                  {bookings.map((b) => (
+                    <li key={b.id}>
+                      <Link to={`/bookings/${b.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-ink-50/70">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-medium text-ink-900">{b.title}</p>
+                          <p className="text-xs text-ink-500">{b.number} · {date(b.events[0]?.startsAt)} · {b.events[0]?.venue} · {b.branch.name}</p>
+                        </div>
+                        {b.totalAmount != null && <span className="hidden text-sm font-medium tabular-nums sm:block">{money(b.totalAmount)}</span>}
+                        <BookingStatusBadge status={b.status} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          )}
+
+          {tab === "leads" && (
+            <Card bodyClassName="p-0">
+              {!leads.length ? <EmptyState title="No enquiries" /> : (
+                <ul className="divide-y divide-ink-100">
+                  {leads.map((l) => (
+                    <li key={l.id}>
+                      <Link to={`/leads?lead=${l.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-ink-50/70">
+                        <div className="flex-1">
+                          <p className="font-medium text-ink-900">{l.eventType}</p>
+                          <p className="text-xs text-ink-500">{date(l.createdAt)} · via {LEAD_SOURCE_LABEL[l.source as LeadSource]} · budget {money(l.budget)}</p>
+                        </div>
+                        <LeadStatusBadge status={l.status} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          )}
+
+          {tab === "finance" && (
+            <div className="space-y-4">
+              <Card title="Invoices" bodyClassName="p-0">
+                {!invoices.length ? <EmptyState title="No invoices" /> : (
+                  <table className="w-full text-sm">
+                    <thead><tr><th className="table-head">Invoice</th><th className="table-head">Due</th><th className="table-head text-right">Total</th><th className="table-head text-right">Paid</th><th className="table-head">Status</th></tr></thead>
+                    <tbody>
+                      {invoices.map((i) => (
+                        <tr key={i.id}>
+                          <td className="table-cell font-medium">{i.number}</td>
+                          <td className="table-cell text-ink-600">{date(i.dueDate)}</td>
+                          <td className="table-cell text-right tabular-nums">{money(i.total)}</td>
+                          <td className="table-cell text-right tabular-nums">{money(i.amountPaid)}</td>
+                          <td className="table-cell"><StatusBadge status={i.status} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </Card>
+              <Card title="Payments" bodyClassName="p-0">
+                {!payments.length ? <EmptyState title="No payments" /> : (
+                  <ul className="divide-y divide-ink-100">
+                    {payments.map((p) => (
+                      <li key={p.id} className="flex items-center justify-between px-5 py-3 text-sm">
+                        <span>{date(p.paidAt)} · <span className="text-ink-500">{p.method.replace("_", " ")} · {p.kind.toLowerCase()}</span></span>
+                        <span className="font-medium text-emerald-600">+{money(p.amount)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Card>
+            </div>
+          )}
+
+          {tab === "galleries" && (
+            !galleries.length ? <div className="card"><EmptyState icon={<IconPhoto />} title="No galleries yet" /></div> : (
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {galleries.map((g) => (
+                  <Link key={g.id} to={`/galleries/${g.id}`} className="card group overflow-hidden">
+                    <div className="aspect-[3/2] overflow-hidden bg-ink-100">{g.coverUrl && <img src={g.coverUrl} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />}</div>
+                    <div className="flex items-center justify-between p-3">
+                      <div className="min-w-0"><p className="truncate text-sm font-medium">{g.title}</p><p className="text-xs text-ink-500">{g._count.assets} photos</p></div>
+                      <StatusBadge status={g.status} />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

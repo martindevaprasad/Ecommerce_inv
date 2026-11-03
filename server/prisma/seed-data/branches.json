@@ -1,0 +1,46 @@
+[
+  {
+    "id": "br_chn",
+    "organizationId": "org_lenscraft",
+    "name": "Chennai Studio",
+    "code": "CHN",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "address": "14 Khader Nawaz Khan Rd, Nungambakkam",
+    "phone": "+91 44 4000 1200",
+    "isPrimary": true
+  },
+  {
+    "id": "br_cbe",
+    "organizationId": "org_lenscraft",
+    "name": "Coimbatore Studio",
+    "code": "CBE",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "address": "220 Race Course Rd",
+    "phone": "+91 422 400 5511",
+    "isPrimary": false
+  },
+  {
+    "id": "br_mdu",
+    "organizationId": "org_lenscraft",
+    "name": "Madurai Studio",
+    "code": "MDU",
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "address": "9 Bypass Rd, Ellis Nagar",
+    "phone": "+91 452 400 8833",
+    "isPrimary": false
+  },
+  {
+    "id": "br_blr",
+    "organizationId": "org_pixelstory",
+    "name": "Indiranagar Studio",
+    "code": "BLR",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "address": "100 Feet Rd, Indiranagar",
+    "phone": "+91 80 4100 7788",
+    "isPrimary": true
+  }
+]

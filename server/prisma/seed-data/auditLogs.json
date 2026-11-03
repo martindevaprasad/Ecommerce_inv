@@ -1,0 +1,42 @@
+[
+  {
+    "organizationId": "org_lenscraft",
+    "actorName": "Arjun Menon",
+    "action": "organization.created",
+    "entity": "Organization",
+    "entityId": "org_lenscraft",
+    "createdAt": "2025-10-29T18:30:00.000Z"
+  },
+  {
+    "organizationId": "org_lenscraft",
+    "actorName": "Arjun Menon",
+    "action": "branch.created",
+    "entity": "Branch",
+    "entityId": "br_cbe",
+    "createdAt": "2026-01-02T18:30:00.000Z"
+  },
+  {
+    "organizationId": "org_lenscraft",
+    "actorName": "Arjun Menon",
+    "action": "user.invited",
+    "entity": "Membership",
+    "entityId": "mem_priya",
+    "createdAt": "2026-01-12T18:30:00.000Z"
+  },
+  {
+    "organizationId": "org_lenscraft",
+    "actorName": "Arjun Menon",
+    "action": "branch.created",
+    "entity": "Branch",
+    "entityId": "br_mdu",
+    "createdAt": "2026-06-01T18:30:00.000Z"
+  },
+  {
+    "organizationId": "org_pixelstory",
+    "actorName": "Neha Kapoor",
+    "action": "organization.created",
+    "entity": "Organization",
+    "entityId": "org_pixelstory",
+    "createdAt": "2026-04-12T18:30:00.000Z"
+  }
+]

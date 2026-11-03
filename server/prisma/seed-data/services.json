@@ -1,0 +1,110 @@
+[
+  {
+    "id": "svc_wed",
+    "organizationId": "org_lenscraft",
+    "name": "Wedding photography",
+    "category": "Photography",
+    "basePrice": 40000,
+    "unit": "PER_DAY",
+    "description": null
+  },
+  {
+    "id": "svc_cand",
+    "organizationId": "org_lenscraft",
+    "name": "Candid photography",
+    "category": "Photography",
+    "basePrice": 25000,
+    "unit": "PER_DAY",
+    "description": null
+  },
+  {
+    "id": "svc_cine",
+    "organizationId": "org_lenscraft",
+    "name": "Cinematography",
+    "category": "Video",
+    "basePrice": 45000,
+    "unit": "PER_DAY",
+    "description": null
+  },
+  {
+    "id": "svc_prew",
+    "organizationId": "org_lenscraft",
+    "name": "Pre-wedding shoot",
+    "category": "Photography",
+    "basePrice": 30000,
+    "unit": "FIXED",
+    "description": null
+  },
+  {
+    "id": "svc_drone",
+    "organizationId": "org_lenscraft",
+    "name": "Drone coverage",
+    "category": "Video",
+    "basePrice": 12000,
+    "unit": "PER_DAY",
+    "description": null
+  },
+  {
+    "id": "svc_album",
+    "organizationId": "org_lenscraft",
+    "name": "Premium album (40 sheets)",
+    "category": "Prints",
+    "basePrice": 18000,
+    "unit": "FIXED",
+    "description": null
+  },
+  {
+    "id": "svc_mat",
+    "organizationId": "org_lenscraft",
+    "name": "Maternity shoot",
+    "category": "Photography",
+    "basePrice": 15000,
+    "unit": "FIXED",
+    "description": null
+  },
+  {
+    "id": "svc_new",
+    "organizationId": "org_lenscraft",
+    "name": "Newborn shoot",
+    "category": "Photography",
+    "basePrice": 12000,
+    "unit": "FIXED",
+    "description": null
+  },
+  {
+    "id": "svc_px_port",
+    "organizationId": "org_pixelstory",
+    "name": "Studio portrait session",
+    "category": "Photography",
+    "basePrice": 6000,
+    "unit": "HOURLY",
+    "description": null
+  },
+  {
+    "id": "svc_px_head",
+    "organizationId": "org_pixelstory",
+    "name": "Corporate headshots",
+    "category": "Photography",
+    "basePrice": 1500,
+    "unit": "PER_UNIT",
+    "description": null
+  },
+  {
+    "id": "svc_px_prod",
+    "organizationId": "org_pixelstory",
+    "name": "Product photography",
+    "category": "Commercial",
+    "basePrice": 800,
+    "unit": "PER_UNIT",
+    "description": null
+  },
+  {
+    "id": "svc_px_event",
+    "organizationId": "org_pixelstory",
+    "name": "Corporate event coverage",
+    "category": "Photography",
+    "basePrice": 25000,
+    "unit": "PER_DAY",
+    "description": null
+  }
+]

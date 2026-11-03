@@ -1,0 +1,2396 @@
+[
+  {
+    "id": "exp_br_chn_0_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 23800,
+    "date": "2026-10-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 40000,
+    "date": "2026-10-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 4800,
+    "date": "2026-10-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 5300,
+    "date": "2026-10-29T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 4400,
+    "date": "2026-10-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 6000,
+    "date": "2026-10-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_0_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1500,
+    "date": "2026-10-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 22900,
+    "date": "2026-09-14T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 40700,
+    "date": "2026-09-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 7300,
+    "date": "2026-09-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 3300,
+    "date": "2026-09-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 5400,
+    "date": "2026-09-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 3200,
+    "date": "2026-09-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 3200,
+    "date": "2026-09-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_1_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 2000,
+    "date": "2026-09-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 17500,
+    "date": "2026-08-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 42800,
+    "date": "2026-08-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 2700,
+    "date": "2026-08-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 5700,
+    "date": "2026-08-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 6200,
+    "date": "2026-08-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 4500,
+    "date": "2026-08-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 2300,
+    "date": "2026-08-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_2_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1300,
+    "date": "2026-08-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 16200,
+    "date": "2026-08-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 39700,
+    "date": "2026-07-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 9200,
+    "date": "2026-07-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 4000,
+    "date": "2026-07-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 6200,
+    "date": "2026-07-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 2500,
+    "date": "2026-07-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 6900,
+    "date": "2026-07-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_3_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1300,
+    "date": "2026-07-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 23400,
+    "date": "2026-06-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 32100,
+    "date": "2026-06-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 3500,
+    "date": "2026-06-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 3300,
+    "date": "2026-06-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 6100,
+    "date": "2026-07-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_4_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1300,
+    "date": "2026-06-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 15900,
+    "date": "2026-05-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 31600,
+    "date": "2026-05-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 6800,
+    "date": "2026-05-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 5500,
+    "date": "2026-05-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 6200,
+    "date": "2026-05-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 3300,
+    "date": "2026-05-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 4200,
+    "date": "2026-05-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_5_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1000,
+    "date": "2026-05-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 21100,
+    "date": "2026-04-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 47700,
+    "date": "2026-04-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 9600,
+    "date": "2026-04-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 6500,
+    "date": "2026-04-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 6200,
+    "date": "2026-04-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 2900,
+    "date": "2026-04-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 2700,
+    "date": "2026-04-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_6_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 1400,
+    "date": "2026-04-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 14100,
+    "date": "2026-04-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 40600,
+    "date": "2026-03-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 5500,
+    "date": "2026-03-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 5100,
+    "date": "2026-03-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 5300,
+    "date": "2026-03-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_7_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 2100,
+    "date": "2026-03-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Rent",
+    "description": "Rent — Chennai",
+    "amount": 18300,
+    "date": "2026-02-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Salaries",
+    "description": "Salaries — Chennai",
+    "amount": 37300,
+    "date": "2026-02-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Equipment",
+    "description": "Equipment — Chennai",
+    "amount": 9500,
+    "date": "2026-02-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Travel",
+    "description": "Travel — Chennai",
+    "amount": 3300,
+    "date": "2026-02-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Freelancers",
+    "description": "Freelancers — Chennai",
+    "amount": 3600,
+    "date": "2026-03-04T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Marketing",
+    "description": "Marketing — Chennai",
+    "amount": 3000,
+    "date": "2026-03-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Chennai",
+    "amount": 6700,
+    "date": "2026-02-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_chn_8_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_chn",
+    "category": "Software",
+    "description": "Software — Chennai",
+    "amount": 900,
+    "date": "2026-02-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 14600,
+    "date": "2026-10-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 20200,
+    "date": "2026-10-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 6000,
+    "date": "2026-10-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 1400,
+    "date": "2026-10-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 4200,
+    "date": "2026-10-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 2400,
+    "date": "2026-10-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_0_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 700,
+    "date": "2026-10-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 13700,
+    "date": "2026-09-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 21900,
+    "date": "2026-09-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 6300,
+    "date": "2026-09-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 2000,
+    "date": "2026-09-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 5400,
+    "date": "2026-09-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 1800,
+    "date": "2026-09-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 3100,
+    "date": "2026-09-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_1_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1000,
+    "date": "2026-09-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 9100,
+    "date": "2026-08-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 27700,
+    "date": "2026-08-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 4700,
+    "date": "2026-08-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 4400,
+    "date": "2026-08-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 6100,
+    "date": "2026-08-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 1700,
+    "date": "2026-08-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 3300,
+    "date": "2026-08-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_2_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1300,
+    "date": "2026-08-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 14400,
+    "date": "2026-07-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 29800,
+    "date": "2026-07-29T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 2700,
+    "date": "2026-07-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 2300,
+    "date": "2026-07-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 6200,
+    "date": "2026-07-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 2200,
+    "date": "2026-07-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 4200,
+    "date": "2026-07-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_3_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1200,
+    "date": "2026-07-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 13100,
+    "date": "2026-06-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 24100,
+    "date": "2026-06-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 2200,
+    "date": "2026-06-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 3400,
+    "date": "2026-07-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 5600,
+    "date": "2026-06-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 3600,
+    "date": "2026-06-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 1700,
+    "date": "2026-06-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_4_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 700,
+    "date": "2026-06-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 11100,
+    "date": "2026-05-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 28800,
+    "date": "2026-05-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 6400,
+    "date": "2026-06-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 3000,
+    "date": "2026-05-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 3500,
+    "date": "2026-05-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 2400,
+    "date": "2026-05-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_5_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1300,
+    "date": "2026-05-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 10700,
+    "date": "2026-04-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 30000,
+    "date": "2026-04-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 3700,
+    "date": "2026-04-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 6500,
+    "date": "2026-05-03T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 3500,
+    "date": "2026-04-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 2500,
+    "date": "2026-04-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_6_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1000,
+    "date": "2026-04-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 11400,
+    "date": "2026-03-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 30000,
+    "date": "2026-03-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 5100,
+    "date": "2026-03-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 4100,
+    "date": "2026-03-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 3900,
+    "date": "2026-03-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 2100,
+    "date": "2026-03-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_7_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1200,
+    "date": "2026-03-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Rent",
+    "description": "Rent — Coimbatore",
+    "amount": 12700,
+    "date": "2026-03-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Salaries",
+    "description": "Salaries — Coimbatore",
+    "amount": 30000,
+    "date": "2026-02-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Equipment",
+    "description": "Equipment — Coimbatore",
+    "amount": 3700,
+    "date": "2026-02-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Travel",
+    "description": "Travel — Coimbatore",
+    "amount": 1900,
+    "date": "2026-02-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Freelancers",
+    "description": "Freelancers — Coimbatore",
+    "amount": 2900,
+    "date": "2026-03-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Marketing",
+    "description": "Marketing — Coimbatore",
+    "amount": 2600,
+    "date": "2026-02-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Coimbatore",
+    "amount": 3400,
+    "date": "2026-02-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_cbe_8_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_cbe",
+    "category": "Software",
+    "description": "Software — Coimbatore",
+    "amount": 1300,
+    "date": "2026-03-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 9700,
+    "date": "2026-10-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 24400,
+    "date": "2026-10-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 4200,
+    "date": "2026-10-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 2700,
+    "date": "2026-10-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 2200,
+    "date": "2026-10-05T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_0_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 700,
+    "date": "2026-10-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 14500,
+    "date": "2026-09-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 27700,
+    "date": "2026-09-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 4700,
+    "date": "2026-09-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 3800,
+    "date": "2026-09-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 6300,
+    "date": "2026-09-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 2000,
+    "date": "2026-09-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_1_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 700,
+    "date": "2026-09-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 14700,
+    "date": "2026-08-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 30300,
+    "date": "2026-08-31T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 5800,
+    "date": "2026-08-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 4300,
+    "date": "2026-08-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 3700,
+    "date": "2026-08-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 2000,
+    "date": "2026-08-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 3400,
+    "date": "2026-08-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_2_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 900,
+    "date": "2026-08-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 12000,
+    "date": "2026-07-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 19700,
+    "date": "2026-07-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 4500,
+    "date": "2026-08-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 6200,
+    "date": "2026-07-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 1600,
+    "date": "2026-07-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_3_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 2600,
+    "date": "2026-07-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 9500,
+    "date": "2026-06-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 27200,
+    "date": "2026-06-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 4900,
+    "date": "2026-06-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 1500,
+    "date": "2026-06-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 6100,
+    "date": "2026-06-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 1300,
+    "date": "2026-06-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 2000,
+    "date": "2026-06-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_4_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 900,
+    "date": "2026-06-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 10600,
+    "date": "2026-05-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 20200,
+    "date": "2026-05-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 1600,
+    "date": "2026-05-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 3800,
+    "date": "2026-05-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 3500,
+    "date": "2026-05-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_5_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 2100,
+    "date": "2026-06-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 14000,
+    "date": "2026-04-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 21700,
+    "date": "2026-04-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 5500,
+    "date": "2026-04-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 4400,
+    "date": "2026-05-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 4700,
+    "date": "2026-05-03T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 3500,
+    "date": "2026-04-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 2200,
+    "date": "2026-04-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_6_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 1000,
+    "date": "2026-04-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 13300,
+    "date": "2026-03-18T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 28800,
+    "date": "2026-03-14T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 3400,
+    "date": "2026-03-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 3000,
+    "date": "2026-03-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 2800,
+    "date": "2026-03-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 3400,
+    "date": "2026-04-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 3600,
+    "date": "2026-03-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_7_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 1000,
+    "date": "2026-04-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_0",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Rent",
+    "description": "Rent — Madurai",
+    "amount": 12600,
+    "date": "2026-02-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_1",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Salaries",
+    "description": "Salaries — Madurai",
+    "amount": 31400,
+    "date": "2026-02-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_2",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Equipment",
+    "description": "Equipment — Madurai",
+    "amount": 3200,
+    "date": "2026-02-19T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_3",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Travel",
+    "description": "Travel — Madurai",
+    "amount": 1400,
+    "date": "2026-02-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_4",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Freelancers",
+    "description": "Freelancers — Madurai",
+    "amount": 2300,
+    "date": "2026-02-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_5",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Marketing",
+    "description": "Marketing — Madurai",
+    "amount": 1100,
+    "date": "2026-02-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_6",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Madurai",
+    "amount": 1600,
+    "date": "2026-02-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_mdu_8_7",
+    "organizationId": "org_lenscraft",
+    "branchId": "br_mdu",
+    "category": "Software",
+    "description": "Software — Madurai",
+    "amount": 1100,
+    "date": "2026-02-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 9300,
+    "date": "2026-10-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 14800,
+    "date": "2026-10-05T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2100,
+    "date": "2026-10-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 1500,
+    "date": "2026-10-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 3300,
+    "date": "2026-10-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 900,
+    "date": "2026-10-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 1800,
+    "date": "2026-10-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_0_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 900,
+    "date": "2026-10-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 8800,
+    "date": "2026-09-09T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 16700,
+    "date": "2026-09-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2800,
+    "date": "2026-09-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 2300,
+    "date": "2026-09-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 4100,
+    "date": "2026-09-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 600,
+    "date": "2026-09-16T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 1400,
+    "date": "2026-09-12T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_1_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 300,
+    "date": "2026-09-06T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 8500,
+    "date": "2026-08-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 20100,
+    "date": "2026-08-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 900,
+    "date": "2026-08-20T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 2500,
+    "date": "2026-08-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 1200,
+    "date": "2026-08-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_2_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 2600,
+    "date": "2026-08-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 7600,
+    "date": "2026-07-14T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 18900,
+    "date": "2026-07-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 1500,
+    "date": "2026-07-31T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 1400,
+    "date": "2026-07-13T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 1900,
+    "date": "2026-07-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 2000,
+    "date": "2026-07-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_3_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 800,
+    "date": "2026-07-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 9600,
+    "date": "2026-06-21T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 13200,
+    "date": "2026-06-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2000,
+    "date": "2026-06-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 1500,
+    "date": "2026-06-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 1000,
+    "date": "2026-06-27T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 2100,
+    "date": "2026-06-07T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_4_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 400,
+    "date": "2026-07-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 10000,
+    "date": "2026-05-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 20000,
+    "date": "2026-05-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2100,
+    "date": "2026-05-10T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 3000,
+    "date": "2026-05-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 1900,
+    "date": "2026-05-26T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 700,
+    "date": "2026-05-14T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 2500,
+    "date": "2026-05-30T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_5_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 500,
+    "date": "2026-05-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 6800,
+    "date": "2026-04-29T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 14400,
+    "date": "2026-04-08T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2100,
+    "date": "2026-04-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 2600,
+    "date": "2026-05-03T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 2400,
+    "date": "2026-04-15T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 2200,
+    "date": "2026-04-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 1200,
+    "date": "2026-04-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_6_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 300,
+    "date": "2026-05-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 9600,
+    "date": "2026-03-24T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 16500,
+    "date": "2026-04-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 2300,
+    "date": "2026-03-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 2200,
+    "date": "2026-04-01T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 4300,
+    "date": "2026-03-28T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_5",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Marketing",
+    "description": "Marketing — Bengaluru",
+    "amount": 1800,
+    "date": "2026-03-25T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_7_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 1100,
+    "date": "2026-04-02T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_0",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Rent",
+    "description": "Rent — Bengaluru",
+    "amount": 6500,
+    "date": "2026-02-17T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_1",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Salaries",
+    "description": "Salaries — Bengaluru",
+    "amount": 18500,
+    "date": "2026-02-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_2",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Equipment",
+    "description": "Equipment — Bengaluru",
+    "amount": 1100,
+    "date": "2026-02-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_3",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Travel",
+    "description": "Travel — Bengaluru",
+    "amount": 2000,
+    "date": "2026-02-11T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_4",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Freelancers",
+    "description": "Freelancers — Bengaluru",
+    "amount": 2400,
+    "date": "2026-02-22T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_6",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Printing & albums",
+    "description": "Printing & albums — Bengaluru",
+    "amount": 2500,
+    "date": "2026-02-23T06:30:00.000Z"
+  },
+  {
+    "id": "exp_br_blr_8_7",
+    "organizationId": "org_pixelstory",
+    "branchId": "br_blr",
+    "category": "Software",
+    "description": "Software — Bengaluru",
+    "amount": 600,
+    "date": "2026-03-04T06:30:00.000Z"
+  }
+]

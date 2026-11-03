@@ -1,0 +1,2900 @@
+[
+  {
+    "id": "la_ld_lc_001_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_001",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-07-27T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_002_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_002",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-11T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_002_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_002",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-12T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_003_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_003",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-13T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_003_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_003",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-15T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_004_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_004",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-09T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_004_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_004",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-07-11T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_005_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_005",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-12T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_005_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_005",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-14T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_006_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_006",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-08-26T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_006_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_006",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-28T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_006_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_006",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-09-03T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_007_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_007",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-09-07T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_007_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_007",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-09-10T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_007_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_007",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-13T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_008_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_008",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-21T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_009_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_009",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-25T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_009_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_009",
+    "membershipId": "mem_priya",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-27T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_010_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_010",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-10-10T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_010_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_010",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-15T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_010_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_010",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-12T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_010_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_010",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-16T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_011_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_011",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-01T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_011_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_011",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-03T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_011_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_011",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-05T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_011_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_011",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-04T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_012_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_012",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-08T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_012_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_012",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-10T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_012_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_012",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-12T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_012_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_012",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-23T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_013_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_013",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-08-17T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_013_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_013",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-22T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_014_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_014",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-21T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_014_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_014",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-23T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_014_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_014",
+    "membershipId": "mem_priya",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-31T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_014_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_014",
+    "membershipId": "mem_priya",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-30T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_015_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_015",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-09-15T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_015_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_015",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-19T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_016_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_016",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-09-11T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_017_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_017",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-19T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_017_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_017",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-21T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_017_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_017",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-25T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_018_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_018",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-07-22T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_018_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_018",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-27T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_018_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_018",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-01T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_018_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_018",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-25T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_019_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_019",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-28T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_020_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_020",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-09-09T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_021_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_021",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-09-05T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_021_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_021",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-06T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_022_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_022",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-10-26T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_022_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_022",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-29T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_022_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_022",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-11-01T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_022_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_022",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-11-10T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_023_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_023",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-07-28T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_024_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_024",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-04T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_025_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_025",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-05T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_025_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_025",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-06T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_025_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_025",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-13T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_025_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_025",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-07-20T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_026_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_026",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-05T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_026_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_026",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-06T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_026_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_026",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-13T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_027_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_027",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-29T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_027_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_027",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-02T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_027_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_027",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-08T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_027_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_027",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-10T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_028_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_028",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-02T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_028_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_028",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-05T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_028_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_028",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-12T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_029_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_029",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-23T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_029_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_029",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-24T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_029_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_029",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-31T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_029_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_029",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-26T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_030_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_030",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-05T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_030_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_030",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-07-08T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_030_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_030",
+    "membershipId": "mem_priya",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-07-07T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_031_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_031",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-31T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_032_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_032",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-27T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_032_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_032",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-07-28T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_032_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_032",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-06T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_032_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_032",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-30T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_033_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_033",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-08-26T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_033_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_033",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-28T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_034_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_034",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-28T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_034_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_034",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-29T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_034_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_034",
+    "membershipId": "mem_divya",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-30T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_034_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_034",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-11-12T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_035_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_035",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-30T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_035_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_035",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-09-03T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_035_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_035",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-03T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_036_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_036",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-08-06T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_036_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_036",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-10T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_036_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_036",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-16T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_036_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_036",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-21T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_037_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_037",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-08-26T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_038_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_038",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-08-25T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_038_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_038",
+    "membershipId": "mem_priya",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-27T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_038_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_038",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-02T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_038_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_038",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-09-09T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_039_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_039",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-09-24T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_039_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_039",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-27T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_039_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_039",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-04T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_039_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_039",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-27T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_040_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_040",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-08-01T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_040_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_040",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-03T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_040_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_040",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-09T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_041_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_041",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-09-20T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_041_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_041",
+    "membershipId": "mem_divya",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-09-22T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_042_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_042",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-08-05T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_042_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_042",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-06T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_042_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_042",
+    "membershipId": "mem_divya",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-13T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_043_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_043",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-07-23T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_043_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_043",
+    "membershipId": "mem_priya",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-07-24T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_043_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_043",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-02T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_044_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_044",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-09-10T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_044_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_044",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-12T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_045_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_045",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-09-27T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_046_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_046",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-15T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_046_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_046",
+    "membershipId": "mem_divya",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-19T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_046_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_046",
+    "membershipId": "mem_divya",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-25T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_047_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_047",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-09-21T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_047_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_047",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-25T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_047_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_047",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-09-25T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_048_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_048",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-21T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_048_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_048",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-26T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_048_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_048",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-23T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_049_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_049",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-08-29T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_049_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_049",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-31T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_049_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_049",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-02T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_049_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_049",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-09-04T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_050_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_050",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-08-08T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_051_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_051",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-09-25T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_051_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_051",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-26T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_051_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_051",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-01T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_052_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_052",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-08-06T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_052_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_052",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-10T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_053_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_053",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-12T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_053_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_053",
+    "membershipId": "mem_priya",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-17T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_053_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_053",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-22T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_053_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_053",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-24T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_054_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_054",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-14T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_054_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_054",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-18T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_054_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_054",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-20T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_054_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_054",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-20T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_055_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_055",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-08-29T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_055_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_055",
+    "membershipId": "mem_divya",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-31T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_055_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_055",
+    "membershipId": "mem_divya",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-08T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_056_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_056",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-07-31T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_057_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_057",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-13T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_057_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_057",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-18T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_057_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_057",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-15T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_058_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_058",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-08-29T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_058_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_058",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-03T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_058_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_058",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-31T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_058_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_058",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-13T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_059_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_059",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-09-02T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_059_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_059",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-09-07T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_060_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_060",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-07T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_060_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_060",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-10T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_061_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_061",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-05T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_061_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_061",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-10T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_061_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_061",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-07T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_061_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_061",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-08T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_062_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_062",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-11T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_062_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_062",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-12T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_062_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_062",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-13T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_063_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_063",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-18T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_063_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_063",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-20T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_063_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_063",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-22T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_063_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_063",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-11-02T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_064_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_064",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-31T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_064_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_064",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-09-04T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_065_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_065",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-29T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_065_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_065",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-31T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_065_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_065",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-04T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_065_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_065",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-01T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_066_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_066",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-16T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_067_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_067",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-26T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_067_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_067",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-27T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_067_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_067",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-28T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_067_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_067",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-04T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_068_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_068",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for newborn.",
+    "createdAt": "2026-07-18T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_068_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_068",
+    "membershipId": "mem_priya",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-20T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_068_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_068",
+    "membershipId": "mem_priya",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-07-24T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_069_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_069",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-07-25T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_069_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_069",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-07-30T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_069_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_069",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-27T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_069_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_069",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-03T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_070_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_070",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-16T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_070_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_070",
+    "membershipId": "mem_divya",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-21T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_071_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_071",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-09-26T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_071_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_071",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-09-27T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_071_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_071",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-02T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_072_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_072",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-08-13T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_072_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_072",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-18T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_072_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_072",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-21T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_073_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_073",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-08-10T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_074_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_074",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-07-09T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_074_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_074",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-13T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_074_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_074",
+    "membershipId": "mem_priya",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-11T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_075_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_075",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-09-15T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_075_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_075",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-09-20T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_076_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_076",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-10-06T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_076_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_076",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-11T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_076_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_076",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-08T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_076_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_076",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-12T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_077_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_077",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-07-27T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_077_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_077",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-30T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_077_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_077",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-04T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_077_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_077",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-30T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_078_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_078",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-01T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_078_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_078",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-06T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_079_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_079",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-08-24T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_079_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_079",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-25T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_080_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_080",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-09-04T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_081_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_081",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-10-07T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_081_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_081",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-12T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_081_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_081",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-09T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_082_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_082",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-07-29T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_082_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_082",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-08-01T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_083_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_083",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for pre-wedding.",
+    "createdAt": "2026-07-20T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_083_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_083",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-07-21T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_084_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_084",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-09-05T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_084_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_084",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-10T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_084_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_084",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-09T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_084_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_084",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-14T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_085_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_085",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-10-22T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_085_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_085",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-24T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_085_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_085",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-30T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_085_3",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_085",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-28T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_086_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_086",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-07-25T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_087_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_087",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-08-09T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_087_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_087",
+    "membershipId": "mem_priya",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-14T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_087_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_087",
+    "membershipId": "mem_priya",
+    "type": "MEETING",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-13T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_088_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_088",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-07-23T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_088_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_088",
+    "membershipId": "mem_karthik",
+    "type": "MEETING",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-25T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_089_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_089",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for engagement.",
+    "createdAt": "2026-09-06T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_089_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_089",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-09-11T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_090_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_090",
+    "membershipId": "mem_priya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-14T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_090_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_090",
+    "membershipId": "mem_priya",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-15T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_091_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_091",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-10-13T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_091_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_091",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-17T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_091_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_091",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-15T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_092_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_092",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for maternity.",
+    "createdAt": "2026-10-20T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_092_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_092",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-10-23T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_092_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_092",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-10-24T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_093_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_093",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-07-16T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_093_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_093",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-07-18T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_094_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_094",
+    "membershipId": "mem_divya",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-09-28T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_095_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_095",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for wedding.",
+    "createdAt": "2026-08-12T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_095_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_095",
+    "membershipId": "mem_karthik",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-16T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_096_0",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_096",
+    "membershipId": "mem_karthik",
+    "type": "NOTE",
+    "body": "Enquiry received for birthday.",
+    "createdAt": "2026-07-02T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_096_1",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_096",
+    "membershipId": "mem_karthik",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-07-07T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_lc_096_2",
+    "organizationId": "org_lenscraft",
+    "leadId": "ld_lc_096",
+    "membershipId": "mem_karthik",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-07-04T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_001_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_001",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-08-27T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_002_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_002",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-07-31T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_002_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_002",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-01T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_002_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_002",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-10T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_003_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_003",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-09-12T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_003_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_003",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-14T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_003_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_003",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-20T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_004_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_004",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-08-20T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_004_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_004",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-23T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_004_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_004",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-28T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_004_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_004",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-29T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_005_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_005",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-08-18T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_006_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_006",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-08-07T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_006_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_006",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-08T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_006_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_006",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-17T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_007_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_007",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-09-03T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_007_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_007",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-09-06T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_007_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_007",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-11T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_007_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_007",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-09T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_008_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_008",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-10-26T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_008_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_008",
+    "membershipId": "mem_neha",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-31T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_009_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_009",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-07-07T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_009_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_009",
+    "membershipId": "mem_neha",
+    "type": "CALL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-10T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_009_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_009",
+    "membershipId": "mem_neha",
+    "type": "MEETING",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-07-13T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_010_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_010",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-10-08T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_010_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_010",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-13T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_010_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_010",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-10T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_010_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_010",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-20T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_011_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_011",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-08-15T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_011_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_011",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-16T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_011_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_011",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-08-25T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_012_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_012",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-07-31T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_012_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_012",
+    "membershipId": "mem_neha",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-05T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_013_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_013",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-07-03T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_014_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_014",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-10-05T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_014_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_014",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-06T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_014_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_014",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-10-11T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_014_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_014",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-20T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_015_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_015",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-08-30T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_016_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_016",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-07-15T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_017_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_017",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-09-06T06:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_017_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_017",
+    "membershipId": "mem_neha",
+    "type": "EMAIL",
+    "body": "Follow-up: discussing with family.",
+    "createdAt": "2026-09-10T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_017_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_017",
+    "membershipId": "mem_neha",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-08T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_018_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_018",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-10-13T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_018_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_018",
+    "membershipId": "mem_neha",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-10-15T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_018_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_018",
+    "membershipId": "mem_neha",
+    "type": "CALL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-19T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_018_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_018",
+    "membershipId": "mem_neha",
+    "type": "EMAIL",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-10-22T05:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_019_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_019",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-07-03T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_020_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_020",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-09-18T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_020_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_020",
+    "membershipId": "mem_neha",
+    "type": "WHATSAPP",
+    "body": "Studio visit scheduled.",
+    "createdAt": "2026-09-19T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_020_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_020",
+    "membershipId": "mem_neha",
+    "type": "WHATSAPP",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-09-20T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_021_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_021",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-08-15T13:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_021_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_021",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-17T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_021_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_021",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-21T10:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_021_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_021",
+    "membershipId": "mem_asha",
+    "type": "WHATSAPP",
+    "body": "Called — interested, wants package details.",
+    "createdAt": "2026-08-18T12:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_022_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_022",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-07-30T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_022_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_022",
+    "membershipId": "mem_asha",
+    "type": "EMAIL",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-08-03T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_022_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_022",
+    "membershipId": "mem_asha",
+    "type": "CALL",
+    "body": "Shared portfolio link on WhatsApp.",
+    "createdAt": "2026-08-01T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_023_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_023",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-08-20T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_023_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_023",
+    "membershipId": "mem_neha",
+    "type": "EMAIL",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-24T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_024_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_024",
+    "membershipId": "mem_neha",
+    "type": "NOTE",
+    "body": "Enquiry received for corporate event.",
+    "createdAt": "2026-10-26T04:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_024_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_024",
+    "membershipId": "mem_neha",
+    "type": "MEETING",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-10-29T09:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_024_2",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_024",
+    "membershipId": "mem_neha",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-11-05T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_024_3",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_024",
+    "membershipId": "mem_neha",
+    "type": "WHATSAPP",
+    "body": "Sent quotation PDF.",
+    "createdAt": "2026-11-10T11:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_025_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_025",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for portrait.",
+    "createdAt": "2026-09-08T08:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_026_0",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_026",
+    "membershipId": "mem_asha",
+    "type": "NOTE",
+    "body": "Enquiry received for product shoot.",
+    "createdAt": "2026-08-15T07:30:00.000Z"
+  },
+  {
+    "id": "la_ld_px_026_1",
+    "organizationId": "org_pixelstory",
+    "leadId": "ld_px_026",
+    "membershipId": "mem_asha",
+    "type": "MEETING",
+    "body": "Negotiating on album add-on.",
+    "createdAt": "2026-08-16T10:30:00.000Z"
+  }
+]
