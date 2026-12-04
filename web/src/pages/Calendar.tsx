@@ -10,7 +10,7 @@ import { useBranch } from "@/lib/hooks";
 import { useMembers } from "@/lib/queries";
 import { useOrg } from "@/lib/session";
 import { time } from "@/lib/format";
-import { AvatarStack, Badge, BOOKING_TONE, Button, Card, EmptyState, PageHeader, Segmented, Select } from "@/components/ui";
+import { AvatarStack, Badge, BOOKING_TONE, Button, Card, EmptyState, PageHeader, Segmented, Select, TONE_DOT } from "@/components/ui";
 
 interface CalEvent {
   id: string;
@@ -69,9 +69,9 @@ export default function Calendar() {
           <Button onClick={() => (setCursor(new Date()), setSelected(new Date()))}>Today</Button>
         </div>
         <h2 className="ml-2 text-lg font-semibold">{format(cursor, "MMMM yyyy")}</h2>
-        <div className="ml-auto flex flex-wrap gap-2">
+        <div className="ml-auto flex flex-wrap gap-2 max-md:ml-0 max-md:grid max-md:w-full max-md:grid-cols-2">
           {!membership.assignmentScoped && (
-            <Select value={memberId} onChange={(e) => setMemberId(e.target.value)} className="h-9 w-48 py-1.5">
+            <Select value={memberId} onChange={(e) => setMemberId(e.target.value)} className="h-9 w-48 py-1.5 max-md:h-11 max-md:w-full" aria-label="Team member">
               <option value="">Whole team</option>
               {members.data?.filter((m) => ["PHOTOGRAPHER", "EDITOR", "FREELANCER", "OWNER"].includes(m.role)).map((m) => <option key={m.id} value={m.id}>{m.user.name}</option>)}
             </Select>
@@ -95,13 +95,19 @@ export default function Calendar() {
                     key={d.toISOString()}
                     onClick={() => setSelected(d)}
                     className={clsx(
-                      "flex min-h-[112px] flex-col border-b border-r border-ink-100 p-1.5 text-left transition hover:bg-ink-50/80 [&:nth-child(7n)]:border-r-0",
+                      "flex min-h-[112px] flex-col border-b border-r border-ink-100 p-1.5 text-left transition hover:bg-ink-50/80 active:bg-ink-100 max-md:min-h-[54px] max-md:items-center max-md:px-0.5 [&:nth-child(7n)]:border-r-0",
                       !inMonth && "bg-ink-50/50",
                       isSameDay(d, selected) && "bg-brand-50/60 ring-2 ring-inset ring-brand-300",
                     )}
                   >
                     <span className={clsx("mb-1 flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium", isToday(d) ? "bg-brand-600 text-white" : inMonth ? "text-ink-700" : "text-ink-300")}>{format(d, "d")}</span>
-                    <div className="space-y-0.5">
+                    {/* Phones: one dot per event (up to 3) instead of chips. */}
+                    {!!evs.length && (
+                      <span className="flex gap-0.5 md:hidden" aria-label={`${evs.length} events`}>
+                        {evs.slice(0, 3).map((e) => <span key={e.id} className={clsx("h-1.5 w-1.5 rounded-full", TONE_DOT[BOOKING_TONE[e.booking.status as BookingStatus] ?? "gray"])} />)}
+                      </span>
+                    )}
+                    <div className="space-y-0.5 max-md:hidden">
                       {evs.slice(0, 3).map((e) => (
                         <div key={e.id} className={clsx("truncate rounded border-l-2 px-1.5 py-0.5 text-[11px] font-medium", CHIP[BOOKING_TONE[e.booking.status as BookingStatus] ?? "gray"])}>
                           {time(e.startsAt).replace(":00", "")} {e.booking.title}
@@ -125,7 +131,7 @@ export default function Calendar() {
           ) : (
             [...new Set(monthEvents.map((e) => format(new Date(e.startsAt), "yyyy-MM-dd")))].map((k) => (
               <div key={k}>
-                <p className={clsx("sticky top-16 z-10 border-b border-ink-100 bg-ink-50/95 px-5 py-2 text-xs font-semibold uppercase tracking-wider backdrop-blur", isToday(new Date(k)) ? "text-brand-700" : "text-ink-500")}>
+                <p className={clsx("sticky top-16 z-10 border-b border-ink-100 bg-ink-50/95 px-5 py-2 text-xs font-semibold uppercase tracking-wider backdrop-blur max-md:top-[calc(56px+env(safe-area-inset-top))] max-md:px-4", isToday(new Date(k)) ? "text-brand-700" : "text-ink-500")}>
                   {format(new Date(k), "EEEE, d MMMM")}
                 </p>
                 <EventList events={byDay.get(k) ?? []} />
@@ -143,7 +149,7 @@ function EventList({ events }: { events: CalEvent[] }) {
     <ul className="divide-y divide-ink-100">
       {events.map((e) => (
         <li key={e.id}>
-          <Link to={`/bookings/${e.booking.id}`} className="block px-5 py-3.5 hover:bg-ink-50/70">
+          <Link to={`/bookings/${e.booking.id}`} className="block px-5 py-3.5 transition-colors hover:bg-ink-50/70 active:bg-ink-100 max-md:px-4">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate font-medium text-ink-900">{e.booking.title}</p>

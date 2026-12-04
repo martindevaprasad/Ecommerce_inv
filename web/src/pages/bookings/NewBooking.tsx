@@ -8,12 +8,12 @@ import clsx from "clsx";
 import { IconArrowLeft, IconCheck, IconPlus, IconSearch, IconTrash, IconX } from "@tabler/icons-react";
 import { ASSIGNMENT_ROLES, ASSIGNMENT_ROLE_LABEL, EVENT_TYPES } from "@shared/domain";
 import { api, type Page } from "@/lib/api";
-import { useAction, useBranch, useDebounced } from "@/lib/hooks";
+import { useAction, useBranch, useDebounced, usePageMeta } from "@/lib/hooks";
 import { useMembers, usePackages } from "@/lib/queries";
 import { useCan, useOrg } from "@/lib/session";
 import { money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
-import { Avatar, Button, Card, Field, Input, KeyValue, PageHeader, Select, Textarea } from "@/components/ui";
+import { Avatar, Button, Card, Field, Input, KeyValue, MobileOnly, PageHeader, Select, StickyActionBar, Textarea } from "@/components/ui";
 
 const schema = z.object({
   customerId: z.string().min(1, "Choose a customer"),
@@ -95,9 +95,11 @@ export default function NewBooking() {
     { success: (r) => `Booking ${r.data.number} created`, invalidate: [["bookings"], ["dash"], ["calendar"]], onSuccess: (r) => navigate(`/bookings/${r.data.id}`) },
   );
 
+  usePageMeta({ hideTabBar: true, fab: null });
+
   return (
     <form onSubmit={handleSubmit((f) => create.mutate(f))}>
-      <Link to="/bookings" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-ink-800"><IconArrowLeft size={16} /> Bookings</Link>
+      <Link to="/bookings" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Bookings</Link>
       <PageHeader title="New booking" description="Reserve dates, team and studio in one step. Conflicts are checked when you save." />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
@@ -157,15 +159,15 @@ export default function NewBooking() {
           >
             <div className="space-y-3">
               {events.fields.map((f, i) => (
-                <div key={f.id} className="grid gap-3 rounded-lg border border-ink-200 p-3 sm:grid-cols-12">
-                  <Field label="Name" className="sm:col-span-3" error={errors.events?.[i]?.name?.message}><Input {...register(`events.${i}.name`)} /></Field>
-                  <Field label="Date" className="sm:col-span-3" error={errors.events?.[i]?.day?.message}><Input type="date" {...register(`events.${i}.day`)} /></Field>
+                <div key={f.id} className="grid grid-cols-2 gap-3 rounded-lg border border-ink-200 p-3 sm:grid-cols-12">
+                  <Field label="Name" className="col-span-2 sm:col-span-3" error={errors.events?.[i]?.name?.message}><Input {...register(`events.${i}.name`)} /></Field>
+                  <Field label="Date" className="col-span-2 sm:col-span-3" error={errors.events?.[i]?.day?.message}><Input type="date" {...register(`events.${i}.day`)} /></Field>
                   <Field label="From" className="sm:col-span-2"><Input type="time" {...register(`events.${i}.start`)} /></Field>
                   <Field label="To" className="sm:col-span-2"><Input type="time" {...register(`events.${i}.end`)} /></Field>
-                  <div className="flex items-end sm:col-span-2">
+                  <div className="flex items-end max-sm:order-last max-sm:col-span-2 max-sm:justify-end sm:col-span-2">
                     <Button type="button" variant="ghost" size="icon" disabled={events.fields.length === 1} onClick={() => events.remove(i)} aria-label="Remove event"><IconTrash size={16} /></Button>
                   </div>
-                  <Field label="Venue" className="sm:col-span-12"><Input {...register(`events.${i}.venue`)} placeholder="Venue name & area" /></Field>
+                  <Field label="Venue" className="col-span-2 sm:col-span-12"><Input {...register(`events.${i}.venue`)} placeholder="Venue name & area" /></Field>
                 </div>
               ))}
             </div>
@@ -178,8 +180,8 @@ export default function NewBooking() {
                 return (
                   <div key={f.id} className="flex items-center gap-3 rounded-lg border border-ink-200 p-2.5">
                     {m && <Avatar name={m.user.name} size="sm" />}
-                    <span className="flex-1 text-sm font-medium">{m?.user.name}</span>
-                    <Select className="h-8 w-48 py-1 text-xs" {...register(`team.${i}.role`)}>{ASSIGNMENT_ROLES.map((r) => <option key={r} value={r}>{ASSIGNMENT_ROLE_LABEL[r]}</option>)}</Select>
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium">{m?.user.name}</span>
+                    <Select className="h-8 w-48 py-1 text-xs max-md:h-10 max-md:w-36" aria-label="Role" {...register(`team.${i}.role`)}>{ASSIGNMENT_ROLES.map((r) => <option key={r} value={r}>{ASSIGNMENT_ROLE_LABEL[r]}</option>)}</Select>
                     <Button type="button" variant="ghost" size="icon" onClick={() => team.remove(i)} aria-label="Remove"><IconX size={16} /></Button>
                   </div>
                 );
@@ -205,7 +207,7 @@ export default function NewBooking() {
                         type="button"
                         key={r.id}
                         onClick={() => setValue("resourceIds", on ? v.resourceIds.filter((x) => x !== r.id) : [...v.resourceIds, r.id])}
-                        className={clsx("rounded-lg border px-3 py-1.5 text-sm", on ? "border-brand-500 bg-brand-50 font-medium text-brand-700" : "border-ink-200 text-ink-600 hover:border-ink-300")}
+                        className={clsx("rounded-lg border px-3 py-1.5 text-sm transition active:scale-[0.97] max-md:min-h-[40px]", on ? "border-brand-500 bg-brand-50 font-medium text-brand-700" : "border-ink-200 text-ink-600 hover:border-ink-300")}
                       >
                         {on && <IconCheck size={13} className="mr-1 inline" />}
                         {r.name} <span className="text-xs text-ink-400">{r.type.toLowerCase()}</span>
@@ -252,13 +254,23 @@ export default function NewBooking() {
                   </button>
                 ))}
               </div>
-              <Button type="submit" variant="primary" size="lg" className="mt-4 w-full justify-center" loading={create.isPending}>
+              <Button type="submit" variant="primary" size="lg" className="mt-4 w-full justify-center max-md:hidden" loading={create.isPending}>
                 Create booking
               </Button>
             </Card>
           </div>
         </div>
       </div>
+      {/* Phones: total + submit pinned to the bottom (tab bar hidden). */}
+      <MobileOnly>
+        <StickyActionBar>
+          <div className="flex flex-col">
+            <span className="text-[12px] text-ink-500">Total</span>
+            <span className="font-display text-[17px] font-semibold tabular-nums text-ink-900">{money(price.total)}</span>
+          </div>
+          <Button type="submit" variant="primary" className="justify-center" loading={create.isPending}>Create booking</Button>
+        </StickyActionBar>
+      </MobileOnly>
     </form>
   );
 }

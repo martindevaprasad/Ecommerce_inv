@@ -238,3 +238,8 @@ export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promis
     </div>
   );
 }
+
+/** Renders its children on phones only (not mounted elsewhere). */
+export function MobileOnly({ children }: { children: ReactNode }) {
+  return useDevice().isMobile ? <>{children}</> : null;
+}
