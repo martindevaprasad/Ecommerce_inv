@@ -4,4 +4,5 @@ export * from "./form";
 export * from "./display";
 export * from "./overlay";
 export * from "./list";
+export * from "./responsive";
 export { AreaChart, BarList, ColumnBars, Donut, Funnel, PillBars, Sparkline } from "../charts";
