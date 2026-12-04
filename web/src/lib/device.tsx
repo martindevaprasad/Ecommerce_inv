@@ -60,11 +60,32 @@ export function useBreakpoint(): DeviceInfo {
   return info;
 }
 
+/** On touch screens, keep a focused field visible once the on-screen
+ *  keyboard has slid up (it shrinks the visual viewport, not the layout). */
+function useKeyboardAwareFocus(enabled: boolean) {
+  useEffect(() => {
+    if (!enabled) return;
+    let t: ReturnType<typeof setTimeout>;
+    const onFocus = (e: FocusEvent) => {
+      const el = e.target as HTMLElement;
+      if (!el.matches?.("input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea, select, [contenteditable=true]")) return;
+      clearTimeout(t);
+      t = setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 320);
+    };
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("focusin", onFocus);
+    };
+  }, [enabled]);
+}
+
 const DeviceContext = createContext<DeviceInfo | null>(null);
 
 /** One set of media listeners for the whole app. */
 export function DeviceProvider({ children }: { children: ReactNode }) {
   const info = useBreakpoint();
+  useKeyboardAwareFocus(info.isTouch);
   return <DeviceContext.Provider value={info}>{children}</DeviceContext.Provider>;
 }
 

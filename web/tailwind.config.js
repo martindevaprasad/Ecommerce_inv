@@ -8,12 +8,11 @@ export default {
     extend: {
       // Device classes: mobile = default (<768), tablet = md/lg (768–1279),
       // desktop = xl (≥1280). `tablet`/`desktop` are readable aliases.
+      // Orientation / touch are plugin variants below, not screens: raw
+      // screens would switch off Tailwind's `max-*` variants.
       screens: {
         tablet: "768px",
         desktop: "1280px",
-        portrait: { raw: "(orientation: portrait)" },
-        landscape: { raw: "(orientation: landscape)" },
-        touch: { raw: "(hover: none) and (pointer: coarse)" },
       },
       zIndex: { header: "30", fab: "35", nav: "40", sheet: "50", modal: "50", palette: "55", toast: "60" },
       fontFamily: {
@@ -73,5 +72,10 @@ export default {
         ".pr-safe": { paddingRight: "env(safe-area-inset-right)" },
         ".px-safe": { paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" },
       }),
+    ({ addVariant }) => {
+      addVariant("portrait", "@media (orientation: portrait)");
+      addVariant("landscape", "@media (orientation: landscape)");
+      addVariant("touch", "@media (hover: none) and (pointer: coarse)");
+    },
   ],
 };

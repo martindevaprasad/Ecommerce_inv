@@ -41,9 +41,21 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
   return (
     <div className={clsx("relative", className)}>
       <IconSearch size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
-      <input className="input rounded-full pl-10 pr-9" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <input
+        className="input rounded-full pl-10 pr-9"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        enterKeyHint="search"
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck={false}
+        onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+      />
       {value && (
-        <button type="button" onClick={() => onChange("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700" aria-label="Clear">
+        <button type="button" onClick={() => onChange("")} className="tap-target absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700" aria-label="Clear">
           <IconX size={13} />
         </button>
       )}
@@ -51,17 +63,20 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
   );
 }
 
-/** Pill segmented control — the standard filter pattern across list pages. */
+/** Pill segmented control — the standard filter pattern across list pages.
+ *  Full width on phones (scrolls sideways if the options don't fit). */
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; count?: number }[]; className?: string }) {
   return (
-    <div className={clsx("inline-flex h-10 items-center gap-0.5 rounded-full border border-ink-200/80 bg-ink-100/70 p-1", className)}>
+    <div role="radiogroup" className={clsx("inline-flex h-10 items-center gap-0.5 rounded-full border border-ink-200/80 bg-ink-100/70 p-1 max-md:no-scrollbar max-md:flex max-md:h-11 max-md:w-full max-md:overflow-x-auto", className)}>
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
+          role="radio"
+          aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={clsx(
-            "flex h-full items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-all",
+            "flex h-full items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-all active:scale-[0.97] max-md:flex-1 max-md:justify-center max-md:px-3 max-md:text-[13px]",
             value === o.value ? "bg-surface text-ink-900 shadow-[0_1px_3px_rgb(0_0_0/0.08)] dark:bg-white/10" : "text-ink-500 hover:text-ink-800",
           )}
         >
