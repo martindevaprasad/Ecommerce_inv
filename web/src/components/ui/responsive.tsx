@@ -31,9 +31,9 @@ export interface Column<T> {
  *
  * `minWidth` must be a literal `xl:` class, e.g. "xl:min-w-[900px]".
  */
-export function ResponsiveTable<T>({ rows, columns, rowKey, onRowClick, rowClassName, card, minWidth, tableClassName = "w-full text-sm" }: {
+export function ResponsiveTable<T>({ rows, columns, rowKey, onRowClick, rowClassName, card, minWidth, tableClassName = "w-full text-sm", scrollClassName = "overflow-x-auto" }: {
   rows: T[]; columns: Column<T>[]; rowKey: (row: T) => string; onRowClick?: (row: T) => void; rowClassName?: string;
-  card: (row: T) => ReactNode; minWidth?: string; tableClassName?: string;
+  card: (row: T) => ReactNode; minWidth?: string; tableClassName?: string; scrollClassName?: string;
 }) {
   const { isMobile } = useDevice();
   if (isMobile) {
@@ -55,7 +55,7 @@ export function ResponsiveTable<T>({ rows, columns, rowKey, onRowClick, rowClass
   }
   const vis = (c: Column<T>) => (c.priority === 3 ? "hidden xl:table-cell" : undefined);
   return (
-    <div className="overflow-x-auto">
+    <div className={scrollClassName}>
       <table className={clsx(tableClassName, minWidth)}>
         <thead>
           <tr>
@@ -139,7 +139,7 @@ export function StickyActionBar({ children, className }: { children: ReactNode; 
  * Load more button; on touch layouts it also loads the next page
  * automatically when scrolled into view (same fetchNextPage call).
  */
-export function LoadMoreFooter({ shown, total, noun, hasNext, loading, onLoadMore }: { shown: number; total?: number; noun: string; hasNext?: boolean; loading?: boolean; onLoadMore: () => void }) {
+export function LoadMoreFooter({ shown, total, noun, hasNext, loading, onLoadMore, className = "flex items-center justify-between border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-500" }: { shown: number; total?: number; noun: string; hasNext?: boolean; loading?: boolean; onLoadMore: () => void; className?: string }) {
   const { isTouch, isMobile } = useDevice();
   const ref = useRef<HTMLDivElement>(null);
   const load = useRef(onLoadMore);
@@ -152,8 +152,8 @@ export function LoadMoreFooter({ shown, total, noun, hasNext, loading, onLoadMor
     return () => io.disconnect();
   }, [isTouch, isMobile, hasNext, loading]);
   return (
-    <div ref={ref} className="flex items-center justify-between border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-500">
-      <span>Showing <strong className="text-ink-800">{shown}</strong> of {total ?? shown} {noun}</span>
+    <div ref={ref} className={className}>
+      <span>Showing <strong className="text-ink-800">{shown}</strong>{total != null && ` of ${total}`} {noun}</span>
       {hasNext && <Button size="sm" loading={loading} onClick={onLoadMore}>Load more</Button>}
     </div>
   );

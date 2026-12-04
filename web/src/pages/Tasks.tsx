@@ -6,13 +6,13 @@ import { isBefore, isToday, startOfDay, addDays } from "date-fns";
 import { IconCheck, IconChecklist, IconPlus } from "@tabler/icons-react";
 import { PRIORITIES, TASK_TYPES, TASK_TYPE_LABEL } from "@shared/domain";
 import { api } from "@/lib/api";
-import { useAction, useBranch } from "@/lib/hooks";
+import { useAction, useBranch, usePageMeta } from "@/lib/hooks";
 import { useMembers } from "@/lib/queries";
 import { useCan, useOrg } from "@/lib/session";
 import { toast } from "@/lib/store";
 import { relativeDay } from "@/lib/format";
 import type { Task } from "@/lib/types";
-import { Avatar, Badge, Button, EmptyState, Field, Input, Modal, PageHeader, Segmented, Select, SkeletonRows } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, Field, Input, Modal, PageHeader, PullToRefresh, Segmented, Select, SkeletonRows } from "@/components/ui";
 
 const BUCKETS = ["Overdue", "Today", "This week", "Later", "No date"] as const;
 function bucket(t: Task) {
@@ -58,16 +58,19 @@ export default function Tasks() {
     }
   };
 
+  usePageMeta({ fab: can("tasks.manage") ? { label: "New task", onClick: () => setCreating(true) } : null });
+
   return (
+    <PullToRefresh onRefresh={() => q.refetch()}>
     <div className="mx-auto max-w-4xl">
       <PageHeader
         icon={<IconChecklist />}
         title="Tasks"
         description="Your work across bookings and branches"
-        actions={can("tasks.manage") && <Button variant="primary" icon={<IconPlus size={16} />} onClick={() => setCreating(true)}>New task</Button>}
+        actions={can("tasks.manage") && <Button variant="primary" className="max-md:hidden" icon={<IconPlus size={16} />} onClick={() => setCreating(true)}>New task</Button>}
       />
-      <div className="mb-4 flex flex-wrap gap-2">
-        {!membership.assignmentScoped && <Segmented value={scope} onChange={setScope} options={[{ value: "mine", label: "Assigned to me" }, { value: "all", label: "Team" }]} />}
+      <div className="mb-4 flex flex-wrap gap-2 max-md:flex-nowrap">
+        {!membership.assignmentScoped && <Segmented value={scope} onChange={setScope} options={[{ value: "mine", label: <><span className="md:hidden">Mine</span><span className="max-md:hidden">Assigned to me</span></> }, { value: "all", label: "Team" }]} />}
         <Segmented value={show} onChange={setShow} options={[{ value: "open", label: "Open" }, { value: "done", label: "Completed" }]} />
       </div>
 
@@ -84,16 +87,16 @@ export default function Tasks() {
               </h3>
               <ul className="card divide-y divide-ink-100">
                 {grouped[b].map((t) => (
-                  <li key={t.id} className="flex items-center gap-3 px-4 py-3">
+                  <li key={t.id} className="flex items-center gap-3 px-4 py-3 max-md:min-h-[60px]">
                     <button
                       onClick={() => toggle(t)}
-                      className={clsx("flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition", t.status === "DONE" ? "border-emerald-500 bg-emerald-500 text-white" : "border-ink-300 hover:border-brand-500 hover:bg-brand-50")}
+                      className={clsx("tap-target flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 max-md:h-6 max-md:w-6", t.status === "DONE" ? "border-emerald-500 bg-emerald-500 text-white" : "border-ink-300 hover:border-brand-500 hover:bg-brand-50")}
                       aria-label="Toggle done"
                     >
                       {t.status === "DONE" && <IconCheck size={12} />}
                     </button>
                     <div className="min-w-0 flex-1">
-                      <p className={clsx("text-sm", t.status === "DONE" ? "text-ink-400 line-through" : "text-ink-900")}>{t.title}</p>
+                      <p className={clsx("text-sm max-md:text-[15px]", t.status === "DONE" ? "text-ink-400 line-through" : "text-ink-900")}>{t.title}</p>
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-500">
                         <span>{TASK_TYPE_LABEL[t.type as keyof typeof TASK_TYPE_LABEL] ?? t.type}</span>
                         {t.booking && <Link to={`/bookings/${t.booking.id}`} className="text-brand-600 hover:underline">{t.booking.number}</Link>}
@@ -112,6 +115,7 @@ export default function Tasks() {
       )}
       <NewTaskModal open={creating} onClose={() => setCreating(false)} />
     </div>
+    </PullToRefresh>
   );
 }
 

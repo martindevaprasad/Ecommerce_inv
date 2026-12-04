@@ -8,7 +8,7 @@ import { useCan } from "@/lib/session";
 import { date, money, moneyCompact } from "@/lib/format";
 import type { Invoice, Payment } from "@/lib/types";
 import { BarList, Donut } from "@/components/charts";
-import { Badge, Button, Card, EmptyState, LogoTile, PageHeader, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, LoadMoreFooter, LogoTile, MobileCard, PageHeader, ResponsiveTable, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
 import { RecordPaymentModal, type PayableInvoice } from "./RecordPaymentModal";
 
 interface Summary {
@@ -34,7 +34,7 @@ export default function Finance() {
     <div>
       <PageHeader icon={<IconReceipt />} title="Finance" description="Invoices, collections and expenses. Cash collected is tracked separately from revenue earned." />
 
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 lg:grid-cols-4 max-sm:[&>*]:w-[80%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start">
         <Stat loading={!s} label="Collected (YTD)" value={moneyCompact(s?.collectedThisYear)} icon={<IconCash size={17} />} tone="emerald" />
         <Stat loading={!s} label="Outstanding" value={moneyCompact(s?.outstanding)} icon={<IconReceipt size={17} />} tone="amber" hint={`${collectedPct}% of invoiced collected`} />
         <Stat loading={!s} label="Overdue" value={moneyCompact(s?.overdueAmount)} icon={<IconAlertTriangle size={17} />} tone="rose" hint={`${s?.overdueCount ?? 0} invoices`} />
@@ -54,7 +54,7 @@ export default function Finance() {
             {tab === "expenses" && <ExpensesTab branchId={branchId} />}
           </div>
         </div>
-        <div className="space-y-6">
+        <div className="space-y-6 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0 xl:block xl:space-y-6">
           <Card title="Collection health">
             <div className="flex items-center gap-5">
               <Donut
@@ -103,53 +103,65 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
           <SearchInput value={search} onChange={setSearch} placeholder="Invoice # or customer" className="w-full sm:ml-auto sm:w-64" />
         </div>
         {list.isLoading ? <SkeletonRows rows={8} /> : !rows.length ? <EmptyState title="No invoices" /> : (
-          <div className="overflow-x-auto scrollbar-thin">
-            <table className="w-full min-w-[820px] text-[13px]">
-              <thead>
-                <tr>
-                  <th className="table-head">Invoice</th>
-                  <th className="table-head">Customer</th>
-                  <th className="table-head">Due</th>
-                  <th className="table-head text-right">Total</th>
-                  <th className="table-head text-right">Balance</th>
-                  <th className="table-head">Status</th>
-                  <th className="table-head" />
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((i) => (
-                  <tr key={i.id}>
-                    <td className="table-cell">
-                      <p className="font-medium text-ink-900">{i.number}</p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-400">
-                        <Link to={`/bookings/${i.booking.id}`} className="hover:text-brand-600">{i.booking.number}</Link>
-                        {i.booking.branch && <span className="rounded-full bg-ink-100 px-1.5 text-[10px] font-semibold leading-4 text-ink-500">{i.booking.branch.code}</span>}
-                      </p>
-                    </td>
-                    <td className="table-cell">
-                      <Link to={`/customers/${i.customer.id}`} className="flex items-center gap-2.5 hover:text-brand-700">
-                        <LogoTile name={i.customer.name} className="!h-8 !w-8 !text-[11px]" />
-                        <span className="font-medium text-ink-800">{i.customer.name}</span>
-                      </Link>
-                    </td>
-                    <td className="table-cell text-ink-600">{date(i.dueDate)}</td>
-                    <td className="table-cell text-right tabular-nums">{money(i.total)}</td>
-                    <td className="table-cell text-right font-medium tabular-nums">{i.total - i.amountPaid ? money(i.total - i.amountPaid) : <span className="text-ink-400">—</span>}</td>
-                    <td className="table-cell"><StatusBadge status={i.status} /></td>
-                    <td className="table-cell text-right">
-                      {i.total > i.amountPaid && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ResponsiveTable
+            rows={rows}
+            rowKey={(i) => i.id}
+            tableClassName="w-full text-[13px]"
+            scrollClassName="overflow-x-auto scrollbar-thin"
+            minWidth="xl:min-w-[820px]"
+            columns={[
+              {
+                key: "invoice",
+                header: "Invoice",
+                cell: (i) => (
+                  <>
+                    <p className="font-medium text-ink-900">{i.number}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-400">
+                      <Link to={`/bookings/${i.booking.id}`} className="hover:text-brand-600">{i.booking.number}</Link>
+                      {i.booking.branch && <span className="rounded-full bg-ink-100 px-1.5 text-[10px] font-semibold leading-4 text-ink-500">{i.booking.branch.code}</span>}
+                    </p>
+                  </>
+                ),
+              },
+              {
+                key: "customer",
+                header: "Customer",
+                cell: (i) => (
+                  <Link to={`/customers/${i.customer.id}`} className="flex items-center gap-2.5 hover:text-brand-700">
+                    <LogoTile name={i.customer.name} className="!h-8 !w-8 !text-[11px]" />
+                    <span className="font-medium text-ink-800">{i.customer.name}</span>
+                  </Link>
+                ),
+              },
+              { key: "due", header: "Due", priority: 3, cellClassName: "text-ink-600", cell: (i) => date(i.dueDate) },
+              { key: "total", header: "Total", priority: 3, className: "text-right", cellClassName: "tabular-nums", cell: (i) => money(i.total) },
+              { key: "balance", header: "Balance", className: "text-right", cellClassName: "font-medium tabular-nums", cell: (i) => (i.total - i.amountPaid ? money(i.total - i.amountPaid) : <span className="text-ink-400">—</span>) },
+              { key: "status", header: "Status", cell: (i) => <StatusBadge status={i.status} /> },
+              { key: "action", header: "", className: "text-right", cell: (i) => i.total > i.amountPaid && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button> },
+            ]}
+            card={(i) => {
+              const balance = i.total - i.amountPaid;
+              return (
+                <MobileCard
+                  leading={<LogoTile name={i.customer.name} className="!h-9 !w-9 !text-[11px]" />}
+                  title={i.customer.name}
+                  subtitle={`${i.number} · due ${date(i.dueDate)}`}
+                  aside={<StatusBadge status={i.status} />}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[13px] text-ink-500">
+                      <span className="font-semibold tabular-nums text-ink-900">{balance ? money(balance) : money(i.total)}</span> {balance ? "due" : "paid"}
+                      {balance > 0 && balance !== i.total && <span> of {money(i.total)}</span>}
+                    </span>
+                    {balance > 0 && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button>}
+                  </div>
+                </MobileCard>
+              );
+            }}
+          />
         )}
         {!!rows.length && (
-          <div className="flex items-center justify-between border-t border-ink-100 px-6 py-3 text-[12.5px] text-ink-500">
-            <span>Showing <strong className="text-ink-800">{rows.length}</strong> invoices</span>
-            {list.hasNextPage && <Button size="sm" loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
-          </div>
+          <LoadMoreFooter className="flex items-center justify-between border-t border-ink-100 px-6 py-3 text-[12.5px] text-ink-500 max-md:px-4" shown={rows.length} noun="invoices" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
         )}
       </div>
       <RecordPaymentModal invoice={pay} onClose={() => setPay(null)} />
@@ -170,11 +182,11 @@ function PaymentsTab({ branchId }: { branchId: string | null }) {
       {list.isLoading ? <SkeletonRows rows={8} /> : !rows.length ? <EmptyState title="No payments yet" /> : (
         <ul className="divide-y divide-ink-100">
           {rows.map((p) => (
-            <li key={p.id} className="flex items-center gap-4 px-5 py-3">
+            <li key={p.id} className="flex items-center gap-4 px-5 py-3 max-md:gap-3 max-md:px-4">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><IconCash size={17} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink-900">{p.customer?.name}</p>
-                <p className="text-xs text-ink-500">{date(p.paidAt)} · {p.method.replace("_", " ")} · {p.kind.toLowerCase()} · {p.invoice?.number}{p.reference && ` · ${p.reference}`}</p>
+                <p className="text-xs text-ink-500 max-md:truncate">{date(p.paidAt)} · {p.method.replace("_", " ")} · {p.kind.toLowerCase()} · {p.invoice?.number}{p.reference && ` · ${p.reference}`}</p>
               </div>
               <span className="font-semibold tabular-nums text-emerald-600">+{money(p.amount)}</span>
             </li>
@@ -191,7 +203,7 @@ function ExpensesTab({ branchId }: { branchId: string | null }) {
   return (
     <div className="card overflow-hidden">
       {q.isLoading ? <SkeletonRows rows={8} /> : !q.data?.length ? <EmptyState title="No expenses recorded" /> : (
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full text-sm">
           <thead><tr><th className="table-head">Date</th><th className="table-head">Category</th><th className="table-head">Branch</th><th className="table-head text-right">Amount</th></tr></thead>
           <tbody>
             {q.data.map((e) => (
@@ -203,7 +215,7 @@ function ExpensesTab({ branchId }: { branchId: string | null }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </div>
   );
