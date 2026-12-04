@@ -1,6 +1,8 @@
-import { forwardRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { Children, forwardRef, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import clsx from "clsx";
-import { IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+import { IconCheck, IconChevronDown, IconSearch, IconX } from "@tabler/icons-react";
+import { useDevice } from "@/lib/device";
+import { BottomSheet } from "./overlay";
 
 export function Field({ label, error, hint, children, className, required }: { label?: string; error?: string; hint?: string; children: ReactNode; className?: string; required?: boolean }) {
   return (
@@ -17,24 +19,97 @@ export function Field({ label, error, hint, children, className, required }: { l
   );
 }
 
+/** Mobile keyboard defaults per input type (any explicit prop wins). */
+const TYPE_DEFAULTS: Record<string, InputHTMLAttributes<HTMLInputElement>> = {
+  number: { inputMode: "decimal" },
+  tel: { inputMode: "tel", autoComplete: "tel" },
+  email: { inputMode: "email", autoCapitalize: "off", autoCorrect: "off", spellCheck: false },
+  url: { inputMode: "url", autoCapitalize: "off", autoCorrect: "off", spellCheck: false },
+};
+
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }>(function Input({ className, invalid, ...rest }, ref) {
-  return <input ref={ref} className={clsx("input", invalid && "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15", className)} {...rest} />;
+  return <input ref={ref} aria-invalid={invalid || undefined} {...TYPE_DEFAULTS[rest.type ?? ""]} className={clsx("input", invalid && "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15", className)} {...rest} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
   return <textarea ref={ref} className={clsx("input min-h-[88px] resize-y", className)} {...rest} />;
 });
 
+/**
+ * Native select. On phones, lists with more than 6 options open a bottom
+ * sheet picker instead (searchable past 15). The real <select> stays in the
+ * DOM as the source of truth, so register()/value/onChange work unchanged.
+ */
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
+  const { isMobile } = useDevice();
+  const inner = useRef<HTMLSelectElement | null>(null);
+  const [open, setOpen] = useState(false);
+  const [label, setLabel] = useState("");
+  const usePicker = isMobile && Children.toArray(children).length > 6;
+  const setRefs = (el: HTMLSelectElement | null) => {
+    inner.current = el;
+    if (typeof ref === "function") ref(el);
+    else if (ref) ref.current = el;
+  };
+  // Mirror the selected text for the picker button's accessible name.
+  useLayoutEffect(() => {
+    if (usePicker) setLabel(inner.current?.selectedOptions[0]?.text ?? "");
+  });
   return (
     <div className="relative">
-      <select ref={ref} className={clsx("input cursor-pointer appearance-none pr-9", className)} {...rest}>
+      <select ref={setRefs} className={clsx("input cursor-pointer appearance-none pr-9", className)} {...rest} tabIndex={usePicker ? -1 : rest.tabIndex} aria-hidden={usePicker || undefined}>
         {children}
       </select>
       <IconChevronDown size={15} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+      {usePicker && (
+        <>
+          <button type="button" disabled={rest.disabled} onClick={() => setOpen(true)} className="absolute inset-0 rounded-2xl disabled:cursor-not-allowed" aria-haspopup="listbox" aria-label={label || "Choose"} />
+          {open && inner.current && <SelectSheet select={inner.current} onClose={() => setOpen(false)} onPicked={setLabel} />}
+        </>
+      )}
     </div>
   );
 });
+
+const nativeSelectValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")!.set!;
+
+function SelectSheet({ select, onClose, onPicked }: { select: HTMLSelectElement; onClose: () => void; onPicked: (label: string) => void }) {
+  const options = [...select.options].map((o) => ({ value: o.value, label: o.text, disabled: o.disabled }));
+  const [q, setQ] = useState("");
+  const searchable = options.length > 15;
+  const shown = q ? options.filter((o) => o.label.toLowerCase().includes(q.toLowerCase())) : options;
+  const pick = (o: (typeof options)[number]) => {
+    // Set through the native setter and fire a real change event, so
+    // React's onChange and react-hook-form both see it.
+    nativeSelectValue.call(select, o.value);
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    onPicked(o.label);
+    onClose();
+  };
+  return (
+    <BottomSheet open onClose={onClose} ariaLabel="Choose an option" expandable={options.length > 8}>
+      {searchable && (
+        <div className="sticky top-0 z-10 bg-surface px-2 pb-2">
+          <SearchInput value={q} onChange={setQ} placeholder="Search…" />
+        </div>
+      )}
+      <ul role="listbox" className="px-1">
+        {shown.map((o) => {
+          const selected = o.value === select.value;
+          return (
+            <li key={o.value} role="option" aria-selected={selected}>
+              <button type="button" disabled={o.disabled} onClick={() => pick(o)} className={clsx("flex min-h-[50px] w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] transition active:bg-ink-100 disabled:opacity-40", selected ? "font-semibold text-brand-700" : "text-ink-800")}>
+                <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                {selected && <IconCheck size={18} className="shrink-0 text-brand-600" />}
+              </button>
+            </li>
+          );
+        })}
+        {!shown.length && <li className="px-3 py-8 text-center text-[14px] text-ink-500">No matches</li>}
+      </ul>
+    </BottomSheet>
+  );
+}
 
 /** Pill search field. */
 export function SearchInput({ value, onChange, placeholder = "Search…", className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {

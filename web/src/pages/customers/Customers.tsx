@@ -139,10 +139,10 @@ function NewCustomerModal({ open, onClose }: { open: boolean; onClose: () => voi
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" required error={errors.name?.message} className="sm:col-span-2"><Input autoFocus {...register("name")} /></Field>
-        <Field label="Phone"><Input {...register("phone")} /></Field>
+        <Field label="Phone"><Input type="tel" {...register("phone")} /></Field>
         <Field label="Email" error={errors.email?.message}><Input type="email" {...register("email")} /></Field>
         <Field label="Type"><Select {...register("type")}><option value="INDIVIDUAL">Individual</option><option value="BUSINESS">Business</option></Select></Field>
-        <Field label="City"><Input {...register("city")} /></Field>
+        <Field label="City"><Input autoComplete="address-level2" {...register("city")} /></Field>
         <Field label="Home branch"><Select {...register("branchId")}>{branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>
         <Field label="Source"><Select {...register("source")}><option value="">—</option>{LEAD_SOURCES.map((s) => <option key={s} value={s}>{LEAD_SOURCE_LABEL[s]}</option>)}</Select></Field>
         <Field label="Tags" hint="Comma separated, e.g. VIP, Repeat" className="sm:col-span-2"><Input {...register("tags")} /></Field>

@@ -22,10 +22,10 @@ export default function Settings() {
       <div className="space-y-6">
         <Card title="Organization profile" action={<Badge tone="brand">{org.plan} plan</Badge>}>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Name"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
+            <Field label="Name"><Input autoComplete="organization" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
             <Field label="Business type"><Input value={f.businessType} onChange={(e) => setF({ ...f, businessType: e.target.value })} /></Field>
-            <Field label="Email"><Input value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
-            <Field label="Phone"><Input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
+            <Field label="Email"><Input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
+            <Field label="Phone"><Input type="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
             <Field label="Workspace URL" hint="Contact support to change"><Input value={`/o/${org.slug}`} disabled /></Field>
             <Field label="Currency · Time zone"><Input value={`${org.currency} · ${org.timezone}`} disabled /></Field>
             <Field label="Brand colour" className="sm:col-span-2">

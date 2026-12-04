@@ -71,7 +71,7 @@ export function NewLeadModal({ open, onClose }: { open: boolean; onClose: () => 
         <Field label="Customer name" required error={errors.name?.message} className="sm:col-span-2">
           <Input autoFocus {...register("name")} invalid={!!errors.name} placeholder="e.g. Ananya Krishnan" />
         </Field>
-        <Field label="Phone" error={errors.phone?.message}><Input {...register("phone")} placeholder="+91 98xxx xxxxx" invalid={!!errors.phone} /></Field>
+        <Field label="Phone" error={errors.phone?.message}><Input type="tel" {...register("phone")} placeholder="+91 98xxx xxxxx" invalid={!!errors.phone} /></Field>
         <Field label="Email" error={errors.email?.message}><Input type="email" {...register("email")} invalid={!!errors.email} /></Field>
 
         {!!dupes.data?.length && (

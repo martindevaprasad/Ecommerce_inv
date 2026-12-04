@@ -51,10 +51,10 @@ export default function Login() {
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4">
             <Field label="Work email" error={formState.errors.email?.message}>
-              <Input type="email" autoComplete="email" placeholder="you@studio.com" className="h-10" {...register("email")} invalid={!!formState.errors.email} />
+              <Input type="email" autoComplete="email" enterKeyHint="next" placeholder="you@studio.com" className="h-10" {...register("email")} invalid={!!formState.errors.email} />
             </Field>
             <Field label="Password" error={formState.errors.password?.message}>
-              <Input type="password" autoComplete="current-password" placeholder="••••••••" className="h-10" {...register("password")} invalid={!!formState.errors.password} />
+              <Input type="password" autoComplete="current-password" enterKeyHint="go" placeholder="••••••••" className="h-10" {...register("password")} invalid={!!formState.errors.password} />
             </Field>
             {error && <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[13px] text-rose-700">{error}</p>}
             <Button type="submit" variant="primary" size="lg" className="w-full justify-center" loading={formState.isSubmitting}>

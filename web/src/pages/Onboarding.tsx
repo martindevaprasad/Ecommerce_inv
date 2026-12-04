@@ -132,12 +132,12 @@ export default function Onboarding() {
           {d.step === 0 && (
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Studio name" required className="sm:col-span-2">
-                <Input autoFocus value={d.name} placeholder="LensCraft Photography" onChange={(e) => set({ name: e.target.value, ...(slugTouched ? {} : { slug: slugify(e.target.value) }) })} />
+                <Input autoFocus autoComplete="organization" value={d.name} placeholder="LensCraft Photography" onChange={(e) => set({ name: e.target.value, ...(slugTouched ? {} : { slug: slugify(e.target.value) }) })} />
               </Field>
               <Field label="Workspace URL" required className="sm:col-span-2" error={slugCheck.data?.available === false ? "That URL is taken" : undefined} hint={slugCheck.data?.available ? "Available ✓" : undefined}>
                 <div className="flex items-center overflow-hidden rounded-lg border border-ink-200 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10">
                   <span className="border-r border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-500">app.shutterdesk.io/o/</span>
-                  <input className="flex-1 px-3 py-2 text-sm outline-none" value={d.slug} onChange={(e) => (setSlugTouched(true), set({ slug: slugify(e.target.value) }))} />
+                  <input className="min-w-0 flex-1 px-3 py-2 text-sm outline-none" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Workspace URL" value={d.slug} onChange={(e) => (setSlugTouched(true), set({ slug: slugify(e.target.value) }))} />
                 </div>
               </Field>
               <Field label="Business type" className="sm:col-span-2">
@@ -146,7 +146,7 @@ export default function Onboarding() {
                 </Select>
               </Field>
               <Field label="Business email"><Input type="email" value={d.email} onChange={(e) => set({ email: e.target.value })} /></Field>
-              <Field label="Business phone"><Input value={d.phone} onChange={(e) => set({ phone: e.target.value })} /></Field>
+              <Field label="Business phone"><Input type="tel" value={d.phone} onChange={(e) => set({ phone: e.target.value })} /></Field>
               <Field label="Brand colour" className="sm:col-span-2">
                 <div className="flex gap-2">
                   {COLORS.map((c) => (
@@ -160,11 +160,11 @@ export default function Onboarding() {
           {d.step === 1 && (
             <div className="grid gap-4 sm:grid-cols-6">
               <Field label="Branch name" required className="sm:col-span-4"><Input autoFocus value={d.branch.name} placeholder="Chennai Studio" onChange={(e) => setBranch({ name: e.target.value })} /></Field>
-              <Field label="Code" required className="sm:col-span-2" hint="2–5 letters"><Input value={d.branch.code} maxLength={5} placeholder="CHN" onChange={(e) => setBranch({ code: e.target.value.toUpperCase() })} /></Field>
-              <Field label="City" required className="sm:col-span-3"><Input value={d.branch.city} onChange={(e) => setBranch({ city: e.target.value })} /></Field>
-              <Field label="State" className="sm:col-span-3"><Input value={d.branch.state} onChange={(e) => setBranch({ state: e.target.value })} /></Field>
-              <Field label="Address" className="sm:col-span-6"><Input value={d.branch.address} onChange={(e) => setBranch({ address: e.target.value })} /></Field>
-              <Field label="Contact number" className="sm:col-span-3"><Input value={d.branch.phone} onChange={(e) => setBranch({ phone: e.target.value })} /></Field>
+              <Field label="Code" required className="sm:col-span-2" hint="2–5 letters"><Input autoCapitalize="characters" value={d.branch.code} maxLength={5} placeholder="CHN" onChange={(e) => setBranch({ code: e.target.value.toUpperCase() })} /></Field>
+              <Field label="City" required className="sm:col-span-3"><Input autoComplete="address-level2" value={d.branch.city} onChange={(e) => setBranch({ city: e.target.value })} /></Field>
+              <Field label="State" className="sm:col-span-3"><Input autoComplete="address-level1" value={d.branch.state} onChange={(e) => setBranch({ state: e.target.value })} /></Field>
+              <Field label="Address" className="sm:col-span-6"><Input autoComplete="street-address" value={d.branch.address} onChange={(e) => setBranch({ address: e.target.value })} /></Field>
+              <Field label="Contact number" className="sm:col-span-3"><Input type="tel" value={d.branch.phone} onChange={(e) => setBranch({ phone: e.target.value })} /></Field>
               <p className="text-xs text-ink-500 sm:col-span-6">Single-location studio? This becomes your only branch — you can add more later from Team & branches.</p>
             </div>
           )}
