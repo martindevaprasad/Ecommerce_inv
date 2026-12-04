@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import {
   IconActivity,
@@ -26,11 +26,12 @@ import {
 import { BOOKING_STATUS_LABEL, LEAD_SOURCE_LABEL, LEAD_STATUSES, LEAD_STATUS_LABEL, type BookingStatus, type LeadSource, type LeadStatus } from "@shared/domain";
 import { api, type Page } from "@/lib/api";
 import { useBranch } from "@/lib/hooks";
+import { useDevice } from "@/lib/device";
 import { useCan, useMe, useOrg } from "@/lib/session";
 import { ago, date, money, moneyCompact, relativeDay, time } from "@/lib/format";
 import type { Payment, Task } from "@/lib/types";
 import { ColumnBars, Funnel, PillBars } from "@/components/charts";
-import { Avatar, AvatarStack, Badge, BOOKING_TONE, Card, CardLink, Dot, EmptyState, LogoTile, Progress, Skeleton, SkeletonRows, Stat, StatusBadge, TONE_DOT } from "@/components/ui";
+import { Avatar, AvatarStack, Badge, BOOKING_TONE, Card, CardLink, Dot, EmptyState, LogoTile, MobileCard, Progress, PullToRefresh, Skeleton, SkeletonRows, Stat, StatusBadge, TONE_DOT } from "@/components/ui";
 
 interface Kpis {
   // Optional: an API from before trends were added omits them.
@@ -62,18 +63,21 @@ export default function Dashboard() {
   // Widgets fetch independently so a slow one never blocks the rest.
   const kpis = useQuery({ queryKey: ["dash", "kpis", branchId], queryFn: () => api.get<{ data: Kpis }>("/dashboard/kpis", { branchId }).then((r) => r.data) });
   const k = kpis.data;
+  const qc = useQueryClient();
 
   return (
+    <PullToRefresh onRefresh={() => Promise.all([qc.invalidateQueries({ queryKey: ["dash"] }), qc.invalidateQueries({ queryKey: ["payments"] })])}>
     <div className="space-y-5">
       {/* Row 1 — insight, health, welcome */}
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
         <InsightCard k={k} className="lg:col-span-4" />
         {finance ? <CollectionHealthCard branchId={branchId} className="lg:col-span-4" /> : <SetupCard steps={organization.onboarding} className="lg:col-span-4" />}
-        <WelcomeCard k={k} className="lg:col-span-4" />
+        <WelcomeCard k={k} className="md:col-span-2 lg:col-span-4" />
       </div>
 
       {/* Row 2 — KPIs */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Phones: KPI tiles scroll sideways, snapping tile by tile. */}
+      <div className="grid grid-cols-1 gap-5 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*]:w-[80%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start">
         {sales && <Stat loading={!k} label="New enquiries" value={k?.newLeads} delta={k?.deltas?.leads} hint="This month" trend={k?.trends?.leads} icon={<IconTargetArrow />} />}
         {finance && <Stat loading={!k} label="Collected" value={moneyCompact(k?.collectedThisMonth)} delta={k?.deltas?.collected} hint="This month" trend={k?.trends?.collected} icon={<IconCash />} tone="emerald" />}
         <Stat loading={!k} label="Upcoming shoots" value={k?.upcomingShoots} hint="Next 30 days" trend={k?.trends?.shoots} icon={<IconCalendarEvent />} tone="sky" />
@@ -113,6 +117,7 @@ export default function Dashboard() {
         </div>
       )}
     </div>
+    </PullToRefresh>
   );
 }
 
@@ -320,6 +325,7 @@ function SourcesCard({ branchId, className }: { branchId: string | null; classNa
 // ─── Tables & lists ──────────────────────────────────────────────────────────
 
 function RecentPaymentsCard({ branchId, className }: { branchId: string | null; className?: string }) {
+  const { isMobile } = useDevice();
   const q = useQuery({ queryKey: ["payments", "recent", branchId], queryFn: () => api.get<Page<Payment>>("/payments", { branchId, limit: 6 }).then((r) => r.data) });
   const first = q.data?.at(-1);
   const lastP = q.data?.[0];
@@ -335,6 +341,21 @@ function RecentPaymentsCard({ branchId, className }: { branchId: string | null; 
         <SkeletonRows rows={5} />
       ) : !q.data?.length ? (
         <EmptyState icon={<IconCash />} title="No payments yet" />
+      ) : isMobile ? (
+        <ul className="divide-y divide-ink-100">
+          {q.data.map((p) => (
+            <li key={p.id}>
+              <MobileCard
+                to={p.booking ? `/bookings/${p.booking.id}` : undefined}
+                className="rounded-2xl px-3 py-3"
+                leading={<LogoTile name={p.customer?.name ?? "?"} />}
+                title={p.customer?.name}
+                subtitle={`${date(p.paidAt, "d MMM")}, ${time(p.paidAt)} · ${p.kind.charAt(0) + p.kind.slice(1).toLowerCase()} · ${p.method.replace("_", " ")}`}
+                aside={<p className="text-[14px] font-medium tabular-nums text-emerald-700">+{money(p.amount)}</p>}
+              />
+            </li>
+          ))}
+        </ul>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-[13px]">
@@ -547,12 +568,13 @@ function BranchCard() {
       {q.isLoading ? (
         <SkeletonRows rows={3} />
       ) : (
+        <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
           <thead>
             <tr>
               <th className="table-head">Branch</th>
               <th className="table-head">Collected</th>
-              <th className="table-head text-right">Active</th>
+              <th className="table-head text-right max-sm:hidden">Active</th>
               <th className="table-head text-right">Win rate</th>
             </tr>
           </thead>
@@ -570,14 +592,15 @@ function BranchCard() {
                 </td>
                 <td className="table-cell">
                   <p className="font-medium text-ink-900">{money(b.revenue)}</p>
-                  <Progress value={(b.revenue / top) * 100} className="mt-1.5 w-28" />
+                  <Progress value={(b.revenue / top) * 100} className="mt-1.5 w-28 max-sm:w-20" />
                 </td>
-                <td className="table-cell text-right">{b.activeBookings}</td>
+                <td className="table-cell text-right max-sm:hidden">{b.activeBookings}</td>
                 <td className="table-cell text-right"><Badge tone={b.conversion >= 50 ? "green" : "amber"}>{b.conversion}%</Badge></td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </Card>
   );

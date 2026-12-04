@@ -110,7 +110,7 @@ export function Card({ title, description, action, icon, children, className, bo
   return (
     <section className={clsx("card flex flex-col", className)}>
       {(title || action) && (
-        <header className="flex items-start justify-between gap-3 px-6 pb-2 pt-5">
+        <header className="flex items-start justify-between gap-3 px-4 pb-2 pt-5 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             {icon && <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-200/80 bg-surface/80 text-ink-600 [&>svg]:h-[17px] [&>svg]:w-[17px]">{icon}</span>}
             <div className="min-w-0">
@@ -121,8 +121,8 @@ export function Card({ title, description, action, icon, children, className, bo
           {action}
         </header>
       )}
-      <div className={clsx("flex-1", bodyClassName ?? "px-6 pb-6 pt-3")}>{children}</div>
-      {footer && <footer className="border-t border-ink-100 px-6 py-3.5">{footer}</footer>}
+      <div className={clsx("flex-1", bodyClassName ?? "px-4 pb-5 pt-3 sm:px-6 sm:pb-6")}>{children}</div>
+      {footer && <footer className="border-t border-ink-100 px-4 py-3.5 sm:px-6">{footer}</footer>}
     </section>
   );
 }

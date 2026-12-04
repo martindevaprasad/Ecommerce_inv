@@ -23,7 +23,7 @@ import { useCan } from "@/lib/session";
 import { useMembers } from "@/lib/queries";
 import { toast } from "@/lib/store";
 import { date, dateTime, money, relativeDay, time } from "@/lib/format";
-import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, Menu, MenuItem, Modal, Progress, Select, SkeletonRows, StatusBadge, Textarea } from "@/components/ui";
+import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, Menu, MenuItem, Modal, Progress, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
 import { RecordPaymentModal, type PayableInvoice } from "../finance/RecordPaymentModal";
 
 interface Detail {
@@ -84,7 +84,7 @@ export default function BookingDetail() {
 
   return (
     <div>
-      <Link to="/bookings" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-ink-800"><IconArrowLeft size={16} /> Bookings</Link>
+      <Link to="/bookings" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Bookings</Link>
 
       {/* Header */}
       <div className="card mb-6 p-5">
@@ -102,13 +102,13 @@ export default function BookingDetail() {
             </p>
           </div>
           {!!b.allowedTransitions.length && (
-            <div className="flex gap-2">
+            <StickyActionBar>
               {primary && (
-                <Button variant="primary" icon={<IconCheck size={16} />} onClick={() => setTransition(primary)}>
+                <Button variant="primary" className="max-md:min-w-0 max-md:!flex-[2] max-md:overflow-hidden" icon={<IconCheck size={16} />} onClick={() => setTransition(primary)}>
                   Mark {BOOKING_STATUS_LABEL[primary].toLowerCase()}
                 </Button>
               )}
-              <Menu align="right" trigger={() => <Button icon={<IconChevronDown size={16} />}>More</Button>}>
+              <Menu align="right" title="Booking status" trigger={() => <Button className="max-md:h-12 max-md:w-full max-md:justify-center" icon={<IconChevronDown size={16} />}>More</Button>}>
                 {(close) => (
                   <>
                     {forward.slice(1).map((s) => (
@@ -120,7 +120,7 @@ export default function BookingDetail() {
                   </>
                 )}
               </Menu>
-            </div>
+            </StickyActionBar>
           )}
         </div>
 
@@ -201,9 +201,9 @@ export default function BookingDetail() {
                       <p className="text-sm font-medium text-ink-900">{a.membership.user.name}</p>
                       <p className="text-xs text-ink-500">{ASSIGNMENT_ROLE_LABEL[a.role as keyof typeof ASSIGNMENT_ROLE_LABEL] ?? a.role}</p>
                     </div>
-                    {a.membership.user.phone && <a href={`tel:${a.membership.user.phone}`} className="rounded-lg p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-700"><IconPhone size={16} /></a>}
+                    {a.membership.user.phone && <a href={`tel:${a.membership.user.phone}`} aria-label={`Call ${a.membership.user.name}`} className="tap-target rounded-lg p-2 text-ink-400 hover:bg-ink-100 hover:text-ink-700 active:bg-ink-100"><IconPhone size={16} /></a>}
                     {can("bookings.update") && (
-                      <button onClick={() => removeAssignment.mutate(a.id)} className="rounded-lg p-2 text-ink-300 opacity-0 hover:bg-rose-50 hover:text-rose-600 group-hover:opacity-100" aria-label="Remove">
+                      <button onClick={() => removeAssignment.mutate(a.id)} className="tap-target rounded-lg p-2 text-ink-300 opacity-0 hover:bg-rose-50 hover:text-rose-600 focus-visible:opacity-100 active:bg-rose-50 group-hover:opacity-100 touch:opacity-100" aria-label={`Remove ${a.membership.user.name}`}>
                         <IconTrash size={16} />
                       </button>
                     )}
@@ -222,7 +222,7 @@ export default function BookingDetail() {
                     <button
                       disabled={!can("tasks.manage")}
                       onClick={() => toggleTask.mutate(t)}
-                      className={clsx("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition", t.status === "DONE" ? "border-emerald-500 bg-emerald-500 text-white" : "border-ink-300 hover:border-brand-500")}
+                      className={clsx("tap-target flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition", t.status === "DONE" ? "border-emerald-500 bg-emerald-500 text-white" : "border-ink-300 hover:border-brand-500")}
                     >
                       {t.status === "DONE" && <IconCheck size={13} />}
                     </button>
@@ -273,7 +273,7 @@ export default function BookingDetail() {
         </div>
 
         {/* Sidebar */}
-        <div className="space-y-6">
+        <div className="space-y-6 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0 xl:block xl:space-y-6">
           <Card title="Customer">
             <Link to={`/customers/${b.customer.id}`} className="flex items-center gap-3">
               <Avatar name={b.customer.name} />
