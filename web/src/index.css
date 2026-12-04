@@ -82,7 +82,26 @@
      scroll frame and makes the app feel stuck. */
   body {
     @apply min-h-screen font-sans text-[13.5px] leading-[1.5] text-ink-800;
+    min-height: 100dvh;
     background-color: rgb(var(--canvas));
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Kill the 300ms double-tap delay on every control. */
+  button, a, [role="button"], label, summary, input[type="checkbox"], input[type="radio"] {
+    touch-action: manipulation;
+  }
+
+  /* ─── Phone (<768px) ───────────────────────────────────────────────── */
+  @media (max-width: 767.98px) {
+    body {
+      font-size: 15px;
+      /* no rubber-band bleed or browser pull-to-refresh behind our own */
+      overscroll-behavior-y: none;
+    }
+    /* ≥16px stops iOS Safari zooming into a focused field. */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
   }
   body::before {
     content: "";
@@ -197,6 +216,48 @@
     @apply rounded-r-2xl;
   }
 
+  /* ─── Touch ergonomics ─────────────────────────────────────────────── */
+  /* Grows the hit area to ≥44×44 on touch screens without changing what
+     the control looks like (mouse users see and get exactly the same). */
+  @media (hover: none) and (pointer: coarse) {
+    .tap-target {
+      position: relative;
+    }
+    .tap-target::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+  /* Pressed feedback that replaces hover on touch. */
+  .pressable {
+    @apply transition-[transform,background-color] duration-100 active:scale-[0.98] active:bg-ink-900/[0.04] dark:active:bg-white/[0.06];
+  }
+  /* App chrome (bars, nav) is not text to select. Never use on content. */
+  .chrome {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  @media (max-width: 767.98px) {
+    .input {
+      @apply h-11 rounded-2xl;
+    }
+    .label {
+      @apply text-[13px];
+    }
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--ink-300)) transparent;
@@ -247,3 +308,13 @@
 .dark .ring-sky-200 { --tw-ring-color: rgb(14 165 233 / 0.3); }
 .dark .ring-cyan-200 { --tw-ring-color: rgb(6 182 212 / 0.3); }
 .dark .ring-pink-200 { --tw-ring-color: rgb(236 72 153 / 0.3); }
+
+/* ─── Motion ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

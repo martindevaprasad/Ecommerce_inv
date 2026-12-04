@@ -6,6 +6,16 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
+      // Device classes: mobile = default (<768), tablet = md/lg (768–1279),
+      // desktop = xl (≥1280). `tablet`/`desktop` are readable aliases.
+      screens: {
+        tablet: "768px",
+        desktop: "1280px",
+        portrait: { raw: "(orientation: portrait)" },
+        landscape: { raw: "(orientation: landscape)" },
+        touch: { raw: "(hover: none) and (pointer: coarse)" },
+      },
+      zIndex: { header: "30", fab: "35", nav: "40", sheet: "50", modal: "50", palette: "55", toast: "60" },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["'Inter Tight'", "Inter", "sans-serif"],
@@ -36,6 +46,8 @@ export default {
         "slide-up": { from: { opacity: 0, transform: "translateY(6px) scale(.99)" }, to: { opacity: 1, transform: "none" } },
         "slide-in-right": { from: { transform: "translateX(100%)" }, to: { transform: "none" } },
         "slide-in-left": { from: { transform: "translateX(-100%)" }, to: { transform: "none" } },
+        "sheet-up": { from: { transform: "translateY(100%)" }, to: { transform: "none" } },
+        "push-in": { from: { opacity: 0, transform: "translateX(24px)" }, to: { opacity: 1, transform: "none" } },
         shimmer: { "100%": { transform: "translateX(100%)" } },
         "pulse-dot": { "0%,100%": { opacity: 1 }, "50%": { opacity: 0.35 } },
       },
@@ -44,10 +56,22 @@ export default {
         "slide-up": "slide-up .18s cubic-bezier(.2,.8,.2,1)",
         "slide-in-right": "slide-in-right .28s cubic-bezier(.2,.8,.2,1)",
         "slide-in-left": "slide-in-left .25s cubic-bezier(.2,.8,.2,1)",
+        "sheet-up": "sheet-up .32s cubic-bezier(.2,.9,.25,1)",
+        "push-in": "push-in .24s cubic-bezier(.2,.8,.2,1)",
         shimmer: "shimmer 1.4s infinite",
         "pulse-dot": "pulse-dot 2s ease-in-out infinite",
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Safe-area (notch / home indicator) padding. Needs viewport-fit=cover.
+    ({ addUtilities }) =>
+      addUtilities({
+        ".pt-safe": { paddingTop: "env(safe-area-inset-top)" },
+        ".pb-safe": { paddingBottom: "env(safe-area-inset-bottom)" },
+        ".pl-safe": { paddingLeft: "env(safe-area-inset-left)" },
+        ".pr-safe": { paddingRight: "env(safe-area-inset-right)" },
+        ".px-safe": { paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" },
+      }),
+  ],
 };
