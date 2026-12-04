@@ -9,7 +9,7 @@ import { useCan } from "@/lib/session";
 import { toast } from "@/lib/store";
 import { date, moneyCompact, relativeDay } from "@/lib/format";
 import type { Lead } from "@/lib/types";
-import { Avatar, Badge, Button, EmptyState, ErrorState, LEAD_TONE, LeadStatusBadge, PageHeader, SearchInput, Segmented, Skeleton, StatusBadge } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, ErrorState, LEAD_TONE, LeadStatusBadge, MobileCard, PageHeader, PullToRefresh, ResponsiveTable, SearchInput, Segmented, Skeleton, StatusBadge } from "@/components/ui";
 import { LeadDrawer } from "./LeadDrawer";
 import { NewLeadModal } from "./NewLeadModal";
 import { ConvertLeadModal, LostReasonModal } from "./LeadModals";
@@ -63,26 +63,29 @@ export default function Leads() {
   const pipelineValue = leads.data?.filter((l) => !["WON", "LOST"].includes(l.status)).reduce((s, l) => s + (l.budget ?? 0), 0) ?? 0;
 
   return (
-    <div>
+    <PullToRefresh onRefresh={() => leads.refetch()}>
       <PageHeader
         icon={<IconTargetArrow />}
         title="Leads"
         description={leads.data ? `${openCount} open enquiries · ${moneyCompact(pipelineValue)} in pipeline` : "Track every enquiry from first contact to booking"}
-        actions={can("leads.create") && <Button variant="primary" icon={<IconPlus size={16} />} onClick={() => setNew("1")}>New enquiry</Button>}
+        actions={can("leads.create") && <Button variant="primary" className="max-md:hidden" icon={<IconPlus size={16} />} onClick={() => setNew("1")}>New enquiry</Button>}
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <SearchInput value={search} onChange={setSearch} placeholder="Search name, phone, venue…" className="w-full sm:w-72" />
-        <Segmented value={mine} onChange={setMine} options={[{ value: "all", label: "Everyone" }, { value: "mine", label: "Assigned to me" }]} />
-        <div className="ml-auto">
-          <Segmented
-            value={view as "board" | "list"}
-            onChange={setView}
-            options={[
-              { value: "board", label: <><IconLayoutKanban size={15} /> Board</> },
-              { value: "list", label: <><IconList size={15} /> List</> },
-            ]}
-          />
+        {/* Phones: both toggles share one row; md+ keeps the original layout. */}
+        <div className="flex w-full gap-2 md:contents">
+          <Segmented value={mine} onChange={setMine} options={[{ value: "all", label: "Everyone" }, { value: "mine", label: <><span className="md:hidden">Mine</span><span className="max-md:hidden">Assigned to me</span></> }]} />
+          <div className="ml-auto max-md:w-[46%] max-md:shrink-0">
+            <Segmented
+              value={view as "board" | "list"}
+              onChange={setView}
+              options={[
+                { value: "board", label: <><IconLayoutKanban size={15} /> Board</> },
+                { value: "list", label: <><IconList size={15} /> List</> },
+              ]}
+            />
+          </div>
         </div>
       </div>
 
@@ -93,8 +96,8 @@ export default function Leads() {
       ) : (
         // Fixed-height board: the page stays put, each column scrolls on its
         // own, and horizontal scrolling snaps column by column.
-        <div className="-mx-4 h-[calc(100vh-232px)] min-h-[460px] snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-4 pb-3 scrollbar-thin sm:-mx-6 sm:px-6">
-          <div className="flex h-full min-w-max gap-4">
+        <div className="-mx-4 h-[calc(100vh-232px)] min-h-[460px] snap-x snap-mandatory scroll-px-4 overflow-x-auto overscroll-x-contain px-4 pb-3 scrollbar-thin max-md:no-scrollbar max-md:h-[calc(100dvh-var(--tabbar-h,0px)-262px)] max-md:min-h-[380px] sm:-mx-6 sm:px-6 md:h-[calc(100dvh-232px)]">
+          <div className="flex h-full min-w-max gap-4 max-md:gap-3">
             {LEAD_STATUSES.map((status) => (
               <Column
                 key={status}
@@ -115,7 +118,7 @@ export default function Leads() {
       <LeadDrawer id={openId || null} onClose={() => setOpenId(null)} onConvert={setConvertLead} onLost={setLostLead} />
       <ConvertLeadModal lead={convertLead} onClose={() => setConvertLead(null)} />
       <LostReasonModal lead={lostLead} onClose={() => setLostLead(null)} onConfirm={(l, reason) => move(l, "LOST", { lostReason: reason })} />
-    </div>
+    </PullToRefresh>
   );
 }
 
@@ -125,7 +128,7 @@ function Column({ status, leads, loading, onOpen, onDrop, onAdd, canDrag }: { st
   return (
     <section
       className={clsx(
-        "glass flex h-full w-[300px] shrink-0 snap-start flex-col rounded-[24px] transition-[box-shadow,border-color] duration-150",
+        "glass flex h-full w-[300px] shrink-0 snap-start flex-col rounded-[24px] transition-[box-shadow,border-color] duration-150 max-md:w-[calc(100vw-56px)] max-md:max-w-[340px]",
         over && "!border-brand-500 shadow-[0_0_0_4px_rgb(var(--brand-500)/0.15)]",
       )}
       onDragOver={(e) => {
@@ -151,7 +154,7 @@ function Column({ status, leads, loading, onOpen, onDrop, onAdd, canDrag }: { st
         <span className="rounded-full bg-ink-100 px-2 text-[11px] font-semibold leading-5 text-ink-600">{leads.length}</span>
         <span className="ml-auto text-[11.5px] font-medium tabular-nums text-ink-400">{total ? moneyCompact(total) : ""}</span>
         {onAdd && (
-          <button onClick={onAdd} className="flex h-7 w-7 items-center justify-center rounded-full border border-ink-200 bg-surface text-ink-500 transition hover:text-ink-900" aria-label="New enquiry">
+          <button onClick={onAdd} className="tap-target flex h-7 w-7 items-center justify-center rounded-full border border-ink-200 bg-surface text-ink-500 transition hover:text-ink-900 active:scale-95" aria-label="New enquiry">
             <IconPlus size={14} />
           </button>
         )}
@@ -189,7 +192,7 @@ function LeadCard({ lead, onOpen, draggable }: { lead: Lead; onOpen: () => void;
       onClick={onOpen}
       className={clsx(
         // shrink-0 keeps cards at full height inside the scrolling column
-        "group w-full shrink-0 cursor-pointer rounded-2xl border border-ink-200/70 bg-surface p-3.5 text-left shadow-[0_1px_2px_rgb(20_18_50/0.05)] transition-[box-shadow,border-color,opacity] duration-150 hover:border-ink-300 hover:shadow-raised",
+        "group w-full shrink-0 cursor-pointer rounded-2xl border border-ink-200/70 bg-surface p-3.5 text-left shadow-[0_1px_2px_rgb(20_18_50/0.05)] transition-[box-shadow,border-color,opacity,transform] duration-150 hover:border-ink-300 hover:shadow-raised active:scale-[0.98]",
         draggable && "active:cursor-grabbing",
         dragging && "opacity-40",
       )}
@@ -225,43 +228,37 @@ function LeadTable({ leads, loading, onOpen }: { leads?: Lead[]; loading: boolea
   if (loading) return <div className="card"><Skeleton className="m-4 h-40" /></div>;
   if (!leads?.length) return <div className="card"><EmptyState icon={<IconTargetArrow />} title="No leads found" /></div>;
   return (
-    <div className="card overflow-x-auto">
-      <table className="w-full min-w-[860px] text-sm">
-        <thead>
-          <tr>
-            <th className="table-head">Name</th>
-            <th className="table-head">Status</th>
-            <th className="table-head">Event</th>
-            <th className="table-head">Source</th>
-            <th className="table-head text-right">Budget</th>
-            <th className="table-head">Owner</th>
-            <th className="table-head">Follow-up</th>
-            <th className="table-head">Priority</th>
-          </tr>
-        </thead>
-        <tbody>
-          {leads.map((l) => (
-            <tr key={l.id} onClick={() => onOpen(l.id)} className="cursor-pointer hover:bg-ink-50/70">
-              <td className="table-cell">
-                <p className="font-medium text-ink-900">{l.name}</p>
-                <p className="text-xs text-ink-500">{l.phone}</p>
-              </td>
-              <td className="table-cell"><LeadStatusBadge status={l.status} /></td>
-              <td className="table-cell">
-                <p>{l.eventType}</p>
-                <p className="text-xs text-ink-500">{date(l.eventDate)}</p>
-              </td>
-              <td className="table-cell text-ink-600">{LEAD_SOURCE_LABEL[l.source as LeadSource]}</td>
-              <td className="table-cell text-right tabular-nums">{moneyCompact(l.budget)}</td>
-              <td className="table-cell">
-                {l.assignedTo ? <span className="flex items-center gap-2"><Avatar name={l.assignedTo.user.name} size="xs" />{l.assignedTo.user.name.split(" ")[0]}</span> : <IconUser size={16} className="text-ink-300" />}
-              </td>
-              <td className="table-cell text-ink-600">{l.nextFollowUp ? relativeDay(l.nextFollowUp) : "—"}</td>
-              <td className="table-cell"><StatusBadge status={l.priority} dot={false} /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="card overflow-x-auto max-md:overflow-hidden">
+      <ResponsiveTable
+        rows={leads}
+        rowKey={(l) => l.id}
+        onRowClick={(l) => onOpen(l.id)}
+        rowClassName="cursor-pointer hover:bg-ink-50/70"
+        minWidth="xl:min-w-[860px]"
+        columns={[
+          { key: "name", header: "Name", cell: (l) => (<><p className="font-medium text-ink-900">{l.name}</p><p className="text-xs text-ink-500">{l.phone}</p></>) },
+          { key: "status", header: "Status", cell: (l) => <LeadStatusBadge status={l.status} /> },
+          { key: "event", header: "Event", cell: (l) => (<><p>{l.eventType}</p><p className="text-xs text-ink-500">{date(l.eventDate)}</p></>) },
+          { key: "source", header: "Source", priority: 3, cellClassName: "text-ink-600", cell: (l) => LEAD_SOURCE_LABEL[l.source as LeadSource] },
+          { key: "budget", header: "Budget", className: "text-right", cellClassName: "tabular-nums", cell: (l) => moneyCompact(l.budget) },
+          { key: "owner", header: "Owner", priority: 3, cell: (l) => (l.assignedTo ? <span className="flex items-center gap-2"><Avatar name={l.assignedTo.user.name} size="xs" />{l.assignedTo.user.name.split(" ")[0]}</span> : <IconUser size={16} className="text-ink-300" />) },
+          { key: "follow", header: "Follow-up", cellClassName: "text-ink-600", cell: (l) => (l.nextFollowUp ? relativeDay(l.nextFollowUp) : "—") },
+          { key: "priority", header: "Priority", priority: 3, cell: (l) => <StatusBadge status={l.priority} dot={false} /> },
+        ]}
+        card={(l) => (
+          <MobileCard
+            title={l.name}
+            subtitle={<>{l.eventType}{l.eventDate && ` · ${date(l.eventDate, "d MMM yy")}`}</>}
+            aside={<LeadStatusBadge status={l.status} />}
+          >
+            <div className="flex items-center gap-2 text-[12.5px] text-ink-500">
+              {l.budget != null && <span className="font-semibold tabular-nums text-ink-800">{moneyCompact(l.budget)}</span>}
+              <StatusBadge status={l.priority} dot={false} />
+              {l.nextFollowUp && <span className="ml-auto flex items-center gap-1"><IconClock size={13} />{relativeDay(l.nextFollowUp)}</span>}
+            </div>
+          </MobileCard>
+        )}
+      />
       <p className="px-4 py-2.5 text-xs text-ink-500">{leads.length} leads · <Badge>{leads.filter((l) => l.status === "WON").length} won</Badge></p>
     </div>
   );

@@ -7,7 +7,7 @@ import { useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan } from "@/lib/session";
 import { date, money, relativeDay } from "@/lib/format";
 import type { BookingListItem } from "@/lib/types";
-import { AvatarStack, Badge, BookingStatusBadge, Button, EmptyState, ErrorState, PageHeader, Progress, SearchInput, Segmented, SkeletonRows } from "@/components/ui";
+import { AvatarStack, Badge, BookingStatusBadge, Button, EmptyState, ErrorState, LoadMoreFooter, MobileCard, PageHeader, Progress, PullToRefresh, ResponsiveTable, SearchInput, Segmented, SkeletonRows } from "@/components/ui";
 
 // Lifecycle groups keep the filter bar short while statuses stay granular.
 const GROUPS = {
@@ -20,6 +20,8 @@ const GROUPS = {
   cancelled: { label: "Cancelled", statuses: "CANCELLED" },
 } as const;
 type Group = keyof typeof GROUPS;
+
+const paidPct = (b: BookingListItem) => (b.totalAmount && b.paid != null ? (b.paid / b.totalAmount) * 100 : null);
 
 export default function Bookings() {
   const branchId = useBranch();
@@ -41,12 +43,12 @@ export default function Bookings() {
   const countFor = (g: Group) => (g === "all" ? Object.values(counts).reduce((s, n) => s + n, 0) : GROUPS[g].statuses.split(",").reduce((s, st) => s + (counts[st] ?? 0), 0));
 
   return (
-    <div>
+    <PullToRefresh onRefresh={() => list.refetch()}>
       <PageHeader
         icon={<IconCalendarEvent />}
         title="Bookings"
         description="Every shoot from tentative hold to final delivery"
-        actions={can("bookings.create") && <Link to="/bookings/new"><Button variant="primary" icon={<IconCalendarPlus size={16} />}>New booking</Button></Link>}
+        actions={can("bookings.create") && <Link to="/bookings/new" className="max-md:hidden"><Button variant="primary" icon={<IconCalendarPlus size={16} />}>New booking</Button></Link>}
       />
       <div className="card overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-ink-100 p-3 lg:flex-row lg:items-center">
@@ -62,75 +64,102 @@ export default function Bookings() {
         ) : !rows.length ? (
           <EmptyState icon={<IconCalendarEvent />} title="No bookings here" description="Try another filter or create a booking." />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-sm">
-              <thead>
-                <tr>
-                  <th className="table-head">Booking</th>
-                  <th className="table-head">Customer</th>
-                  <th className="table-head">Event date</th>
-                  <th className="table-head">Team</th>
-                  <th className="table-head">Status</th>
-                  <th className="table-head w-48 text-right">Payment</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((b) => {
+          <ResponsiveTable
+            rows={rows}
+            rowKey={(b) => b.id}
+            onRowClick={(b) => navigate(`/bookings/${b.id}`)}
+            rowClassName="group cursor-pointer hover:bg-ink-50"
+            minWidth="xl:min-w-[900px]"
+            columns={[
+              {
+                key: "booking",
+                header: "Booking",
+                cell: (b) => (
+                  <>
+                    <p className="font-medium text-ink-900 group-hover:text-brand-700">{b.title}</p>
+                    <p className="flex items-center gap-1.5 text-xs text-ink-500">
+                      {b.number} <Badge className="!px-1 !py-0 text-[10px]">{b.branch.code}</Badge>
+                    </p>
+                  </>
+                ),
+              },
+              {
+                key: "customer",
+                header: "Customer",
+                cell: (b) => (
+                  <>
+                    <p className="text-ink-800">{b.customer.name}</p>
+                    <p className="text-xs text-ink-500">{b.customer.phone}</p>
+                  </>
+                ),
+              },
+              {
+                key: "date",
+                header: "Event date",
+                cell: (b) => {
                   const first = b.events[0];
                   const upcoming = first && new Date(first.startsAt) > new Date();
-                  const pct = b.totalAmount && b.paid != null ? (b.paid / b.totalAmount) * 100 : null;
-                  return (
-                    <tr key={b.id} onClick={() => navigate(`/bookings/${b.id}`)} className="group cursor-pointer hover:bg-ink-50">
-                      <td className="table-cell">
-                        <p className="font-medium text-ink-900 group-hover:text-brand-700">{b.title}</p>
-                        <p className="flex items-center gap-1.5 text-xs text-ink-500">
-                          {b.number} <Badge className="!px-1 !py-0 text-[10px]">{b.branch.code}</Badge>
-                        </p>
-                      </td>
-                      <td className="table-cell">
-                        <p className="text-ink-800">{b.customer.name}</p>
-                        <p className="text-xs text-ink-500">{b.customer.phone}</p>
-                      </td>
-                      <td className="table-cell">
-                        {first ? (
-                          <>
-                            <p className={upcoming ? "font-medium text-ink-900" : "text-ink-600"}>{upcoming ? relativeDay(first.startsAt) : date(first.startsAt)}</p>
-                            <p className="max-w-[200px] truncate text-xs text-ink-500">
-                              {b.events.length > 1 ? `${b.events.length} events · ` : ""}
-                              {first.venue}
-                            </p>
-                          </>
-                        ) : "—"}
-                      </td>
-                      <td className="table-cell">{b.assignments.length ? <AvatarStack names={b.assignments.map((a) => a.membership.user.name)} /> : <span className="text-xs text-amber-600">Unassigned</span>}</td>
-                      <td className="table-cell"><BookingStatusBadge status={b.status} /></td>
-                      <td className="table-cell text-right">
-                        {b.totalAmount != null ? (
-                          <>
-                            <p className="font-medium tabular-nums text-ink-900">{money(b.totalAmount)}</p>
-                            {pct != null && (
-                              <div className="mt-1 flex items-center justify-end gap-2">
-                                <Progress value={pct} tone={pct >= 100 ? "emerald" : "brand"} className="w-20" />
-                                <span className="w-9 text-right text-[11px] text-ink-500">{Math.round(pct)}%</span>
-                              </div>
-                            )}
-                          </>
-                        ) : <span className="text-ink-400">—</span>}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                  return first ? (
+                    <>
+                      <p className={upcoming ? "font-medium text-ink-900" : "text-ink-600"}>{upcoming ? relativeDay(first.startsAt) : date(first.startsAt)}</p>
+                      <p className="max-w-[200px] truncate text-xs text-ink-500">
+                        {b.events.length > 1 ? `${b.events.length} events · ` : ""}
+                        {first.venue}
+                      </p>
+                    </>
+                  ) : "—";
+                },
+              },
+              { key: "team", header: "Team", priority: 3, cell: (b) => (b.assignments.length ? <AvatarStack names={b.assignments.map((a) => a.membership.user.name)} /> : <span className="text-xs text-amber-600">Unassigned</span>) },
+              { key: "status", header: "Status", cell: (b) => <BookingStatusBadge status={b.status} /> },
+              {
+                key: "payment",
+                header: "Payment",
+                className: "text-right",
+                cell: (b) => {
+                  const pct = paidPct(b);
+                  return b.totalAmount != null ? (
+                    <>
+                      <p className="font-medium tabular-nums text-ink-900">{money(b.totalAmount)}</p>
+                      {pct != null && (
+                        <div className="mt-1 flex items-center justify-end gap-2">
+                          <Progress value={pct} tone={pct >= 100 ? "emerald" : "brand"} className="w-20" />
+                          <span className="w-9 text-right text-[11px] text-ink-500">{Math.round(pct)}%</span>
+                        </div>
+                      )}
+                    </>
+                  ) : <span className="text-ink-400">—</span>;
+                },
+              },
+            ]}
+            card={(b) => {
+              const first = b.events[0];
+              const upcoming = first && new Date(first.startsAt) > new Date();
+              const pct = paidPct(b);
+              return (
+                <MobileCard
+                  title={b.title}
+                  subtitle={<>{b.customer.name}{first && <> · <span className={upcoming ? "font-medium text-ink-700" : undefined}>{upcoming ? relativeDay(first.startsAt) : date(first.startsAt)}</span></>}</>}
+                  aside={<BookingStatusBadge status={b.status} />}
+                >
+                  <div className="flex items-center justify-between gap-3 text-[12.5px] text-ink-500">
+                    <span className="truncate">{b.number} · {b.branch.code}{first?.venue ? ` · ${first.venue}` : ""}</span>
+                    {b.totalAmount != null && (
+                      <span className="flex shrink-0 items-center gap-2">
+                        {pct != null && <Progress value={pct} tone={pct >= 100 ? "emerald" : "brand"} className="w-12" />}
+                        <span className="font-medium tabular-nums text-ink-800">{money(b.totalAmount)}</span>
+                      </span>
+                    )}
+                  </div>
+                </MobileCard>
+              );
+            }}
+          />
         )}
         {!!rows.length && (
-          <div className="flex items-center justify-between border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-500">
-            <span>Showing <strong className="text-ink-800">{rows.length}</strong> of {list.data?.pages[0]?.total ?? rows.length} bookings</span>
-            {list.hasNextPage && <Button size="sm" loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
-          </div>
+          <LoadMoreFooter shown={rows.length} total={list.data?.pages[0]?.total} noun="bookings" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
         )}
       </div>
-    </div>
+    </PullToRefresh>
   );
 }

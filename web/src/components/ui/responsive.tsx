@@ -176,14 +176,24 @@ export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promis
     const el = ref.current;
     if (!enabled || !el) return;
     let startY: number | null = null;
+    let startX = 0;
     let dist = 0;
+    // A touch inside an inner scroller that isn't at its top (a kanban
+    // column, a table) belongs to that scroller, not to pull-to-refresh.
+    const innerScrolled = (t: EventTarget | null) => {
+      for (let n = t as HTMLElement | null; n && n !== el; n = n.parentElement) if (n.scrollTop > 0) return true;
+      return false;
+    };
     const onStart = (e: TouchEvent) => {
-      startY = window.scrollY <= 0 && !document.body.style.overflow ? e.touches[0].clientY : null;
+      startY = window.scrollY <= 0 && !document.body.style.overflow && !innerScrolled(e.target) ? e.touches[0].clientY : null;
+      startX = e.touches[0].clientX;
       dist = 0;
     };
     const onMove = (e: TouchEvent) => {
       if (startY == null) return;
       const dy = e.touches[0].clientY - startY;
+      // Sideways swipe (board, carousels): hand it back to the browser.
+      if (!dist && Math.abs(e.touches[0].clientX - startX) > Math.abs(dy)) return void (startY = null);
       if (dy <= 0 || window.scrollY > 0) return void (dist && setPull((dist = 0)));
       e.preventDefault();
       dist = Math.min(120, dy * 0.5);

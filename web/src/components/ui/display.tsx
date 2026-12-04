@@ -205,14 +205,14 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 export function PageHeader({ title, description, actions, children, icon }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; children?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="mb-7">
+    <div className="mb-5 md:mb-7">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
           {icon && (
             <span className="glass hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-ink-700 shadow-card sm:flex [&>svg]:h-[22px] [&>svg]:w-[22px]">{icon}</span>
           )}
           <div className="min-w-0">
-            <h1 className="text-[26px] font-medium leading-tight sm:text-[30px]">{title}</h1>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] md:font-medium md:tracking-[-0.02em] sm:text-[30px]">{title}</h1>
             {description && <div className="mt-1 text-[13.5px] text-ink-500">{description}</div>}
           </div>
         </div>

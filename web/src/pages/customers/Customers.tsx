@@ -11,7 +11,7 @@ import { useAction, useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan, useOrg } from "@/lib/session";
 import { date, money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
-import { Avatar, Badge, Button, EmptyState, ErrorState, Field, Input, Modal, PageHeader, SearchInput, Segmented, Select, SkeletonRows, Textarea } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, ErrorState, Field, Input, LoadMoreFooter, MobileCard, Modal, PageHeader, PullToRefresh, ResponsiveTable, SearchInput, Segmented, Select, SkeletonRows, Textarea } from "@/components/ui";
 
 export default function Customers() {
   const branchId = useBranch();
@@ -32,12 +32,12 @@ export default function Customers() {
   const total = list.data?.pages[0]?.total;
 
   return (
-    <div>
+    <PullToRefresh onRefresh={() => list.refetch()}>
       <PageHeader
         icon={<IconUsers />}
         title="Customers"
         description={total != null ? `${total.toLocaleString("en-IN")} customers across your branches` : "Everyone you've worked with"}
-        actions={can("customers.create") && <Button variant="primary" icon={<IconPlus size={16} />} onClick={() => setNew("1")}>New customer</Button>}
+        actions={can("customers.create") && <Button variant="primary" className="max-md:hidden" icon={<IconPlus size={16} />} onClick={() => setNew("1")}>New customer</Button>}
       />
       <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-ink-100 p-3">
@@ -51,60 +51,74 @@ export default function Customers() {
         ) : !rows.length ? (
           <EmptyState icon={<IconUsers />} title="No customers found" description={q ? "Try a different search." : "Customers are created when you add them or convert a lead."} />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-sm">
-              <thead>
-                <tr>
-                  <th className="table-head">Customer</th>
-                  <th className="table-head">Contact</th>
-                  <th className="table-head">Branch</th>
-                  <th className="table-head">Source</th>
-                  <th className="table-head text-right">Bookings</th>
-                  <th className="table-head text-right">Lifetime value</th>
-                  <th className="table-head text-right">Balance due</th>
-                  <th className="table-head">Since</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((c) => (
-                  <tr key={c.id} onClick={() => navigate(`/customers/${c.id}`)} className="cursor-pointer hover:bg-ink-50">
-                    <td className="table-cell">
-                      <div className="flex items-center gap-3">
-                        <Avatar name={c.name} size="sm" />
-                        <div>
-                          <p className="font-medium text-ink-900">{c.name}</p>
-                          <div className="mt-0.5 flex gap-1">
-                            {c.type === "BUSINESS" && <Badge tone="cyan">Business</Badge>}
-                            {c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}
-                          </div>
-                        </div>
+          <ResponsiveTable
+            rows={rows}
+            rowKey={(c) => c.id}
+            onRowClick={(c) => navigate(`/customers/${c.id}`)}
+            rowClassName="cursor-pointer hover:bg-ink-50"
+            minWidth="xl:min-w-[820px]"
+            columns={[
+              {
+                key: "customer",
+                header: "Customer",
+                cell: (c) => (
+                  <div className="flex items-center gap-3">
+                    <Avatar name={c.name} size="sm" />
+                    <div>
+                      <p className="font-medium text-ink-900">{c.name}</p>
+                      <div className="mt-0.5 flex gap-1">
+                        {c.type === "BUSINESS" && <Badge tone="cyan">Business</Badge>}
+                        {c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}
                       </div>
-                    </td>
-                    <td className="table-cell">
-                      <p className="text-ink-700">{c.phone}</p>
-                      <p className="text-xs text-ink-500">{c.email}</p>
-                    </td>
-                    <td className="table-cell text-ink-600">{c.branch?.code ?? "—"}</td>
-                    <td className="table-cell text-ink-600">{c.source ? LEAD_SOURCE_LABEL[c.source as LeadSource] ?? c.source : "—"}</td>
-                    <td className="table-cell text-right tabular-nums">{c._count?.bookings ?? 0}</td>
-                    <td className="table-cell text-right font-medium tabular-nums">{money(c.lifetimeValue)}</td>
-                    <td className="table-cell text-right tabular-nums">{c.outstanding ? <span className="font-medium text-rose-600">{money(c.outstanding)}</span> : <span className="text-ink-400">—</span>}</td>
-                    <td className="table-cell text-ink-500">{date(c.createdAt, "MMM yyyy")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </div>
+                ),
+              },
+              {
+                key: "contact",
+                header: "Contact",
+                cell: (c) => (
+                  <>
+                    <p className="text-ink-700">{c.phone}</p>
+                    <p className="text-xs text-ink-500">{c.email}</p>
+                  </>
+                ),
+              },
+              { key: "branch", header: "Branch", priority: 3, cellClassName: "text-ink-600", cell: (c) => c.branch?.code ?? "—" },
+              { key: "source", header: "Source", priority: 3, cellClassName: "text-ink-600", cell: (c) => (c.source ? LEAD_SOURCE_LABEL[c.source as LeadSource] ?? c.source : "—") },
+              { key: "bookings", header: "Bookings", priority: 3, className: "text-right", cellClassName: "tabular-nums", cell: (c) => c._count?.bookings ?? 0 },
+              { key: "ltv", header: "Lifetime value", className: "text-right", cellClassName: "font-medium tabular-nums", cell: (c) => money(c.lifetimeValue) },
+              { key: "due", header: "Balance due", className: "text-right", cellClassName: "tabular-nums", cell: (c) => (c.outstanding ? <span className="font-medium text-rose-600">{money(c.outstanding)}</span> : <span className="text-ink-400">—</span>) },
+              { key: "since", header: "Since", priority: 3, cellClassName: "text-ink-500", cell: (c) => date(c.createdAt, "MMM yyyy") },
+            ]}
+            card={(c) => (
+              <MobileCard
+                leading={<Avatar name={c.name} size="md" />}
+                title={c.name}
+                subtitle={c.phone ?? c.email ?? (c.branch?.code ? `Branch ${c.branch.code}` : undefined)}
+                aside={
+                  <>
+                    <p className="text-[14px] font-medium tabular-nums text-ink-900">{money(c.lifetimeValue)}</p>
+                    {!!c.outstanding && <p className="text-[12px] font-medium tabular-nums text-rose-600">{money(c.outstanding)} due</p>}
+                  </>
+                }
+              >
+                {(c.type === "BUSINESS" || c.tags) && (
+                  <div className="flex flex-wrap gap-1">
+                    {c.type === "BUSINESS" && <Badge tone="cyan">Business</Badge>}
+                    {c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}
+                  </div>
+                )}
+              </MobileCard>
+            )}
+          />
         )}
         {!!rows.length && (
-          <div className="flex items-center justify-between border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-500">
-            <span>Showing <strong className="text-ink-800">{rows.length}</strong> of {total ?? rows.length} customers</span>
-            {list.hasNextPage && <Button size="sm" loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button>}
-          </div>
+          <LoadMoreFooter shown={rows.length} total={total} noun="customers" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
         )}
       </div>
       <NewCustomerModal open={isNew === "1"} onClose={() => setNew(null)} />
-    </div>
+    </PullToRefresh>
   );
 }
 
