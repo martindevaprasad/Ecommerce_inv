@@ -35,9 +35,9 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+    <div className="grid min-h-screen min-h-dvh bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       {/* Form */}
-      <div className="flex flex-col px-6 py-8 sm:px-12">
+      <div className="flex flex-col px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:px-12">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]">
             <IconAperture size={20} />
@@ -45,7 +45,7 @@ export default function Login() {
           <span className="font-display text-lg font-bold text-ink-900">ShutterDesk</span>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-12">
+        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-12 max-md:py-8">
           <h1 className="text-[28px] font-bold leading-tight">Sign in to your studio</h1>
           <p className="mt-2 text-[13.5px] text-ink-500">Welcome back. Enter your details to access your workspace.</p>
 
@@ -82,7 +82,7 @@ export default function Login() {
                       setValue("password", "password123");
                       handleSubmit(onSubmit)();
                     }}
-                    className="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-ink-100"
+                    className="group flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-ink-100 active:bg-ink-100 max-md:min-h-[52px]"
                   >
                     <Avatar name={a.name} size="sm" />
                     <span className="min-w-0 flex-1">

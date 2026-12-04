@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { useAction } from "@/lib/hooks";
 import { useOrg } from "@/lib/session";
 import { dateTime } from "@/lib/format";
-import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows } from "@/components/ui";
+import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows, StickyActionBar } from "@/components/ui";
 
 const COLORS = ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
 
@@ -29,24 +29,24 @@ export default function Settings() {
             <Field label="Workspace URL" hint="Contact support to change"><Input value={`/o/${org.slug}`} disabled /></Field>
             <Field label="Currency · Time zone"><Input value={`${org.currency} · ${org.timezone}`} disabled /></Field>
             <Field label="Brand colour" className="sm:col-span-2">
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2 max-md:gap-3" role="radiogroup" aria-label="Brand colour">
                 {COLORS.map((c) => (
-                  <button key={c} type="button" onClick={() => setF({ ...f, brandColor: c })} className={clsx("h-8 w-8 rounded-full ring-offset-2", f.brandColor === c && "ring-2 ring-ink-900")} style={{ background: c }} aria-label={c} />
+                  <button key={c} type="button" onClick={() => setF({ ...f, brandColor: c })} role="radio" aria-checked={f.brandColor === c} className={clsx("tap-target h-8 w-8 rounded-full ring-offset-2 ring-offset-surface transition active:scale-90 max-md:h-10 max-md:w-10", f.brandColor === c && "ring-2 ring-ink-900")} style={{ background: c }} aria-label={c} />
                 ))}
               </div>
             </Field>
           </div>
-          <div className="mt-5 flex justify-end"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></div>
+          <StickyActionBar className="mt-5"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></StickyActionBar>
         </Card>
 
         <Card title="Audit log" description="Security-relevant actions in this organization" bodyClassName="p-0">
           {audit.isLoading ? <SkeletonRows rows={6} /> : (
-            <ul className="max-h-[420px] divide-y divide-ink-100 overflow-y-auto scrollbar-thin">
+            <ul className="max-h-[420px] divide-y divide-ink-100 overflow-y-auto scrollbar-thin max-md:max-h-none">
               {audit.data?.map((a) => (
-                <li key={a.id} className="flex items-center gap-3 px-5 py-2.5 text-sm">
+                <li key={a.id} className="flex items-center gap-3 px-5 py-2.5 text-sm max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-0.5 max-md:px-4">
                   <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs text-ink-700">{a.action}</code>
-                  <span className="flex-1 text-ink-600">{a.actorName}</span>
-                  <span className="text-xs text-ink-400">{dateTime(a.createdAt)}</span>
+                  <span className="min-w-0 flex-1 truncate text-ink-600">{a.actorName}</span>
+                  <span className="text-xs text-ink-400 max-md:w-full">{dateTime(a.createdAt)}</span>
                 </li>
               ))}
             </ul>

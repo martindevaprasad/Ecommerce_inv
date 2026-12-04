@@ -7,7 +7,7 @@ import { usePackages, useServices } from "@/lib/queries";
 import { useCan } from "@/lib/session";
 import { money } from "@/lib/format";
 import type { Package } from "@/lib/types";
-import { Badge, Button, Card, Field, Input, Modal, PageHeader, Select, Skeleton, Tabs, Textarea } from "@/components/ui";
+import { Badge, Button, Card, Field, Input, MobileCard, Modal, PageHeader, ResponsiveTable, Select, Skeleton, Tabs, Textarea } from "@/components/ui";
 
 const UNIT_LABEL: Record<string, string> = { FIXED: "fixed", HOURLY: "/ hour", PER_DAY: "/ day", PER_UNIT: "/ unit" };
 
@@ -57,19 +57,24 @@ export default function Catalog() {
           </div>
         ) : (
           <Card bodyClassName="p-0">
-            <table className="w-full text-sm">
-              <thead><tr><th className="table-head">Service</th><th className="table-head">Category</th><th className="table-head text-right">Base price</th><th className="table-head">Status</th></tr></thead>
-              <tbody>
-                {services.data?.map((s) => (
-                  <tr key={s.id}>
-                    <td className="table-cell font-medium">{s.name}</td>
-                    <td className="table-cell"><Badge>{s.category}</Badge></td>
-                    <td className="table-cell text-right tabular-nums">{money(s.basePrice)} <span className="text-xs text-ink-400">{UNIT_LABEL[s.unit]}</span></td>
-                    <td className="table-cell">{s.active ? <Badge tone="green">Active</Badge> : <Badge>Inactive</Badge>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <ResponsiveTable
+              rows={services.data ?? []}
+              rowKey={(s) => s.id}
+              columns={[
+                { key: "name", header: "Service", cellClassName: "font-medium", cell: (s) => s.name },
+                { key: "category", header: "Category", cell: (s) => <Badge>{s.category}</Badge> },
+                { key: "price", header: "Base price", className: "text-right", cellClassName: "tabular-nums", cell: (s) => <>{money(s.basePrice)} <span className="text-xs text-ink-400">{UNIT_LABEL[s.unit]}</span></> },
+                { key: "status", header: "Status", cell: (s) => (s.active ? <Badge tone="green">Active</Badge> : <Badge>Inactive</Badge>) },
+              ]}
+              card={(s) => (
+                <MobileCard
+                  title={s.name}
+                  subtitle={<Badge>{s.category}</Badge>}
+                  aside={<><p className="text-[14px] font-medium tabular-nums text-ink-900">{money(s.basePrice)}</p><p className="text-[12px] text-ink-400">{UNIT_LABEL[s.unit]}</p></>}
+                  className={s.active ? undefined : "opacity-60"}
+                />
+              )}
+            />
           </Card>
         )}
       </div>

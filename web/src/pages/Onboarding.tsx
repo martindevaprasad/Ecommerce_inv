@@ -8,7 +8,7 @@ import { useDebounced } from "@/lib/hooks";
 import { useMe, useSwitchOrg } from "@/lib/session";
 import { toast } from "@/lib/store";
 import { money } from "@/lib/format";
-import { Button, Field, Input, Select } from "@/components/ui";
+import { Button, Field, Input, Select, StickyActionBar } from "@/components/ui";
 
 const BUSINESS_TYPES = ["Wedding Photography", "Portrait Photography", "Commercial Photography", "Event Photography", "Product Photography", "School Photography", "Photography Agency", "Multi-branch Studio"];
 const COLORS = ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
@@ -103,7 +103,7 @@ export default function Onboarding() {
 
   return (
     <div className="min-h-screen bg-ink-50">
-      <header className="flex h-16 items-center justify-between border-b border-ink-200 bg-white px-6">
+      <header className="flex h-16 items-center justify-between border-b border-ink-200 bg-white px-6 max-md:h-[calc(64px+env(safe-area-inset-top))] max-md:px-4 max-md:pt-safe">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white"><IconAperture size={20} /></span>
           <span className="font-display text-lg font-bold">ShutterDesk</span>
@@ -111,7 +111,7 @@ export default function Onboarding() {
         {!!me?.memberships.length && <Button variant="ghost" onClick={() => navigate("/dashboard")}>Cancel</Button>}
       </header>
 
-      <div className="mx-auto max-w-2xl px-4 py-10">
+      <div className="mx-auto max-w-2xl px-4 py-10 max-md:py-6">
         <h1 className="text-2xl font-bold">Set up your studio</h1>
         <p className="mt-1 text-sm text-ink-500">A few details and your workspace is ready. You can change everything later — progress is saved as you go.</p>
 
@@ -128,7 +128,7 @@ export default function Onboarding() {
           ))}
         </ol>
 
-        <div className="card mt-6 p-6">
+        <div className="card mt-6 p-6 max-md:p-4">
           {d.step === 0 && (
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Studio name" required className="sm:col-span-2">
@@ -216,7 +216,7 @@ export default function Onboarding() {
           )}
         </div>
 
-        <div className="mt-5 flex justify-between">
+        <StickyActionBar className="mt-5 !justify-between">
           <Button variant="ghost" icon={<IconArrowLeft size={16} />} disabled={d.step === 0} onClick={() => set({ step: d.step - 1 })}>Back</Button>
           {d.step < STEPS.length - 1 ? (
             <Button variant="primary" disabled={!valid[d.step]} onClick={() => set({ step: d.step + 1 })}>
@@ -225,7 +225,7 @@ export default function Onboarding() {
           ) : (
             <Button variant="primary" loading={saving} onClick={submit}>Create workspace</Button>
           )}
-        </div>
+        </StickyActionBar>
       </div>
     </div>
   );

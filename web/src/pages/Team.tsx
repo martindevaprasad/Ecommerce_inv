@@ -7,7 +7,7 @@ import { useAction } from "@/lib/hooks";
 import { useMembers } from "@/lib/queries";
 import { useCan, useOrg } from "@/lib/session";
 import type { Member } from "@/lib/types";
-import { Avatar, Badge, Button, Card, Field, Input, Modal, PageHeader, Select, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
+import { Avatar, Badge, Button, Card, Field, Input, MobileCard, Modal, PageHeader, ResponsiveTable, Select, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
 
 interface BranchRow {
   id: string;
@@ -48,33 +48,47 @@ export default function Team() {
         {tab === "people" ? (
           <Card bodyClassName="p-0">
             {members.isLoading ? <SkeletonRows rows={8} /> : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[720px] text-sm">
-                  <thead><tr><th className="table-head">Member</th><th className="table-head">Role</th><th className="table-head">Branch access</th><th className="table-head text-right">Bookings</th><th className="table-head text-right">Open tasks</th><th className="table-head">Status</th></tr></thead>
-                  <tbody>
-                    {members.data?.map((m) => (
-                      <tr key={m.id} onClick={() => can("users.manage") && setEditing(m)} className={can("users.manage") ? "cursor-pointer hover:bg-ink-50/70" : ""}>
-                        <td className="table-cell">
-                          <div className="flex items-center gap-3">
-                            <Avatar name={m.user.name} />
-                            <div>
-                              <p className="font-medium text-ink-900">{m.user.name}</p>
-                              <p className="text-xs text-ink-500">{m.title ?? m.user.email}</p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="table-cell"><Badge tone={m.role === "OWNER" ? "brand" : "gray"}>{ROLE_LABEL[m.role as Role] ?? m.role}</Badge></td>
-                        <td className="table-cell">
-                          {m.branchScope === "ALL" ? <span className="text-ink-600">All branches</span> : <div className="flex gap-1">{m.branches.map((b) => <Badge key={b.branch.id}>{b.branch.code}</Badge>)}</div>}
-                        </td>
-                        <td className="table-cell text-right tabular-nums">{m._count.assignments}</td>
-                        <td className="table-cell text-right tabular-nums">{m._count.tasks}</td>
-                        <td className="table-cell"><StatusBadge status={m.status} /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ResponsiveTable
+                rows={members.data ?? []}
+                rowKey={(m) => m.id}
+                onRowClick={can("users.manage") ? setEditing : undefined}
+                rowClassName={can("users.manage") ? "cursor-pointer hover:bg-ink-50/70" : ""}
+                minWidth="xl:min-w-[720px]"
+                columns={[
+                  {
+                    key: "member",
+                    header: "Member",
+                    cell: (m) => (
+                      <div className="flex items-center gap-3">
+                        <Avatar name={m.user.name} />
+                        <div>
+                          <p className="font-medium text-ink-900">{m.user.name}</p>
+                          <p className="text-xs text-ink-500">{m.title ?? m.user.email}</p>
+                        </div>
+                      </div>
+                    ),
+                  },
+                  { key: "role", header: "Role", cell: (m) => <Badge tone={m.role === "OWNER" ? "brand" : "gray"}>{ROLE_LABEL[m.role as Role] ?? m.role}</Badge> },
+                  { key: "access", header: "Branch access", cell: (m) => (m.branchScope === "ALL" ? <span className="text-ink-600">All branches</span> : <div className="flex gap-1">{m.branches.map((b) => <Badge key={b.branch.id}>{b.branch.code}</Badge>)}</div>) },
+                  { key: "bookings", header: "Bookings", priority: 3, className: "text-right", cellClassName: "tabular-nums", cell: (m) => m._count.assignments },
+                  { key: "tasks", header: "Open tasks", priority: 3, className: "text-right", cellClassName: "tabular-nums", cell: (m) => m._count.tasks },
+                  { key: "status", header: "Status", cell: (m) => <StatusBadge status={m.status} /> },
+                ]}
+                card={(m) => (
+                  <MobileCard
+                    leading={<Avatar name={m.user.name} />}
+                    title={m.user.name}
+                    subtitle={m.title ?? m.user.email}
+                    aside={<Badge tone={m.role === "OWNER" ? "brand" : "gray"}>{ROLE_LABEL[m.role as Role] ?? m.role}</Badge>}
+                    chevron={can("users.manage")}
+                  >
+                    <div className="flex items-center gap-2 text-[12.5px] text-ink-500">
+                      {m.branchScope === "ALL" ? "All branches" : m.branches.map((b) => <Badge key={b.branch.id}>{b.branch.code}</Badge>)}
+                      <span className="ml-auto">{m._count.assignments} bookings · {m._count.tasks} tasks</span>
+                    </div>
+                  </MobileCard>
+                )}
+              />
             )}
           </Card>
         ) : (
@@ -93,7 +107,7 @@ export default function Team() {
                 </div>
                 {b.address && <p className="mt-3 text-sm text-ink-600">{b.address}</p>}
                 {b.phone && <p className="mt-1 flex items-center gap-1 text-sm text-ink-500"><IconPhone size={14} />{b.phone}</p>}
-                <dl className="mt-4 grid grid-cols-4 gap-2 border-t border-ink-100 pt-4 text-center">
+                <dl className="mt-4 grid grid-cols-4 gap-2 border-t border-ink-100 pt-4 text-center max-[380px]:grid-cols-2">
                   {[["Bookings", b._count.bookings], ["Customers", b._count.customers], ["Staff", b._count.memberships], ["Resources", b._count.resources]].map(([l, v]) => (
                     <div key={l}><dt className="text-[11px] text-ink-500">{l}</dt><dd className="font-display text-lg font-bold">{v}</dd></div>
                   ))}
