@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { IconArrowLeft, IconBrandWhatsapp, IconCalendarPlus, IconMail, IconMapPin, IconPhone, IconPhoto } from "@tabler/icons-react";
 import { LEAD_SOURCE_LABEL, type LeadSource } from "@shared/domain";
 import { api } from "@/lib/api";
 import { useCan } from "@/lib/session";
-import { useBreadcrumb } from "@/lib/hooks";
+import { useBreadcrumb, usePageMeta } from "@/lib/hooks";
 import { date, money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
 import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, LeadStatusBadge, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
@@ -25,6 +25,8 @@ export default function CustomerDetail() {
   const [tab, setTab] = useState<"bookings" | "leads" | "finance" | "galleries">("bookings");
   const q = useQuery({ queryKey: ["customer", id], queryFn: () => api.get<{ data: Detail }>(`/customers/${id}`).then((r) => r.data) });
   useBreadcrumb(q.data?.customer.name);
+  const navigate = useNavigate();
+  usePageMeta({ fab: can("bookings.create") ? { label: "New booking", onClick: () => navigate(`/bookings/new?customerId=${id}`) } : null });
 
   if (q.error) return <ErrorState error={q.error} />;
   if (!q.data) return <div className="card"><SkeletonRows rows={8} /></div>;
@@ -35,7 +37,7 @@ export default function CustomerDetail() {
 
   return (
     <div>
-      <Link to="/customers" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-ink-800"><IconArrowLeft size={16} /> Customers</Link>
+      <Link to="/customers" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Customers</Link>
 
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         {/* Profile */}
@@ -91,7 +93,7 @@ export default function CustomerDetail() {
               ]}
             />
             {can("bookings.create") && (
-              <Link to={`/bookings/new?customerId=${c.id}`}><Button variant="primary" size="sm" icon={<IconCalendarPlus size={15} />}>New booking</Button></Link>
+              <Link to={`/bookings/new?customerId=${c.id}`} className="max-md:hidden"><Button variant="primary" size="sm" icon={<IconCalendarPlus size={15} />}>New booking</Button></Link>
             )}
           </div>
 
@@ -101,10 +103,10 @@ export default function CustomerDetail() {
                 <ul className="divide-y divide-ink-100">
                   {bookings.map((b) => (
                     <li key={b.id}>
-                      <Link to={`/bookings/${b.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-ink-50/70">
+                      <Link to={`/bookings/${b.id}`} className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-ink-50/70 active:bg-ink-100 max-md:gap-3 max-md:px-4">
                         <div className="min-w-0 flex-1">
-                          <p className="font-medium text-ink-900">{b.title}</p>
-                          <p className="text-xs text-ink-500">{b.number} · {date(b.events[0]?.startsAt)} · {b.events[0]?.venue} · {b.branch.name}</p>
+                          <p className="font-medium text-ink-900 max-md:truncate">{b.title}</p>
+                          <p className="text-xs text-ink-500 max-md:truncate">{b.number} · {date(b.events[0]?.startsAt)} · {b.events[0]?.venue} · {b.branch.name}</p>
                         </div>
                         {b.totalAmount != null && <span className="hidden text-sm font-medium tabular-nums sm:block">{money(b.totalAmount)}</span>}
                         <BookingStatusBadge status={b.status} />
@@ -122,8 +124,8 @@ export default function CustomerDetail() {
                 <ul className="divide-y divide-ink-100">
                   {leads.map((l) => (
                     <li key={l.id}>
-                      <Link to={`/leads?lead=${l.id}`} className="flex items-center gap-4 px-5 py-3.5 hover:bg-ink-50/70">
-                        <div className="flex-1">
+                      <Link to={`/leads?lead=${l.id}`} className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-ink-50/70 active:bg-ink-100 max-md:gap-3 max-md:px-4">
+                        <div className="min-w-0 flex-1">
                           <p className="font-medium text-ink-900">{l.eventType}</p>
                           <p className="text-xs text-ink-500">{date(l.createdAt)} · via {LEAD_SOURCE_LABEL[l.source as LeadSource]} · budget {money(l.budget)}</p>
                         </div>
@@ -140,7 +142,7 @@ export default function CustomerDetail() {
             <div className="space-y-4">
               <Card title="Invoices" bodyClassName="p-0">
                 {!invoices.length ? <EmptyState title="No invoices" /> : (
-                  <table className="w-full text-sm">
+                  <div className="overflow-x-auto"><table className="w-full text-sm">
                     <thead><tr><th className="table-head">Invoice</th><th className="table-head">Due</th><th className="table-head text-right">Total</th><th className="table-head text-right">Paid</th><th className="table-head">Status</th></tr></thead>
                     <tbody>
                       {invoices.map((i) => (
@@ -153,7 +155,7 @@ export default function CustomerDetail() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 )}
               </Card>
               <Card title="Payments" bodyClassName="p-0">

@@ -402,10 +402,10 @@ export function Toaster() {
 
 // ─── Tabs & tooltip ────────────────────────────────────────────────────────
 
-/** Pill tabs. On phones, up to 4 tabs become a full-width segmented control;
+/** Pill tabs. On phones, up to 3 tabs become a full-width segmented control;
  *  more than that scroll edge to edge. */
 export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { value: T; label: ReactNode; count?: number }[] }) {
-  const seg = tabs.length <= 4;
+  const seg = tabs.length <= 3;
   return (
     <div
       role="tablist"

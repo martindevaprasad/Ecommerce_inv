@@ -42,6 +42,7 @@ export default function GalleryDetail() {
   useBreadcrumb(q.data?.title);
   const [filter, setFilter] = useState<"all" | "selected" | "comments">("all");
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const swipeX = useRef(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const publish = useAction((mode: "PROOFING" | "PUBLISHED") => api.post(`/galleries/${id}/publish`, { mode }), {
@@ -89,7 +90,7 @@ export default function GalleryDetail() {
 
   return (
     <div>
-      <Link to="/galleries" className="mb-4 inline-flex items-center gap-1 text-sm text-ink-500 hover:text-ink-800"><IconArrowLeft size={16} /> Galleries</Link>
+      <Link to="/galleries" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Galleries</Link>
       <PageHeader
         title={<span className="flex items-center gap-3">{g.title} <StatusBadge status={g.status} /></span>}
         description={
@@ -147,7 +148,7 @@ export default function GalleryDetail() {
             )}
             <button
               onClick={() => toggle(a)}
-              className={clsx("absolute right-2 top-2 rounded-full p-1.5 backdrop-blur transition", a.selected ? "bg-rose-500 text-white" : "bg-black/30 text-white opacity-0 group-hover:opacity-100")}
+              className={clsx("tap-target absolute right-2 top-2 rounded-full p-1.5 backdrop-blur transition active:scale-90", a.selected ? "bg-rose-500 text-white" : "bg-black/30 text-white opacity-0 focus-visible:opacity-100 group-hover:opacity-100 touch:opacity-100")}
               aria-label={a.selected ? "Unselect" : "Select"}
             >
               {a.selected ? <IconHeartFilled size={16} /> : <IconHeart size={16} />}
@@ -162,14 +163,26 @@ export default function GalleryDetail() {
       </div>
 
       {current && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 p-4 backdrop-blur" onClick={() => setLightbox(null)}>
-          <button className="absolute right-4 top-4 rounded-full p-2 text-white/70 hover:bg-white/10" aria-label="Close"><IconX /></button>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/95 p-4 backdrop-blur"
+          role="dialog"
+          aria-modal
+          aria-label={current.fileName}
+          onClick={() => setLightbox(null)}
+          // Swipe left/right between photos on touch screens.
+          onTouchStart={(e) => (swipeX.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - swipeX.current;
+            if (Math.abs(dx) > 50) setLightbox((i) => (i === null ? i : dx < 0 ? Math.min(i + 1, assets.length - 1) : Math.max(i - 1, 0)));
+          }}
+        >
+          <button className="tap-target absolute right-4 top-[max(16px,env(safe-area-inset-top))] rounded-full p-2 text-white/70 hover:bg-white/10" aria-label="Close"><IconX /></button>
           <button className="absolute left-4 rounded-full p-2 text-white/70 hover:bg-white/10" onClick={(e) => (e.stopPropagation(), setLightbox(Math.max(0, lightbox! - 1)))} aria-label="Previous"><IconChevronLeft size={28} /></button>
           <figure className="max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            <img src={current.previewUrl.replace(/\/(\d+)\/(\d+)$/, (_, w, h) => `/${w * 2}/${h * 2}`)} alt={current.fileName} className="max-h-[80vh] rounded-lg object-contain" />
-            <figcaption className="mt-3 flex items-center justify-between text-sm text-white/70">
-              <span>{current.fileName} · {current.width}×{current.height} · {bytes(current.sizeBytes)}</span>
-              <button onClick={() => toggle(current)} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1", current.selected ? "bg-rose-500 text-white" : "bg-white/10 text-white")}>
+            <img src={current.previewUrl.replace(/\/(\d+)\/(\d+)$/, (_, w, h) => `/${w * 2}/${h * 2}`)} alt={current.fileName} className="max-h-[80vh] rounded-lg object-contain max-md:max-h-[70dvh]" />
+            <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm text-white/70">
+              <span className="min-w-0 truncate">{current.fileName}<span className="max-md:hidden"> · {current.width}×{current.height} · {bytes(current.sizeBytes)}</span></span>
+              <button onClick={() => toggle(current)} className={clsx("flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 max-md:py-2", current.selected ? "bg-rose-500 text-white" : "bg-white/10 text-white")}>
                 {current.selected ? <IconHeartFilled size={15} /> : <IconHeart size={15} />} {current.selected ? "Selected" : "Select"}
               </button>
             </figcaption>
