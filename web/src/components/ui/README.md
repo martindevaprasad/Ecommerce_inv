@@ -1,0 +1,88 @@
+# UI components: phone, tablet, desktop
+
+The app adapts to three device classes:
+
+| Device  | Width       | Tailwind            | Shell                                              |
+|---------|-------------|---------------------|----------------------------------------------------|
+| Phone   | < 768px     | no prefix / `max-md:` | Top bar, bottom tab bar + More sheet, floating create button |
+| Tablet  | 768–1279px  | `md:` / `lg:`       | Navigation rail (expands in landscape), top bar with back + title |
+| Desktop | ≥ 1280px    | `xl:`               | Floating sidebar + breadcrumbs (unchanged)         |
+
+**Use Tailwind classes first.** Mobile-only tweaks go under `max-md:` so desktop
+markup is untouched. Use `useDevice()` from `@/lib/device` only when the
+component tree has to differ (sheet instead of popover, cards instead of a table).
+
+Extra Tailwind variants: `portrait:`, `landscape:`, `touch:` (no hover, coarse
+pointer). Utilities: `pt-safe`, `pb-safe`, `pl-safe`, `pr-safe`, `px-safe`
+(notch and home indicator), `h-dvh`, `z-header | z-fab | z-nav | z-sheet | z-modal | z-toast`.
+CSS helpers: `.tap-target` (44×44 hit area on touch, same look),
+`.pressable` (pressed state), `.chrome` (no text selection, for bars only),
+`.no-scrollbar`.
+
+## Page metadata
+
+```tsx
+usePageMeta({
+  title: "Edit package",                    // compact top-bar title
+  back: "/catalog",                         // or null to hide the back button
+  hideTabBar: true,                         // e.g. a form with a sticky submit bar
+  fab: { label: "New task", onClick: open },// or null to hide the default FAB
+});
+```
+
+Defaults come from the route: section label as title, `/section` as back target
+on detail pages, and a create FAB on Leads, Customers, Bookings, Dashboard and
+Calendar.
+
+## Overlays (`overlay.tsx`)
+
+All of them trap focus, close with Esc (top-most layer only), give focus back to
+the trigger and lock page scroll.
+
+- **`Modal`**: centered on tablet/desktop. On phones it becomes a bottom sheet
+  (drag the handle down to close), or a full-screen page for `size="lg" | "xl"`.
+  Footer buttons become equal-width and thumb-sized.
+- **`Drawer`**: side panel on tablet/desktop, full-screen page on phones.
+- **`BottomSheet`**: `<BottomSheet open onClose title expandable>`; `expandable`
+  starts at about 55% height and drags up to about 92%.
+- **`ActionSheet`**: `<ActionSheet open onClose title actions={[{ label, icon, onClick, danger }]} />`.
+- **`Menu`**: popover on tablet/desktop, bottom sheet on phones (no API change;
+  pass `title` for the sheet header).
+- **`Toaster`**: bottom-right on tablet/desktop, full width above the tab bar on phones.
+- **`Tabs` / `Segmented`**: become full-width segmented controls on phones.
+
+## Content (`responsive.tsx`, `list.tsx`)
+
+```tsx
+<ResponsiveTable
+  rows={rows}
+  rowKey={(r) => r.id}
+  onRowClick={(r) => navigate(`/x/${r.id}`)}
+  minWidth="xl:min-w-[900px]"          // literal xl: class, desktop only
+  columns={[
+    { key: "name", header: "Name", cell: (r) => r.name },              // priority 2 (default): tablet + desktop
+    { key: "team", header: "Team", priority: 3, cell: (r) => r.team }, // desktop only
+    { key: "amt", header: "Amount", className: "text-right", cell: (r) => money(r.amount) },
+  ]}
+  card={(r) => <MobileCard title={r.name} subtitle={r.customer} aside={<StatusBadge status={r.status} />} />}
+/>
+```
+
+- **`MobileCard`**: leading, title, subtitle, aside and children; `to` / `onClick` make it pressable.
+- **`ListGroup` / `ListItem` / `ListIcon`**: settings-style grouped rows, each at least 52px tall.
+- **`StickyActionBar`**: pinned above the tab bar on phones; an ordinary right-aligned row elsewhere.
+- **`LoadMoreFooter`**: "Showing x of y" with a Load more button. On touch screens
+  it also loads the next page automatically (same `fetchNextPage`).
+- **`PullToRefresh`**: `<PullToRefresh onRefresh={() => query.refetch()}>…</PullToRefresh>`.
+  Touch layouts only; ignores sideways swipes and scrolled inner panes.
+- **`MobileOnly`**: renders its children on phones only.
+
+## Forms (`form.tsx`)
+
+- `Input` sets mobile keyboard defaults from `type` (`number` → decimal pad,
+  `tel` → phone pad, `email` → no autocorrect). Use `type="tel"` for phone fields.
+- `Select` with more than 6 options opens a bottom-sheet picker on phones, which is
+  searchable above 15 options. The native `<select>` stays the source of truth,
+  so `register()` and `value`/`onChange` work unchanged.
+- Inputs are 16px on phones (stops iOS from zooming in), and a focused field
+  scrolls into view above the keyboard.
