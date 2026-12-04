@@ -7,10 +7,13 @@ interface WorkspaceState {
   /** null = all branches the member can access */
   branchId: string | null;
   sidebarCollapsed: boolean;
+  /** Tablet navigation rail: expanded to a full sidebar (landscape only). */
+  railExpanded: boolean;
   theme: ThemePref;
   setOrg: (id: string | null) => void;
   setBranch: (id: string | null) => void;
   toggleSidebar: () => void;
+  toggleRail: () => void;
   setTheme: (t: ThemePref) => void;
 }
 
@@ -20,10 +23,12 @@ export const useWorkspace = create<WorkspaceState>()(
       orgId: null,
       branchId: null,
       sidebarCollapsed: false,
+      railExpanded: false,
       theme: "system",
       setOrg: (orgId) => set({ orgId, branchId: null }),
       setBranch: (branchId) => set({ branchId }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+      toggleRail: () => set((s) => ({ railExpanded: !s.railExpanded })),
       setTheme: (theme) => {
         applyTheme(theme);
         set({ theme });

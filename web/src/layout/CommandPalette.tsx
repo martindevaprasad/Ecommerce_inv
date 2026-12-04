@@ -63,10 +63,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
   let lastGroup = "";
   return createPortal(
-    <div className="fixed inset-0 z-[55] flex items-start justify-center px-4 pt-[12vh]">
+    <div className="fixed inset-0 z-palette flex items-start justify-center md:px-4 md:pt-[12vh]" role="dialog" aria-modal aria-label="Search">
       <div className="absolute inset-0 animate-fade-in bg-zinc-950/50 backdrop-blur-[3px]" onClick={onClose} />
-      <div className="relative w-full max-w-[620px] animate-slide-up overflow-hidden rounded-2xl border border-ink-200 bg-surface shadow-pop">
-        <div className="flex items-center gap-3 border-b border-ink-100 px-4">
+      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-surface pt-safe shadow-pop animate-push-in md:block md:h-auto md:max-w-[620px] md:animate-slide-up md:rounded-2xl md:border md:border-ink-200 md:pt-0">
+        <div className="flex shrink-0 items-center gap-3 border-b border-ink-100 px-4">
           <IconSearch size={18} className="text-ink-400" />
           <input
             ref={inputRef}
@@ -79,11 +79,17 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               if (e.key === "Enter" && items[active]) go(items[active].to);
             }}
             placeholder="Search by name, phone, booking number…"
+            aria-label="Search"
+            enterKeyHint="go"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-400"
           />
           {isFetching && <Spinner className="h-4 w-4 text-ink-400" />}
+          <button onClick={onClose} className="tap-target -mr-1 px-1 text-[16px] text-brand-600 active:opacity-60 md:hidden">Cancel</button>
         </div>
-        <div className="max-h-[50vh] overflow-y-auto p-2 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-2 pb-[calc(env(safe-area-inset-bottom)+8px)] scrollbar-thin md:max-h-[50vh] md:pb-2">
           {items.length === 0 && term.length >= 2 && !isFetching && <p className="px-3 py-8 text-center text-sm text-ink-500">No results for “{term}”</p>}
           {items.map((it, idx) => {
             const header = it.group !== lastGroup ? ((lastGroup = it.group), <p key={`h-${it.group}`} className="eyebrow px-3 pb-1.5 pt-3">{it.group}</p>) : null;
@@ -93,7 +99,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 <button
                   onMouseEnter={() => setActive(idx)}
                   onClick={() => go(it.to)}
-                  className={clsx("flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors", idx === active ? "bg-ink-100" : "")}
+                  className={clsx("flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors active:bg-ink-100 max-md:min-h-[52px]", idx === active ? "bg-ink-100" : "")}
                 >
                   <span className={clsx("flex h-8 w-8 items-center justify-center rounded-lg border", idx === active ? "border-brand-200 bg-brand-50 text-brand-600" : "border-ink-200 bg-surface text-ink-400")}>{it.icon}</span>
                   <span className="min-w-0 flex-1">
@@ -107,7 +113,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             );
           })}
         </div>
-        <div className="flex items-center gap-4 border-t border-ink-100 bg-ink-50/70 px-4 py-2.5 text-[11.5px] text-ink-500">
+        <div className="hidden items-center gap-4 border-t border-ink-100 bg-ink-50/70 px-4 py-2.5 text-[11.5px] text-ink-500 md:flex">
           <span className="flex items-center gap-1.5"><span className="kbd">↑</span><span className="kbd">↓</span> navigate</span>
           <span className="flex items-center gap-1.5"><span className="kbd">↵</span> open</span>
           <span className="flex items-center gap-1.5"><span className="kbd">esc</span> close</span>

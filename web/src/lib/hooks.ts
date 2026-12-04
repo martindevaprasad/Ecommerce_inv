@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { useMutation, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
@@ -21,6 +21,36 @@ export function useBreadcrumb(label: string | undefined) {
     set(label ?? null);
     return () => set(null);
   }, [label, set]);
+}
+
+/**
+ * Shell metadata a page can declare for the mobile/tablet chrome. Anything
+ * left out is derived from the route (section title, back to the list).
+ */
+export interface PageMeta {
+  /** Compact top-bar title (defaults to the section or record name). */
+  title?: string;
+  /** Back target; `null` hides the back button. */
+  back?: string | null;
+  /** Hide the phone tab bar (e.g. a form with its own sticky action bar). */
+  hideTabBar?: boolean;
+  /** The phone floating action button; `null` hides the default one. */
+  fab?: { label: string; onClick: () => void } | null;
+}
+
+export const usePageMetaStore = create<{ meta: PageMeta; set: (m: PageMeta) => void }>((set) => ({ meta: {}, set: (meta) => set({ meta }) }));
+
+export function usePageMeta(meta: PageMeta) {
+  const set = usePageMetaStore((s) => s.set);
+  const latest = useRef(meta);
+  latest.current = meta;
+  const { title, back, hideTabBar, fab } = meta;
+  const fabKey = fab === null ? null : fab?.label;
+  useEffect(() => {
+    const f = latest.current.fab;
+    set({ title, back, hideTabBar, fab: f ? { label: f.label, onClick: () => latest.current.fab?.onClick() } : f });
+    return () => set({});
+  }, [title, back, hideTabBar, fabKey, set]);
 }
 
 /** The branch currently selected in the top bar (null = all). */
