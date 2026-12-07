@@ -24,6 +24,23 @@ function hexToRgb(hex: string): number[] | null {
 
 export type ThemePref = "light" | "dark" | "system";
 
+/**
+ * Interface style. `classic` is the default look (soft glass cards, pill
+ * controls); `teams` is the flat Fluent-style look. It sets `data-ui` on
+ * <html>, which switches the tokens in index.css and the `classic:` /
+ * `teams:` Tailwind variants.
+ */
+export type UiStyle = "classic" | "teams";
+export const UI_STYLES: { value: UiStyle; label: string; description: string }[] = [
+  { value: "classic", label: "Classic", description: "Soft glass cards, rounded pill controls and a floating sidebar." },
+  { value: "teams", label: "Teams", description: "Flat Fluent-style surfaces, a title bar with search and a compact app rail." },
+];
+
+export function applyUiStyle(style: UiStyle) {
+  if (style === "teams") document.documentElement.dataset.ui = "teams";
+  else delete document.documentElement.dataset.ui;
+}
+
 export function applyTheme(pref: ThemePref) {
   const dark = pref === "dark" || (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", dark);

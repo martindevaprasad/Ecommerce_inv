@@ -7,8 +7,9 @@ import { useAction } from "@/lib/hooks";
 import { useOrg } from "@/lib/session";
 import { dateTime } from "@/lib/format";
 import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows, StickyActionBar } from "@/components/ui";
+import { InterfaceStylePicker } from "@/layout/InterfaceStyle";
 
-const COLORS = ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
+const COLORS = ["#7c3aed", "#5b5fc7", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
 
 export default function Settings() {
   const { organization: org } = useOrg();
@@ -37,6 +38,11 @@ export default function Settings() {
             </Field>
           </div>
           <StickyActionBar className="mt-5"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></StickyActionBar>
+        </Card>
+
+        <Card title="Interface style" description="How the app looks on this device. Classic is the default; Teams is an optional customization.">
+          <InterfaceStylePicker />
+          <p className="mt-3 text-[12.5px] text-ink-500">Saved in this browser. Your brand colour and light or dark mode apply to both styles.</p>
         </Card>
 
         <Card title="Audit log" description="Security-relevant actions in this organization" bodyClassName="p-0">

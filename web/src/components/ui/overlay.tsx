@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
+import { useUiStyle } from "@/lib/store";
 import { IconAlertTriangle, IconCheck, IconInfoCircle, IconX } from "@tabler/icons-react";
 import { useToasts } from "@/lib/store";
 import { useDevice } from "@/lib/device";
@@ -110,12 +111,12 @@ function useSheetDrag(panel: RefObject<HTMLElement>, onDismiss: () => void, step
   return { onPointerDown, onPointerMove, onPointerUp: end, onPointerCancel: end, style: { touchAction: "none" } as CSSProperties };
 }
 
-const Backdrop = ({ onClick }: { onClick: () => void }) => <div className="absolute inset-0 animate-fade-in bg-zinc-950/50 backdrop-blur-[3px]" onClick={onClick} aria-hidden />;
+const Backdrop = ({ onClick }: { onClick: () => void }) => <div className="absolute inset-0 animate-fade-in classic:bg-zinc-950/50 classic:backdrop-blur-[3px] teams:bg-black/40" onClick={onClick} aria-hidden />;
 
 const DragHandle = () => <div className="mx-auto mb-1 mt-2.5 h-[5px] w-10 shrink-0 rounded-full bg-ink-300/80" aria-hidden />;
 
 const CloseButton = ({ onClick }: { onClick: () => void }) => (
-  <button onClick={onClick} className="tap-target rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 active:bg-ink-100" aria-label="Close">
+  <button onClick={onClick} className="tap-target classic:rounded-lg p-1.5 classic:text-ink-400 transition hover:bg-ink-100 classic:hover:text-ink-700 classic:active:bg-ink-100 teams:rounded-md teams:text-ink-600 teams:hover:text-ink-900 teams:active:bg-ink-200" aria-label="Close">
     <IconX size={17} />
   </button>
 );
@@ -150,8 +151,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         aria-label={typeof title === "string" ? title : undefined}
         tabIndex={-1}
         className={clsx(
-          "relative flex w-full flex-col overflow-hidden border-ink-200/70 bg-surface shadow-pop outline-none md:max-h-[92vh] md:animate-slide-up md:rounded-[28px] md:border",
-          fullScreen ? "h-dvh animate-push-in" : "max-h-[92dvh] animate-sheet-up rounded-t-[28px] border-t",
+          "relative flex w-full flex-col overflow-hidden classic:border-ink-200/70 bg-surface classic:shadow-pop outline-none md:max-h-[92vh] md:animate-slide-up classic:md:rounded-[28px] md:border teams:border-ink-200 teams:shadow-dialog teams:md:rounded-xl",
+          fullScreen ? "h-dvh animate-push-in" : "max-h-[92dvh] animate-sheet-up classic:rounded-t-[28px] border-t teams:rounded-t-3xl",
           w,
         )}
       >
@@ -167,15 +168,15 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             fullScreen ? "border-b border-ink-100 pt-[calc(env(safe-area-inset-top)+12px)]" : "pt-2",
           )}
         >
-          {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-200 bg-ink-50 text-brand-600 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>}
+          {icon && <span className="flex h-10 w-10 shrink-0 items-center justify-center classic:rounded-full classic:border classic:border-ink-200 classic:bg-ink-50 classic:text-brand-600 [&>svg]:h-5 [&>svg]:w-5 teams:rounded-md teams:bg-brand-50 teams:text-brand-700">{icon}</span>}
           <div className="min-w-0 flex-1">
-            <h2 className="text-[19px] font-medium">{title}</h2>
+            <h2 className="classic:text-[19px] classic:font-medium teams:text-[20px] teams:font-semibold teams:leading-snug">{title}</h2>
             {description && <p className="mt-0.5 text-[13px] text-ink-500">{description}</p>}
           </div>
           <CloseButton onClick={onClose} />
         </header>
         <div className={clsx("flex-1 overflow-y-auto overscroll-contain px-5 pb-6 scrollbar-thin md:px-7", fullScreen && "pt-4 md:pt-0")}>{children}</div>
-        {footer && <footer className={footerClass}>{footer}</footer>}
+        {footer && <footer className={clsx(footerClass, "classic:md:rounded-b-[28px]")}>{footer}</footer>}
       </div>
     </div>,
     document.body,
@@ -199,7 +200,7 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
         aria-modal
         aria-label={typeof title === "string" ? title : undefined}
         tabIndex={-1}
-        className={clsx("absolute inset-y-0 right-0 flex w-full animate-slide-in-right flex-col border-l border-ink-200/70 bg-surface shadow-pop outline-none md:inset-y-3 md:right-3 md:rounded-[28px] md:border", width)}
+        className={clsx("absolute inset-y-0 right-0 flex w-full animate-slide-in-right flex-col border-l classic:border-ink-200/70 bg-surface classic:shadow-pop outline-none classic:md:inset-y-3 classic:md:right-3 classic:md:rounded-[28px] classic:md:border teams:border-ink-200 teams:shadow-dialog", width)}
       >
         <header className="flex shrink-0 items-start justify-between gap-4 border-b border-ink-100 px-5 pb-4 pt-[calc(env(safe-area-inset-top)+16px)] md:px-7 md:py-5">
           <div className="min-w-0">
@@ -209,7 +210,7 @@ export function Drawer({ open, onClose, title, subtitle, children, footer, width
           <CloseButton onClick={onClose} />
         </header>
         <div className="flex-1 overflow-y-auto overscroll-contain scrollbar-thin">{children}</div>
-        {footer && <footer className={clsx(footerClass, "md:rounded-b-[28px]")}>{footer}</footer>}
+        {footer && <footer className={clsx(footerClass, "classic:md:rounded-b-[28px]")}>{footer}</footer>}
       </aside>
     </div>,
     document.body,
@@ -246,7 +247,7 @@ export function BottomSheet({ open, onClose, title, description, children, foote
         aria-label={ariaLabel ?? (typeof title === "string" ? title : undefined)}
         tabIndex={-1}
         style={expandable ? { height: full ? "92dvh" : "55dvh" } : undefined}
-        className="relative flex max-h-[92dvh] w-full animate-sheet-up flex-col overflow-hidden rounded-t-[28px] border-t border-ink-200/70 bg-surface shadow-pop outline-none transition-[height] duration-300 md:max-w-lg md:animate-slide-up md:rounded-[28px] md:border"
+        className="relative flex max-h-[92dvh] w-full animate-sheet-up flex-col overflow-hidden classic:rounded-t-[28px] border-t classic:border-ink-200/70 bg-surface classic:shadow-pop outline-none transition-[height] duration-300 md:max-w-lg md:animate-slide-up classic:md:rounded-[28px] md:border teams:rounded-t-3xl teams:border-ink-200 teams:shadow-dialog teams:md:rounded-xl"
       >
         <div {...drag} className="shrink-0 cursor-grab pb-1">
           <DragHandle />
@@ -261,7 +262,7 @@ export function BottomSheet({ open, onClose, title, description, children, foote
           )}
         </div>
         <div className={clsx("flex-1 overflow-y-auto overscroll-contain scrollbar-thin", bodyClassName ?? "px-2 pb-[calc(env(safe-area-inset-bottom)+12px)]")}>{children}</div>
-        {footer && <footer className={footerClass}>{footer}</footer>}
+        {footer && <footer className={clsx(footerClass, "classic:md:rounded-b-[28px]")}>{footer}</footer>}
       </div>
     </div>,
     document.body,
@@ -286,7 +287,7 @@ export function ActionSheet({ open, onClose, title, actions }: { open: boolean; 
     <div className="fixed inset-0 z-sheet flex items-end justify-center md:items-center">
       <Backdrop onClick={onClose} />
       <div ref={panel} role="dialog" aria-modal aria-label={typeof title === "string" ? title : "Actions"} tabIndex={-1} className="relative w-full max-w-md animate-sheet-up space-y-2 px-2 pb-[calc(env(safe-area-inset-bottom)+8px)] outline-none md:animate-slide-up">
-        <div className="overflow-hidden rounded-[18px] bg-surface/95 shadow-pop backdrop-blur-xl">
+        <div className="overflow-hidden classic:rounded-[18px] classic:bg-surface/95 shadow-pop classic:backdrop-blur-xl teams:rounded-xl teams:bg-surface">
           {title && <p className="border-b border-ink-100 px-4 py-3 text-center text-[13px] text-ink-500">{title}</p>}
           {actions.map((a, i) => (
             <button
@@ -303,7 +304,7 @@ export function ActionSheet({ open, onClose, title, actions }: { open: boolean; 
             </button>
           ))}
         </div>
-        <button onClick={onClose} className="flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-surface text-[17px] font-semibold text-ink-900 shadow-pop transition active:bg-ink-100">
+        <button onClick={onClose} className="flex min-h-[56px] w-full items-center justify-center classic:rounded-[18px] bg-surface text-[17px] font-semibold text-ink-900 shadow-pop transition active:bg-ink-100 teams:rounded-xl">
           Cancel
         </button>
       </div>
@@ -340,7 +341,7 @@ export function Menu({ trigger, children, align = "left", className, title }: { 
         </BottomSheet>
       ) : (
         open && (
-          <div className={clsx("absolute z-40 mt-2 min-w-[232px] max-w-[calc(100vw-1.5rem)] animate-slide-up rounded-2xl border border-ink-200/80 bg-surface/95 p-1.5 shadow-pop backdrop-blur-xl", align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left", className)}>
+          <div className={clsx("absolute z-40 mt-2 min-w-[232px] max-w-[calc(100vw-1.5rem)] animate-slide-up classic:rounded-2xl border classic:border-ink-200/80 classic:bg-surface/95 classic:p-1.5 shadow-pop classic:backdrop-blur-xl teams:rounded-md teams:border-ink-200 teams:bg-surface teams:p-1", align === "right" ? "right-0 origin-top-right" : "left-0 origin-top-left", className)}>
             {children(close)}
           </div>
         )
@@ -354,7 +355,7 @@ export function MenuItem({ children, onClick, active, icon, danger, shortcut }: 
     <button
       onClick={onClick}
       className={clsx(
-        "group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] transition max-md:min-h-[50px] max-md:gap-3.5 max-md:px-3 max-md:text-[15px]",
+        "group flex w-full items-center gap-2.5 classic:rounded-xl px-2.5 classic:py-2 text-left classic:text-[13px] transition max-md:min-h-[50px] max-md:gap-3.5 max-md:px-3 max-md:text-[15px] teams:rounded teams:py-1.5 teams:text-[14px]",
         danger ? "text-rose-600 hover:bg-rose-50 active:bg-rose-50" : "text-ink-700 hover:bg-ink-100 hover:text-ink-900 active:bg-ink-100",
         active && "bg-brand-50 font-medium text-brand-700 hover:bg-brand-50",
       )}
@@ -382,7 +383,7 @@ export function Toaster() {
       className="pointer-events-none fixed inset-x-3 bottom-[calc(var(--tabbar-h,0px)+12px)] z-toast flex flex-col gap-2 md:inset-x-auto md:bottom-5 md:right-5 md:w-[380px] md:max-w-[calc(100vw-2.5rem)]"
     >
       {toasts.map((t) => (
-        <div key={t.id} className="pointer-events-auto flex animate-slide-up items-start gap-3 rounded-2xl border border-ink-200/80 bg-surface/95 p-4 shadow-pop backdrop-blur-xl">
+        <div key={t.id} className="pointer-events-auto flex animate-slide-up items-start gap-3 classic:rounded-2xl border classic:border-ink-200/80 classic:bg-surface/95 classic:p-4 shadow-pop classic:backdrop-blur-xl teams:rounded-md teams:border-ink-200 teams:bg-surface teams:p-3">
           <span className={clsx("mt-px flex h-6 w-6 shrink-0 items-center justify-center rounded-full", t.tone === "success" ? "bg-emerald-50 text-emerald-600" : t.tone === "error" ? "bg-rose-50 text-rose-600" : "bg-sky-50 text-sky-600")}>
             {t.tone === "success" ? <IconCheck size={14} stroke={2.5} /> : t.tone === "error" ? <IconAlertTriangle size={14} /> : <IconInfoCircle size={14} />}
           </span>
@@ -402,9 +403,15 @@ export function Toaster() {
 
 // ─── Tabs & tooltip ────────────────────────────────────────────────────────
 
-/** Pill tabs. On phones, up to 3 tabs become a full-width segmented control;
- *  more than that scroll edge to edge. */
-export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { value: T; label: ReactNode; count?: number }[] }) {
+type TabsProps<T extends string> = { value: T; onChange: (v: T) => void; tabs: { value: T; label: ReactNode; count?: number }[] };
+
+/** Tabs. Classic style: pills (a segmented control on phones for up to 3
+ *  tabs). Teams style: underline tabs with a brand bar. */
+export function Tabs<T extends string>(props: TabsProps<T>) {
+  return useUiStyle() === "teams" ? <UnderlineTabs {...props} /> : <PillTabs {...props} />;
+}
+
+function PillTabs<T extends string>({ value, onChange, tabs }: TabsProps<T>) {
   const seg = tabs.length <= 3;
   return (
     <div
@@ -429,6 +436,31 @@ export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; on
         >
           {t.label}
           {t.count != null && <span className={clsx("rounded-full px-1.5 text-[10.5px] tabular-nums", value === t.value ? "bg-white/20" : "bg-ink-100 text-ink-500")}>{t.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function UnderlineTabs<T extends string>({ value, onChange, tabs }: TabsProps<T>) {
+  const seg = tabs.length <= 3;
+  return (
+    <div role="tablist" className={clsx("no-scrollbar flex gap-1 overflow-x-auto border-b border-ink-200", !seg && "max-md:-mx-4 max-md:px-4")}>
+      {tabs.map((t) => (
+        <button
+          key={t.value}
+          role="tab"
+          aria-selected={value === t.value}
+          onClick={() => onChange(t.value)}
+          className={clsx(
+            "relative flex h-10 shrink-0 items-center gap-2 whitespace-nowrap px-3 text-[14px] transition-colors max-md:h-11",
+            "after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full after:transition-colors",
+            value === t.value ? "font-semibold text-ink-900 after:bg-brand-600" : "text-ink-600 hover:text-ink-900 hover:after:bg-ink-300",
+            seg && "max-md:flex-1 max-md:justify-center",
+          )}
+        >
+          {t.label}
+          {t.count != null && <span className={clsx("rounded px-1.5 text-[11px] font-semibold tabular-nums", value === t.value ? "bg-brand-50 text-brand-700" : "bg-ink-100 text-ink-600")}>{t.count}</span>}
         </button>
       ))}
     </div>

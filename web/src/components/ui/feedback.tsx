@@ -45,8 +45,8 @@ export function EmptyState({ icon, title, description, action, className }: { ic
     <div className={clsx("relative flex flex-col items-center justify-center overflow-hidden px-6 py-14 text-center", className)}>
       {icon && (
         <div className="relative mb-4">
-          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(var(--brand-500)/0.12),transparent_70%)]" />
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-xl border border-ink-200 bg-surface text-ink-500 shadow-raised [&>svg]:h-6 [&>svg]:w-6">{icon}</div>
+          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgb(var(--brand-500)/0.12),transparent_70%)] teams:hidden" />
+          <div className="relative flex h-12 w-12 items-center justify-center classic:rounded-xl classic:border classic:border-ink-200 classic:bg-surface classic:text-ink-500 classic:shadow-raised teams:rounded-full teams:bg-brand-50 teams:text-brand-700 [&>svg]:h-6 [&>svg]:w-6">{icon}</div>
         </div>
       )}
       <p className="text-sm font-semibold text-ink-900">{title}</p>
@@ -58,7 +58,7 @@ export function EmptyState({ icon, title, description, action, className }: { ic
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <div className="m-4 flex items-center gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] text-rose-700">
+    <div className="m-4 flex items-center gap-3 classic:rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] text-rose-700 teams:rounded-md">
       <IconAlertTriangle size={18} className="shrink-0" />
       <span className="flex-1">{(error as Error)?.message ?? "Something went wrong"}</span>
       {onRetry && (

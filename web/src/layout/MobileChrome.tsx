@@ -23,6 +23,7 @@ import { useCan, useMe, useOrg } from "@/lib/session";
 import { useWorkspace } from "@/lib/store";
 import { ActionSheet, Avatar, BottomSheet, ListGroup, ListIcon, ListItem, type SheetAction } from "@/components/ui";
 import { NAV, type NavItem } from "./nav";
+import { InterfaceStylePicker } from "./InterfaceStyle";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, useGoBack, useLogout, useNavCounts, useRouteMeta, useScrolled } from "./chrome";
 
 /** Tab bar order of preference; the first four the member can see win. */
@@ -49,14 +50,14 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
   return (
     <header
       className={clsx(
-        "chrome sticky top-0 z-header border-b px-safe pt-safe transition-[background-color,border-color] duration-200",
-        scrolled ? "glass-blur !rounded-none !border-x-0 !border-t-0 border-b-ink-200/60 dark:border-b-white/[0.06]" : "border-transparent",
+        "chrome sticky top-0 z-header border-b px-safe pt-safe classic:transition-[background-color,border-color] classic:duration-200 teams:border-ink-200 teams:bg-chrome",
+        scrolled ? "classic:glass-blur classic:!rounded-none classic:!border-x-0 classic:!border-t-0 classic:border-b-ink-200/60 classic:dark:border-b-white/[0.06]" : "classic:border-transparent",
       )}
     >
-      <div className="relative flex h-14 items-center gap-2 px-3">
+      <div className="relative flex classic:h-14 items-center classic:gap-2 classic:px-3 teams:h-12 teams:gap-1 teams:px-2">
         {back ? (
-          <button onClick={() => goBack(back)} className="tap-target -ml-1 flex h-10 max-w-[38%] items-center gap-0.5 rounded-full pl-1 pr-2 text-[16px] text-brand-600 active:opacity-60" aria-label={`Back to ${backLabel}`}>
-            <IconChevronLeft size={26} stroke={2} className="shrink-0" />
+          <button onClick={() => goBack(back)} className="tap-target -ml-1 flex h-10 max-w-[38%] items-center gap-0.5 pl-1 pr-2 classic:rounded-full classic:text-[16px] classic:text-brand-600 classic:active:opacity-60 teams:rounded-md teams:text-[15px] teams:font-semibold teams:text-brand-700 teams:active:bg-ink-200" aria-label={`Back to ${backLabel}`}>
+            <IconChevronLeft size={26} stroke={2} className="shrink-0 teams:h-[22px] teams:w-[22px]" />
             <span className="truncate">{backLabel}</span>
           </button>
         ) : (
@@ -71,7 +72,7 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
         >
           {title}
         </div>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center classic:gap-2 teams:gap-0.5">
           {!back && <BranchPicker />}
           <button onClick={onSearch} className={iconBtn} aria-label="Search">
             <IconSearch size={18} />
@@ -102,14 +103,14 @@ export function BottomTabBar() {
   useEffect(() => setMoreOpen(false), [pathname]);
 
   const cell = (active: boolean) =>
-    clsx("chrome relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors active:opacity-70", active ? "text-ink-900" : "text-ink-400");
-  const pill = (active: boolean) => clsx("flex h-7 w-14 items-center justify-center rounded-full transition-colors", active && "bg-ink-900/[0.07] dark:bg-white/10");
+    clsx("chrome relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors active:opacity-70", active ? "classic:text-ink-900 teams:font-semibold teams:text-brand-700" : "classic:text-ink-400 teams:text-ink-600");
+  const pill = (active: boolean) => clsx("flex h-7 w-14 items-center justify-center rounded-full transition-colors", active && "classic:bg-ink-900/[0.07] classic:dark:bg-white/10 teams:text-brand-600");
   const badge = (n: number) =>
     !!n && <span className="absolute left-1/2 top-1 ml-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9.5px] font-bold text-white ring-2 ring-surface">{n > 9 ? "9+" : n}</span>;
 
   return (
     <>
-      <nav aria-label="Primary" className="glass-blur fixed inset-x-0 bottom-0 z-nav !rounded-none !border-x-0 !border-b-0 border-t-ink-200/70 pb-safe px-safe dark:border-t-white/[0.06]">
+      <nav aria-label="Primary" className="classic:glass-blur fixed inset-x-0 bottom-0 z-nav classic:!rounded-none classic:!border-x-0 classic:!border-b-0 classic:border-t-ink-200/70 pb-safe px-safe classic:dark:border-t-white/[0.06] teams:border-t teams:border-ink-200 teams:bg-surface">
         <ul className="grid h-[58px]" style={{ gridTemplateColumns: `repeat(${tabs.length + (more.length ? 1 : 0)}, minmax(0, 1fr))` }}>
           {tabs.map(({ to, label, icon: Icon }) => (
             <li key={to}>
@@ -187,14 +188,20 @@ function MoreSheet({ open, onClose, items, counts }: { open: boolean; onClose: (
 
       <ListGroup header="Appearance">
         <div className="p-2">
-          <div className="grid grid-cols-3 gap-1 rounded-full bg-ink-100 p-1" role="radiogroup" aria-label="Theme">
+          <div className="grid grid-cols-3 classic:gap-1 classic:rounded-full classic:bg-ink-100 classic:p-1 teams:gap-1.5" role="radiogroup" aria-label="Theme">
             {([["light", IconSun, "Light"], ["dark", IconMoon, "Dark"], ["system", IconDeviceDesktop, "Auto"]] as const).map(([v, Icon, l]) => (
-              <button key={v} role="radio" aria-checked={theme === v} onClick={() => setTheme(v)} className={clsx("flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium transition", theme === v ? "bg-surface text-ink-900 shadow-sm" : "text-ink-500")}>
+              <button key={v} role="radio" aria-checked={theme === v} onClick={() => setTheme(v)} className={clsx("flex h-10 items-center justify-center gap-1.5 classic:rounded-full text-[14px] classic:font-medium classic:transition teams:rounded-md teams:border teams:transition-colors", theme === v ? "classic:bg-surface classic:text-ink-900 classic:shadow-sm teams:border-brand-300 teams:bg-brand-50 teams:font-semibold teams:text-brand-700" : "classic:text-ink-500 teams:border-ink-200 teams:text-ink-600")}>
                 <Icon size={16} />
                 {l}
               </button>
             ))}
           </div>
+        </div>
+      </ListGroup>
+
+      <ListGroup header="Interface style">
+        <div className="p-2">
+          <InterfaceStylePicker compact />
         </div>
       </ListGroup>
 
@@ -238,7 +245,7 @@ export function MobileFab() {
         <button
           onClick={action.onClick}
           aria-label={action.label}
-          className="chrome fixed bottom-[calc(var(--tabbar-h,0px)+16px)] right-[max(16px,env(safe-area-inset-right))] z-fab flex h-14 w-14 animate-slide-up items-center justify-center rounded-[20px] bg-ink-900 text-ink-50 shadow-[0_12px_28px_-10px_rgb(var(--ink-900)/0.7)] transition active:scale-95"
+          className="chrome fixed bottom-[calc(var(--tabbar-h,0px)+16px)] right-[max(16px,env(safe-area-inset-right))] z-fab flex h-14 w-14 animate-slide-up items-center justify-center classic:rounded-[20px] classic:bg-ink-900 classic:text-ink-50 classic:shadow-[0_12px_28px_-10px_rgb(var(--ink-900)/0.7)] transition classic:active:scale-95 teams:rounded-full teams:bg-brand-600 teams:text-white teams:shadow-pop teams:active:bg-brand-700"
         >
           <IconPlus size={26} stroke={2.2} />
         </button>

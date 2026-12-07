@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { IconAperture, IconArrowRight, IconCalendarEvent, IconCash, IconLock, IconShieldCheck, IconSparkles, IconTargetArrow } from "@tabler/icons-react";
+import { IconArrowRight, IconCalendarEvent, IconCash, IconLock, IconShieldCheck, IconSparkles, IconTargetArrow } from "@tabler/icons-react";
 import { ROLE_LABEL, type Role } from "@shared/permissions";
 import { api } from "@/lib/api";
 import { useWorkspace } from "@/lib/store";
 import { Avatar, Button, Field, Input, Sparkline } from "@/components/ui";
+import { BokehMark, PRODUCT_NAME, TAGLINE } from "@/components/Logo";
 
 const schema = z.object({ email: z.string().email("Enter a valid email"), password: z.string().min(1, "Enter your password") });
 type Form = z.infer<typeof schema>;
@@ -38,11 +39,14 @@ export default function Login() {
     <div className="grid min-h-screen min-h-dvh bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
       {/* Form */}
       <div className="flex flex-col px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:px-12">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]">
-            <IconAperture size={20} />
-          </span>
-          <span className="font-display text-lg font-bold text-ink-900">ShutterDesk</span>
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/" className="flex items-center gap-2.5" aria-label={`${PRODUCT_NAME} home`}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]">
+              <BokehMark size={21} strokeWidth={1.9} />
+            </span>
+            <span className="font-display text-lg font-bold text-ink-900">{PRODUCT_NAME}</span>
+          </Link>
+          <Link to="/" className="text-[13px] font-medium text-ink-500 hover:text-ink-900">← Back to site</Link>
         </div>
 
         <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-12 max-md:py-8">
@@ -97,7 +101,7 @@ export default function Login() {
             </div>
           )}
         </div>
-        <p className="text-[12px] text-ink-400">© {new Date().getFullYear()} ShutterDesk · Photography business platform</p>
+        <p className="text-[12px] text-ink-400">© {new Date().getFullYear()} {PRODUCT_NAME} · {TAGLINE}</p>
       </div>
 
       {/* Showcase panel — intentionally dark in both themes */}

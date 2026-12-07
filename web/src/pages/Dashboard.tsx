@@ -128,7 +128,7 @@ function InsightCard({ k, className }: { k?: Kpis; className?: string }) {
   const metric = k?.deltas?.collected != null ? "collections" : "enquiries";
   const month = date(new Date(new Date().setMonth(new Date().getMonth() - 1)), "MMMM");
   return (
-    <div className={clsx("relative min-h-[236px] overflow-hidden rounded-[22px] bg-brand-600 p-6 text-white shadow-[0_20px_40px_-20px_rgb(var(--brand-600)/0.8)]", className)}>
+    <div className={clsx("relative min-h-[236px] overflow-hidden classic:rounded-[22px] bg-brand-600 p-6 text-white classic:shadow-[0_20px_40px_-20px_rgb(var(--brand-600)/0.8)] teams:rounded-xl", className)}>
       {/* concentric line art */}
       <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" fill="none">
         <circle cx="300" cy="250" r="150" stroke="white" strokeOpacity=".28" />
@@ -140,12 +140,12 @@ function InsightCard({ k, className }: { k?: Kpis; className?: string }) {
       </svg>
       <div className="relative flex h-full flex-col">
         <div className="flex items-center justify-between">
-          <span className="rounded-full border border-white/50 px-3 py-1 text-[12px]">Insights</span>
-          <Link to="/finance" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/50 transition hover:bg-white/15" aria-label="Open finance">
+          <span className="classic:rounded-full classic:border classic:border-white/50 classic:px-3 py-1 text-[12px] teams:rounded teams:bg-white/15 teams:px-2 teams:font-semibold">Insights</span>
+          <Link to="/finance" className="flex classic:h-9 classic:w-9 items-center justify-center classic:rounded-full classic:border classic:border-white/50 transition classic:hover:bg-white/15 teams:h-8 teams:w-8 teams:rounded-md teams:bg-white/15 teams:hover:bg-white/25" aria-label="Open finance">
             <IconArrowUpRight size={17} />
           </Link>
         </div>
-        <p className="mt-auto pt-10 font-display text-[23px] font-light leading-snug tracking-tight">
+        <p className="mt-auto pt-10 font-display text-[23px] classic:font-light leading-snug tracking-tight teams:font-semibold">
           {k ? (
             d != null ? (
               <>
@@ -187,8 +187,8 @@ function CollectionHealthCard({ branchId, className }: { branchId: string | null
     <div className={clsx("card flex flex-col p-6", className)}>
       <h3 className="text-[17px] font-medium">Collection health</h3>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="font-display text-[40px] font-light leading-none tracking-tight text-ink-900">{s ? `${pct}%` : <Skeleton className="h-10 w-24" />}</p>
-        <span className="rounded-full bg-ink-100 px-3 py-1.5 text-[12px] text-ink-700">{pct >= 80 ? "Healthy cash flow" : "Follow up on dues"}</span>
+        <p className="font-display classic:text-[40px] classic:font-light leading-none tracking-tight text-ink-900 teams:text-[32px] teams:font-semibold">{s ? `${pct}%` : <Skeleton className="h-10 w-24" />}</p>
+        <span className="classic:rounded-full bg-ink-100 classic:px-3 classic:py-1.5 text-[12px] text-ink-700 teams:rounded teams:px-2 teams:py-1 teams:font-semibold">{pct >= 80 ? "Healthy cash flow" : "Follow up on dues"}</span>
       </div>
       <div className="mt-5 flex gap-1.5">
         {parts.map((p) => <div key={p.label} className={clsx("h-2 rounded-full", p.color)} style={{ flex: Math.max(p.value, total * 0.04) }} />)}
@@ -224,8 +224,8 @@ function SetupCard({ steps, className }: { steps: string; className?: string }) 
     <div className={clsx("card flex flex-col p-6", className)}>
       <h3 className="text-[17px] font-medium">Workspace setup</h3>
       <div className="mt-3 flex items-center justify-between">
-        <p className="font-display text-[40px] font-light leading-none tracking-tight text-ink-900">{pct}%</p>
-        <span className="rounded-full bg-ink-100 px-3 py-1.5 text-[12px] text-ink-700">{pct === 100 ? "All set" : "You're almost there!"}</span>
+        <p className="font-display classic:text-[40px] classic:font-light leading-none tracking-tight text-ink-900 teams:text-[32px] teams:font-semibold">{pct}%</p>
+        <span className="classic:rounded-full bg-ink-100 classic:px-3 classic:py-1.5 text-[12px] text-ink-700 teams:rounded teams:px-2 teams:py-1 teams:font-semibold">{pct === 100 ? "All set" : "You're almost there!"}</span>
       </div>
       <div className="mt-5 flex gap-1.5">
         {SETUP.map(([k]) => <div key={k} className={clsx("h-2 flex-1 rounded-full", done.has(k) ? "bg-brand-600" : "bg-ink-200")} />)}
@@ -257,7 +257,7 @@ function WelcomeCard({ k, className }: { k?: Kpis; className?: string }) {
       <div className="mt-auto grid grid-cols-3 gap-2.5 pt-5">
         {tiles.slice(0, 3).map((t) => (
           <Link key={t.to} to={t.to} className="group rounded-2xl border border-ink-200/70 bg-surface/80 p-3 transition hover:-translate-y-0.5 hover:shadow-raised">
-            <span className={clsx("flex h-8 w-8 items-center justify-center rounded-full", t.tint)}><t.icon size={16} /></span>
+            <span className={clsx("flex h-8 w-8 items-center justify-center classic:rounded-full teams:rounded-md", t.tint)}><t.icon size={16} /></span>
             <p className="mt-2.5 truncate text-[12.5px] font-semibold text-ink-900">{t.title}</p>
             <p className="truncate text-[11px] text-ink-500">{t.sub}</p>
           </Link>
@@ -282,14 +282,14 @@ function RevenueCard({ branchId, className }: { branchId: string | null; classNa
       title={
         <span className="flex items-center gap-2">
           Revenue growth
-          {growth != null && <span className={clsx("rounded-full px-2 py-0.5 text-[11.5px] font-semibold", growth >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700")}>{growth >= 0 ? "+" : ""}{growth.toFixed(1)}%</span>}
+          {growth != null && <span className={clsx("classic:rounded-full classic:px-2 py-0.5 text-[11.5px] font-semibold teams:rounded teams:px-1.5", growth >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700")}>{growth >= 0 ? "+" : ""}{growth.toFixed(1)}%</span>}
         </span>
       }
       description="Cash collected per month"
       action={
         <div className="flex gap-5 text-right">
-          <div><p className="text-[11.5px] text-ink-500">6-mo collected</p><p className="font-display text-[17px] font-medium tabular-nums text-ink-900">{moneyCompact(rev)}</p></div>
-          <div className="hidden sm:block"><p className="text-[11.5px] text-ink-500">Net margin</p><p className={clsx("font-display text-[17px] font-medium tabular-nums", rev - exp >= 0 ? "text-emerald-600" : "text-rose-600")}>{rev ? Math.round(((rev - exp) / rev) * 100) : 0}%</p></div>
+          <div><p className="text-[11.5px] text-ink-500">6-mo collected</p><p className="font-display text-[17px] classic:font-medium tabular-nums text-ink-900 teams:font-semibold">{moneyCompact(rev)}</p></div>
+          <div className="hidden sm:block"><p className="text-[11.5px] text-ink-500">Net margin</p><p className={clsx("font-display text-[17px] classic:font-medium tabular-nums teams:font-semibold", rev - exp >= 0 ? "text-emerald-600" : "text-rose-600")}>{rev ? Math.round(((rev - exp) / rev) * 100) : 0}%</p></div>
         </div>
       }
     >
@@ -376,7 +376,7 @@ function RecentPaymentsCard({ branchId, className }: { branchId: string | null; 
                   <td className="table-cell"><span className="pill h-7 text-[12px]">{p.kind.charAt(0) + p.kind.slice(1).toLowerCase()} · {p.method.replace("_", " ")}</span></td>
                   <td className="table-cell text-right font-medium text-ink-900">+{money(p.amount)}</td>
                   <td className="table-cell w-10 text-right">
-                    {p.booking && <Link to={`/bookings/${p.booking.id}`} className="inline-flex h-8 w-8 items-center justify-center rounded-full text-ink-400 hover:bg-surface hover:text-ink-800" aria-label="Open booking"><IconDots size={16} /></Link>}
+                    {p.booking && <Link to={`/bookings/${p.booking.id}`} className="inline-flex h-8 w-8 items-center justify-center classic:rounded-full classic:text-ink-400 classic:hover:bg-surface classic:hover:text-ink-800 teams:rounded-md teams:text-ink-500 teams:hover:bg-ink-100 teams:hover:text-ink-900" aria-label="Open booking"><IconDots size={16} /></Link>}
                   </td>
                 </tr>
               ))}
@@ -457,7 +457,7 @@ function ScheduleCard({ branchId, className }: { branchId: string | null; classN
                 <Link to={`/bookings/${e.booking.id}`} className="group flex items-center gap-4 rounded-2xl px-3 py-3 transition hover:bg-ink-100/60">
                   <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl border border-ink-200/70 bg-surface">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-brand-600">{date(d, "MMM")}</span>
-                    <span className="font-display text-xl font-medium leading-none text-ink-900">{date(d, "d")}</span>
+                    <span className="font-display text-xl classic:font-medium leading-none text-ink-900 teams:font-semibold">{date(d, "d")}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
@@ -583,7 +583,7 @@ function BranchCard() {
               <tr key={b.id}>
                 <td className="table-cell">
                   <div className="flex items-center gap-3">
-                    <span className={clsx("flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold", i === 0 ? "bg-ink-900 text-ink-50" : "bg-ink-100 text-ink-500")}>{i + 1}</span>
+                    <span className={clsx("flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold", i === 0 ? "classic:bg-ink-900 classic:text-ink-50 teams:bg-brand-600 teams:text-white" : "bg-ink-100 classic:text-ink-500 teams:text-ink-600")}>{i + 1}</span>
                     <div>
                       <p className="font-medium text-ink-900">{b.name}</p>
                       <p className="text-[11px] text-ink-400">{b.code}</p>

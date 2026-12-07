@@ -64,9 +64,9 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   let lastGroup = "";
   return createPortal(
     <div className="fixed inset-0 z-palette flex items-start justify-center md:px-4 md:pt-[12vh]" role="dialog" aria-modal aria-label="Search">
-      <div className="absolute inset-0 animate-fade-in bg-zinc-950/50 backdrop-blur-[3px]" onClick={onClose} />
-      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-surface pt-safe shadow-pop animate-push-in md:block md:h-auto md:max-w-[620px] md:animate-slide-up md:rounded-2xl md:border md:border-ink-200 md:pt-0">
-        <div className="flex shrink-0 items-center gap-3 border-b border-ink-100 px-4">
+      <div className="absolute inset-0 animate-fade-in classic:bg-zinc-950/50 classic:backdrop-blur-[3px] teams:bg-black/40" onClick={onClose} />
+      <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-surface pt-safe classic:shadow-pop animate-push-in md:block md:h-auto md:max-w-[620px] md:animate-slide-up classic:md:rounded-2xl md:border md:border-ink-200 md:pt-0 teams:shadow-dialog teams:md:rounded-xl">
+        <div className="flex shrink-0 items-center gap-3 classic:border-b classic:border-ink-100 px-4 teams:border-b-2 teams:border-brand-600">
           <IconSearch size={18} className="text-ink-400" />
           <input
             ref={inputRef}
@@ -84,7 +84,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-400"
+            className="classic:h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-400 teams:h-12"
           />
           {isFetching && <Spinner className="h-4 w-4 text-ink-400" />}
           <button onClick={onClose} className="tap-target -mr-1 px-1 text-[16px] text-brand-600 active:opacity-60 md:hidden">Cancel</button>
@@ -99,11 +99,11 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 <button
                   onMouseEnter={() => setActive(idx)}
                   onClick={() => go(it.to)}
-                  className={clsx("flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors active:bg-ink-100 max-md:min-h-[52px]", idx === active ? "bg-ink-100" : "")}
+                  className={clsx("flex w-full items-center gap-3 classic:rounded-lg px-3 py-2 text-left transition-colors active:bg-ink-100 max-md:min-h-[52px] teams:rounded-md", idx === active ? "bg-ink-100" : "")}
                 >
-                  <span className={clsx("flex h-8 w-8 items-center justify-center rounded-lg border", idx === active ? "border-brand-200 bg-brand-50 text-brand-600" : "border-ink-200 bg-surface text-ink-400")}>{it.icon}</span>
+                  <span className={clsx("flex h-8 w-8 items-center justify-center classic:rounded-lg classic:border teams:rounded-md", idx === active ? "classic:border-brand-200 bg-brand-50 classic:text-brand-600 teams:text-brand-700" : "classic:border-ink-200 classic:bg-surface classic:text-ink-400 teams:bg-ink-100 teams:text-ink-600")}>{it.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-ink-900">{it.label}</span>
+                    <span className="block truncate text-sm classic:font-medium text-ink-900 teams:font-semibold">{it.label}</span>
                     {it.sub && <span className="block truncate text-xs text-ink-500">{it.sub}</span>}
                   </span>
                   {it.badge}
@@ -113,7 +113,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             );
           })}
         </div>
-        <div className="hidden items-center gap-4 border-t border-ink-100 bg-ink-50/70 px-4 py-2.5 text-[11.5px] text-ink-500 md:flex">
+        <div className="hidden items-center gap-4 border-t classic:border-ink-100 classic:bg-ink-50/70 px-4 py-2.5 text-[11.5px] text-ink-500 md:flex teams:border-ink-200 teams:bg-ink-50">
           <span className="flex items-center gap-1.5"><span className="kbd">↑</span><span className="kbd">↓</span> navigate</span>
           <span className="flex items-center gap-1.5"><span className="kbd">↵</span> open</span>
           <span className="flex items-center gap-1.5"><span className="kbd">esc</span> close</span>

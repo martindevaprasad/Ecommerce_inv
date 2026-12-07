@@ -43,7 +43,7 @@ export default function CustomerDetail() {
         {/* Profile */}
         <div className="space-y-4">
           <div className="card overflow-hidden">
-            <div className="relative h-20 bg-gradient-to-br from-brand-600 via-brand-500 to-sky-400">
+            <div className="relative h-20 classic:bg-gradient-to-br classic:from-brand-600 classic:via-brand-500 classic:to-sky-400 teams:bg-brand-600">
               <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:14px_14px]" />
             </div>
             <div className="px-5 pb-5">

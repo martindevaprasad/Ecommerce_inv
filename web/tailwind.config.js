@@ -15,9 +15,11 @@ export default {
         desktop: "1280px",
       },
       zIndex: { header: "30", fab: "35", nav: "40", sheet: "50", modal: "50", palette: "55", toast: "60" },
+      // Font stacks, radii and shadows are CSS variables so the interface
+      // style (classic / teams, see index.css) can swap them at runtime.
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["'Inter Tight'", "Inter", "sans-serif"],
+        sans: ["var(--font-sans)"],
+        display: ["var(--font-display)"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       fontSize: {
@@ -30,16 +32,19 @@ export default {
         // `text-ink-900` is always "strongest text" and `bg-ink-50` the canvas.
         ink: Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [k, v(`ink-${k}`)])),
         surface: v("surface"),
+        // App chrome: title bar + navigation rail.
+        chrome: v("chrome"),
         canvas: v("canvas"),
       },
       boxShadow: {
         card: "var(--shadow-soft)",
-        raised: "0 1px 2px rgb(20 18 50 / 0.05), 0 16px 32px -16px rgb(20 18 50 / 0.22)",
-        pop: "0 0 0 1px rgb(0 0 0 / 0.04), 0 16px 40px -12px rgb(0 0 0 / 0.25), 0 4px 12px -6px rgb(0 0 0 / 0.1)",
-        glow: "0 0 0 1px rgb(var(--brand-600) / 0.25), 0 8px 24px -8px rgb(var(--brand-600) / 0.45)",
+        raised: "var(--shadow-raised)",
+        pop: "var(--shadow-pop)",
+        dialog: "var(--shadow-dialog)",
+        glow: "var(--shadow-glow)",
         inset: "inset 0 1px 0 0 rgb(255 255 255 / 0.12)",
       },
-      borderRadius: { xl: "0.75rem", "2xl": "1rem" },
+      borderRadius: { sm: "var(--r-sm)", DEFAULT: "var(--r)", md: "var(--r-md)", lg: "var(--r-lg)", xl: "var(--r-xl)", "2xl": "var(--r-2xl)", "3xl": "var(--r-3xl)" },
       keyframes: {
         "fade-in": { from: { opacity: 0 }, to: { opacity: 1 } },
         "slide-up": { from: { opacity: 0, transform: "translateY(6px) scale(.99)" }, to: { opacity: 1, transform: "none" } },
@@ -73,6 +78,10 @@ export default {
         ".px-safe": { paddingLeft: "env(safe-area-inset-left)", paddingRight: "env(safe-area-inset-right)" },
       }),
     ({ addVariant }) => {
+      // Interface style (lib/theme.ts): `classic:` is the default look,
+      // `teams:` applies when <html data-ui="teams">.
+      addVariant("classic", 'html:not([data-ui="teams"]) &');
+      addVariant("teams", 'html[data-ui="teams"] &');
       addVariant("portrait", "@media (orientation: portrait)");
       addVariant("landscape", "@media (orientation: landscape)");
       addVariant("touch", "@media (hover: none) and (pointer: coarse)");

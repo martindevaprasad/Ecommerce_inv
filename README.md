@@ -1,4 +1,6 @@
-# ShutterDesk — Photography CRM
+# Bokeh — Photography CRM
+
+_Your studio, in sharp focus._
 
 A multi-tenant, multi-branch CRM built around the photography business lifecycle:
 

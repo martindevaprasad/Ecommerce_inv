@@ -83,7 +83,7 @@ export default function Calendar() {
       {view === "month" ? (
         <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
           <div className="card overflow-hidden">
-            <div className="grid grid-cols-7 border-b border-ink-200 bg-ink-50 text-center text-[11px] font-semibold uppercase tracking-wider text-ink-500">
+            <div className="grid grid-cols-7 border-b border-ink-200 bg-ink-50 text-center classic:text-[11px] font-semibold classic:uppercase classic:tracking-wider classic:text-ink-500 teams:text-[12px] teams:text-ink-600">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="py-2">{d}</div>)}
             </div>
             <div className={clsx("grid grid-cols-7", q.isFetching && "opacity-70")}>
@@ -131,7 +131,7 @@ export default function Calendar() {
           ) : (
             [...new Set(monthEvents.map((e) => format(new Date(e.startsAt), "yyyy-MM-dd")))].map((k) => (
               <div key={k}>
-                <p className={clsx("sticky top-16 z-10 border-b border-ink-100 bg-ink-50/95 px-5 py-2 text-xs font-semibold uppercase tracking-wider backdrop-blur max-md:top-[calc(56px+env(safe-area-inset-top))] max-md:px-4", isToday(new Date(k)) ? "text-brand-700" : "text-ink-500")}>
+                <p className={clsx("sticky classic:top-16 z-10 border-b classic:border-ink-100 classic:bg-ink-50/95 px-5 py-2 classic:text-xs font-semibold classic:uppercase classic:tracking-wider classic:backdrop-blur classic:max-md:top-[calc(56px+env(safe-area-inset-top))] max-md:px-4 teams:top-[92px] teams:border-ink-200 teams:bg-ink-50 teams:text-[13px] teams:max-md:top-[calc(48px+env(safe-area-inset-top))]", isToday(new Date(k)) ? "text-brand-700" : "text-ink-500")}>
                   {format(new Date(k), "EEEE, d MMMM")}
                 </p>
                 <EventList events={byDay.get(k) ?? []} />

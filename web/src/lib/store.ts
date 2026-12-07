@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { applyTheme, type ThemePref } from "./theme";
+import { applyTheme, applyUiStyle, type ThemePref, type UiStyle } from "./theme";
 
 interface WorkspaceState {
   orgId: string | null;
@@ -10,11 +10,14 @@ interface WorkspaceState {
   /** Tablet navigation rail: expanded to a full sidebar (landscape only). */
   railExpanded: boolean;
   theme: ThemePref;
+  /** Interface style: the default look or the Teams-style customization. */
+  uiStyle: UiStyle;
   setOrg: (id: string | null) => void;
   setBranch: (id: string | null) => void;
   toggleSidebar: () => void;
   toggleRail: () => void;
   setTheme: (t: ThemePref) => void;
+  setUiStyle: (s: UiStyle) => void;
 }
 
 export const useWorkspace = create<WorkspaceState>()(
@@ -25,6 +28,7 @@ export const useWorkspace = create<WorkspaceState>()(
       sidebarCollapsed: false,
       railExpanded: false,
       theme: "system",
+      uiStyle: "classic",
       setOrg: (orgId) => set({ orgId, branchId: null }),
       setBranch: (branchId) => set({ branchId }),
       toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
@@ -33,8 +37,12 @@ export const useWorkspace = create<WorkspaceState>()(
         applyTheme(theme);
         set({ theme });
       },
+      setUiStyle: (uiStyle) => {
+        applyUiStyle(uiStyle);
+        set({ uiStyle });
+      },
     }),
-    { name: "shutterdesk.workspace", onRehydrateStorage: () => (s) => s && applyTheme(s.theme) },
+    { name: "shutterdesk.workspace", onRehydrateStorage: () => (s) => s && (applyTheme(s.theme), applyUiStyle(s.uiStyle ?? "classic")) },
   ),
 );
 
@@ -42,6 +50,9 @@ export const useWorkspace = create<WorkspaceState>()(
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (useWorkspace.getState().theme === "system") applyTheme("system");
 });
+
+/** Current interface style; re-renders the caller when it changes. */
+export const useUiStyle = () => useWorkspace((s) => s.uiStyle);
 
 // ─── Toasts ──────────────────────────────────────────────────────────────────
 

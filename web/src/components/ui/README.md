@@ -86,3 +86,18 @@ the trigger and lock page scroll.
   so `register()` and `value`/`onChange` work unchanged.
 - Inputs are 16px on phones (stops iOS from zooming in), and a focused field
   scrolls into view above the keyboard.
+
+## Interface styles (classic and Teams)
+
+The app has two looks. **Classic** is the default: soft glass cards, pill controls, a floating sidebar. **Teams** is an optional customization: flat Fluent-style surfaces, a title bar with search and a compact app rail. People switch in Settings → Interface style, or from the account menu. The choice is saved per browser (`uiStyle` in the workspace store) and sets `data-ui="teams"` on `<html>`.
+
+- Tokens: `src/index.css`. The top of the file is the classic theme; the block at the end overrides colours, fonts, radii and shadows under `html[data-ui="teams"]`. Fonts, radii and shadows are CSS variables read by `tailwind.config.js`.
+- Per-component differences use two Tailwind variants: `classic:` and `teams:`. Example: `classic:rounded-full teams:rounded-md`. A class without a variant applies to both.
+- Where the markup itself differs, read the style with `useUiStyle()` from `@/lib/store` (see `Tabs`, `Badge`, `OrgSwitcher`).
+- Shells: `layout/AppShell.tsx` (classic) and `layout/TeamsShell.tsx`. Phones share `MobileChrome.tsx`.
+- An organization's `brandColor` applies to both styles (`lib/theme.ts`).
+- Logo and product strings: `src/components/Logo.tsx` (`BokehMark`, `BokehLogo`, `PRODUCT_NAME`, `TAGLINE`).
+
+## Public site
+
+The pages shown before sign-in live in `src/marketing` and load as one lazy chunk together with GSAP and anime.js: `/`, `/features`, `/weddings`, `/shoots`, `/about`. Copy is in `marketing/content.ts`. The photo frames are drawn placeholders; pass `src` to `<Frame>` to show a real photograph.

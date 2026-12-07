@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { IconAperture, IconArrowLeft, IconArrowRight, IconCheck } from "@tabler/icons-react";
+import { IconArrowLeft, IconArrowRight, IconCheck } from "@tabler/icons-react";
+import { BokehLogo } from "@/components/Logo";
 import { api } from "@/lib/api";
 import { useDebounced } from "@/lib/hooks";
 import { useMe, useSwitchOrg } from "@/lib/session";
@@ -11,7 +12,7 @@ import { money } from "@/lib/format";
 import { Button, Field, Input, Select, StickyActionBar } from "@/components/ui";
 
 const BUSINESS_TYPES = ["Wedding Photography", "Portrait Photography", "Commercial Photography", "Event Photography", "Product Photography", "School Photography", "Photography Agency", "Multi-branch Studio"];
-const COLORS = ["#7c3aed", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
+const COLORS = ["#7c3aed", "#5b5fc7", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
 const SERVICE_PRESETS = [
   { name: "Wedding photography", category: "Photography", basePrice: 40000 },
   { name: "Pre-wedding shoot", category: "Photography", basePrice: 25000 },
@@ -102,17 +103,14 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-ink-50">
-      <header className="flex h-16 items-center justify-between border-b border-ink-200 bg-white px-6 max-md:h-[calc(64px+env(safe-area-inset-top))] max-md:px-4 max-md:pt-safe">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white"><IconAperture size={20} /></span>
-          <span className="font-display text-lg font-bold">ShutterDesk</span>
-        </div>
+    <div className="min-h-screen bg-canvas">
+      <header className="flex items-center justify-between border-b border-ink-200 max-md:px-4 max-md:pt-safe classic:h-16 classic:bg-surface classic:px-6 classic:max-md:h-[calc(64px+env(safe-area-inset-top))] teams:h-12 teams:bg-chrome teams:px-5 teams:max-md:h-[calc(48px+env(safe-area-inset-top))]">
+        <BokehLogo size={26} />
         {!!me?.memberships.length && <Button variant="ghost" onClick={() => navigate("/dashboard")}>Cancel</Button>}
       </header>
 
       <div className="mx-auto max-w-2xl px-4 py-10 max-md:py-6">
-        <h1 className="text-2xl font-bold">Set up your studio</h1>
+        <h1 className="classic:text-2xl classic:font-bold teams:text-[24px] teams:font-semibold">Set up your studio</h1>
         <p className="mt-1 text-sm text-ink-500">A few details and your workspace is ready. You can change everything later — progress is saved as you go.</p>
 
         {/* Stepper */}
@@ -135,9 +133,9 @@ export default function Onboarding() {
                 <Input autoFocus autoComplete="organization" value={d.name} placeholder="LensCraft Photography" onChange={(e) => set({ name: e.target.value, ...(slugTouched ? {} : { slug: slugify(e.target.value) }) })} />
               </Field>
               <Field label="Workspace URL" required className="sm:col-span-2" error={slugCheck.data?.available === false ? "That URL is taken" : undefined} hint={slugCheck.data?.available ? "Available ✓" : undefined}>
-                <div className="flex items-center overflow-hidden rounded-lg border border-ink-200 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/10">
-                  <span className="border-r border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-500">app.shutterdesk.io/o/</span>
-                  <input className="min-w-0 flex-1 px-3 py-2 text-sm outline-none" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Workspace URL" value={d.slug} onChange={(e) => (setSlugTouched(true), set({ slug: slugify(e.target.value) }))} />
+                <div className="flex items-center overflow-hidden bg-surface classic:rounded-lg classic:border classic:border-ink-200 classic:focus-within:border-brand-500 classic:focus-within:ring-4 classic:focus-within:ring-brand-500/10 teams:rounded-md teams:border teams:border-ink-300 teams:focus-within:border-b-2 teams:focus-within:border-b-brand-600">
+                  <span className="border-r border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-500">app.bokeh.studio/o/</span>
+                  <input className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Workspace URL" value={d.slug} onChange={(e) => (setSlugTouched(true), set({ slug: slugify(e.target.value) }))} />
                 </div>
               </Field>
               <Field label="Business type" className="sm:col-span-2">

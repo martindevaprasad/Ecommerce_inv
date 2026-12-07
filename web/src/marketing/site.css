@@ -1,0 +1,96 @@
+/* Marketing site (public pages before sign-in). Scoped under .mk so nothing
+   here leaks into the app. Palette follows the classic app theme: warm
+   gradient mesh, glass cards, ink pills, violet accent — plus a dark
+   "studio" hero and gold highlights for the wedding work. */
+.mk {
+  --mk-ink: #12121a;
+  --mk-night: #0b0a10;
+  --mk-violet: #7c3aed;
+  --mk-gold: #e9b872;
+  --mk-peach: #ffd6be;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--mk-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+.mk h1, .mk h2, .mk h3 { font-family: "Inter Tight", Inter, sans-serif; letter-spacing: -0.03em; color: inherit; }
+.mk-serif { font-family: "Instrument Serif", "Times New Roman", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.mk-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* film grain */
+.mk-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* glass card, as in the classic app theme */
+.mk-glass { background: rgb(255 255 255 / 0.72); border: 1px solid rgb(255 255 255 / 0.9); box-shadow: 0 1px 2px rgb(20 18 50 / 0.04), 0 18px 40px -22px rgb(20 18 50 / 0.22); border-radius: 26px; }
+.mk-dark-glass { background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.1); border-radius: 22px; }
+
+/* buttons */
+.mk-btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, color 0.2s; will-change: transform; }
+.mk-btn:active { transform: scale(0.97); }
+.mk-btn-ink { background: var(--mk-ink); color: #fff; box-shadow: 0 10px 24px -10px rgb(18 18 26 / 0.7); }
+.mk-btn-ink:hover { background: #2a2936; }
+.mk-btn-light { background: #fff; color: var(--mk-ink); box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6); }
+.mk-btn-light:hover { background: #f1f0f6; }
+.mk-btn-ghost { border: 1px solid rgb(255 255 255 / 0.28); color: #fff; }
+.mk-btn-ghost:hover { background: rgb(255 255 255 / 0.1); }
+.mk-btn-outline { border: 1px solid rgb(18 18 26 / 0.16); background: rgb(255 255 255 / 0.7); }
+.mk-btn-outline:hover { background: #fff; border-color: rgb(18 18 26 / 0.3); }
+.mk-btn-sm { height: 40px; padding: 0 18px; font-size: 14px; }
+
+/* viewfinder corner brackets */
+.mk-vf { position: absolute; width: 26px; height: 26px; border: 2px solid rgb(255 255 255 / 0.7); pointer-events: none; }
+.mk-vf.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.mk-vf.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.mk-vf.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.mk-vf.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* 35mm film edge: sprocket holes top and bottom */
+.mk-film { position: relative; background: #0d0c12; padding: 26px 0; }
+.mk-film::before, .mk-film::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 12px;
+  background-image: repeating-linear-gradient(90deg, transparent 0 14px, rgb(255 255 255 / 0.82) 14px 26px, transparent 26px 40px);
+  -webkit-mask-image: linear-gradient(#000, #000); border-radius: 2px; opacity: 0.85;
+}
+.mk-film::before { top: 7px; }
+.mk-film::after { bottom: 7px; }
+
+/* bokeh lights: --dof (0..1) = how wide the aperture is */
+.mk-bokeh i { position: absolute; display: block; border-radius: 999px; will-change: transform; }
+.mk-bokeh i > b { display: block; width: 100%; height: 100%; border-radius: inherit; background: currentColor; filter: blur(calc(1px + var(--dof, 0.8) * 13px)); transform: scale(calc(0.5 + var(--dof, 0.8) * 0.75)); transition: filter 0.25s linear, transform 0.25s linear; }
+
+/* photo frame placeholder */
+.mk-frame { position: relative; overflow: hidden; border-radius: 18px; isolation: isolate; }
+.mk-frame .mk-frame-art { transition: filter 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mk-develop .mk-frame-art { filter: grayscale(1) contrast(1.05) brightness(0.92); }
+.mk-develop:hover .mk-frame-art, .mk-develop:focus-visible .mk-frame-art { filter: none; transform: scale(1.05); }
+
+/* cursor ring (fine pointers only) */
+.mk-cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 999px; border: 1.5px solid rgb(124 58 237 / 0.75); pointer-events: none; opacity: 0; transition: width 0.2s, height 0.2s, margin 0.2s, background-color 0.2s, opacity 0.3s; mix-blend-mode: difference; }
+.mk-cursor.on { opacity: 1; }
+.mk-cursor.hot { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(124 58 237 / 0.18); }
+@media (hover: none), (pointer: coarse) { .mk-cursor { display: none; } }
+
+/* shutter page transition */
+.mk-shutter { position: fixed; left: 0; right: 0; height: 51vh; z-index: 80; background: var(--mk-night); pointer-events: none; }
+.mk-shutter.top { top: 0; transform: translateY(-101%); }
+.mk-shutter.bottom { bottom: 0; transform: translateY(101%); }
+
+/* aperture slider */
+.mk-range { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+.mk-range::-webkit-slider-runnable-track { height: 2px; background: rgb(255 255 255 / 0.3); }
+.mk-range::-moz-range-track { height: 2px; background: rgb(255 255 255 / 0.3); }
+.mk-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 999px; background: var(--mk-gold); border: 3px solid var(--mk-night); box-shadow: 0 0 0 1px var(--mk-gold), 0 0 18px rgb(233 184 114 / 0.7); }
+.mk-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 999px; background: var(--mk-gold); border: 3px solid var(--mk-night); box-shadow: 0 0 0 1px var(--mk-gold); }
+.mk-range:focus-visible { outline: 2px solid var(--mk-gold); outline-offset: 6px; border-radius: 8px; box-shadow: none; }
+
+.mk a:focus-visible, .mk button:focus-visible { outline: 2px solid var(--mk-violet); outline-offset: 3px; box-shadow: none; }
+.mk-link { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.3s; }
+.mk-link:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-bokeh i > b, .mk-frame .mk-frame-art { transition: none; }
+}

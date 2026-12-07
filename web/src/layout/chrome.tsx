@@ -6,26 +6,26 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import {
-  IconAperture,
   IconBell,
   IconBellOff,
   IconBuildingStore,
   IconCheck,
   IconChevronDown,
+  IconSelector,
   IconMapPin,
   IconMoon,
   IconPlus,
-  IconSelector,
   IconSun,
 } from "@tabler/icons-react";
 import { ROLE_LABEL, type Role } from "@shared/permissions";
 import { api } from "@/lib/api";
 import { usePageCrumb, usePageMetaStore } from "@/lib/hooks";
 import { useMe, useOrg, useSwitchOrg } from "@/lib/session";
-import { useWorkspace } from "@/lib/store";
+import { useUiStyle, useWorkspace } from "@/lib/store";
 import { ago } from "@/lib/format";
 import { Menu, MenuItem, MenuLabel, MenuSeparator, Tooltip, TONE_DOT, type Tone } from "@/components/ui";
 import { NAV } from "./nav";
+import { BokehMark } from "@/components/Logo";
 
 interface Notification {
   id: string;
@@ -99,9 +99,12 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
   const { organization } = useOrg();
   const switchOrg = useSwitchOrg();
   const navigate = useNavigate();
-  const logo = (
+  const teams = useUiStyle() === "teams";
+  const logo = teams ? (
+    <BokehMark size={26} strokeWidth={1.8} className="shrink-0 text-brand-600" />
+  ) : (
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-ink-50 shadow-[0_6px_14px_-6px_rgb(var(--ink-900)/0.6)]">
-      <IconAperture size={21} stroke={1.9} />
+      <BokehMark size={22} strokeWidth={1.9} />
     </span>
   );
   return (
@@ -110,16 +113,24 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
       title="Workspaces"
       trigger={(open) =>
         collapsed ? (
-          <button aria-label={`Workspace: ${organization.name}`}>{logo}</button>
+          <button className="teams:flex teams:h-9 teams:w-9 teams:items-center teams:justify-center teams:rounded-md teams:hover:bg-ink-200/60" aria-label={`Workspace: ${organization.name}`}>{logo}</button>
         ) : (
-          <button className={clsx("flex w-[224px] items-center gap-3 rounded-full p-1 pr-2.5 text-left transition", open ? "bg-surface/80" : "hover:bg-surface/60")}>
-            {logo}
-            <span className="min-w-0 flex-1">
-              <span className="block truncate font-display text-[15px] font-semibold tracking-tight text-ink-900">{organization.name}</span>
-              <span className="block truncate text-[11.5px] text-ink-400">{organization.plan.charAt(0) + organization.plan.slice(1).toLowerCase()} workspace</span>
-            </span>
-            <IconSelector size={15} className="text-ink-400" />
-          </button>
+          teams ? (
+            <button className={clsx("flex h-9 min-w-0 max-w-[260px] items-center gap-2.5 rounded-md px-2 text-left transition-colors", open ? "bg-ink-200/70" : "hover:bg-ink-200/60")} aria-label={`Workspace: ${organization.name}`}>
+              {logo}
+              <span className="min-w-0 truncate text-[15px] font-semibold text-ink-900">{organization.name}</span>
+              <IconChevronDown size={14} className="shrink-0 text-ink-500" />
+            </button>
+          ) : (
+            <button className={clsx("flex w-[224px] items-center gap-3 rounded-full p-1 pr-2.5 text-left transition", open ? "bg-surface/80" : "hover:bg-surface/60")}>
+              {logo}
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-display text-[15px] font-semibold tracking-tight text-ink-900">{organization.name}</span>
+                <span className="block truncate text-[11.5px] text-ink-400">{organization.plan.charAt(0) + organization.plan.slice(1).toLowerCase()} workspace</span>
+              </span>
+              <IconSelector size={15} className="text-ink-400" />
+            </button>
+          )
         )
       }
     >
@@ -130,7 +141,7 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
             <MenuItem
               key={m.id}
               active={m.organization.id === organization.id}
-              icon={<span className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white" style={{ background: m.organization.brandColor }}>{m.organization.name[0]}</span>}
+              icon={<span className="flex h-6 w-6 items-center justify-center classic:rounded-full text-[10px] font-bold text-white teams:rounded" style={{ background: m.organization.brandColor }}>{m.organization.name[0]}</span>}
               onClick={() => {
                 close();
                 if (m.organization.id !== organization.id) {
@@ -155,7 +166,7 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
 
 // ─── Top-bar controls ───────────────────────────────────────────────────────
 
-export const iconBtn = "glass tap-target flex h-10 w-10 items-center justify-center rounded-full text-ink-600 shadow-card transition hover:text-ink-900 active:scale-95";
+export const iconBtn = "classic:glass tap-target flex classic:h-10 classic:w-10 items-center justify-center classic:rounded-full classic:text-ink-600 classic:shadow-card classic:transition hover:text-ink-900 classic:active:scale-95 teams:h-8 teams:w-8 teams:rounded-md teams:text-ink-700 teams:transition-colors teams:hover:bg-ink-200/70 teams:active:bg-ink-200 teams:max-md:h-10 teams:max-md:w-10";
 
 export function BranchPicker() {
   const { branches } = useOrg();
@@ -170,8 +181,8 @@ export function BranchPicker() {
       align="right"
       title="Branch scope"
       trigger={(open) => (
-        <button aria-label="Branch scope" className={clsx("glass tap-target flex h-10 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium shadow-card transition max-md:px-3", open ? "text-ink-900" : "text-ink-700 hover:text-ink-900")}>
-          <IconMapPin size={15} className="text-ink-400" />
+        <button aria-label="Branch scope" className={clsx("tap-target flex items-center classic:glass classic:h-10 classic:gap-2 classic:rounded-full classic:px-3.5 classic:text-[13px] classic:font-medium classic:shadow-card classic:transition classic:max-md:px-3 teams:h-8 teams:gap-1.5 teams:rounded-md teams:px-2.5 teams:text-[14px] teams:transition-colors teams:max-md:h-10", open ? "text-ink-900 teams:bg-ink-200/70" : "text-ink-700 hover:text-ink-900 teams:hover:bg-ink-200/70")}>
+          <IconMapPin size={15} className="classic:text-ink-400 teams:text-ink-500" />
           <span className="hidden md:inline">{current?.name ?? "All branches"}</span>
           <span className="md:hidden">{current?.code ?? "All"}</span>
           <IconChevronDown size={14} className="text-ink-400" />
@@ -209,7 +220,7 @@ export function Notifications() {
         <Tooltip label="Notifications">
           <button className={clsx(iconBtn, "relative")} aria-label={items.length ? `Notifications, ${items.length} new` : "Notifications"}>
             <IconBell size={18} />
-            {!!items.length && <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ink-900 px-1 text-[9.5px] font-bold text-ink-50 ring-2 ring-canvas">{items.length > 9 ? "9+" : items.length}</span>}
+            {!!items.length && <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full classic:bg-ink-900 px-1 text-[9.5px] font-bold classic:text-ink-50 ring-2 classic:ring-canvas teams:bg-rose-600 teams:text-white teams:ring-chrome">{items.length > 9 ? "9+" : items.length}</span>}
           </button>
         </Tooltip>
       )}
@@ -217,8 +228,8 @@ export function Notifications() {
       {(close) => (
         <div>
           <div className="flex items-center justify-between px-4 pb-2 pt-4 max-md:hidden">
-            <p className="font-display text-[16px] font-medium text-ink-900">Inbox</p>
-            <span className="pill h-6 px-2.5 text-[11px]">{items.length} new</span>
+            <p className="font-display text-[16px] classic:font-medium teams:font-semibold text-ink-900">Inbox</p>
+            <span className="classic:pill classic:h-6 classic:px-2.5 classic:text-[11px] teams:rounded teams:bg-brand-50 teams:px-2 teams:py-0.5 teams:text-[12px] teams:font-semibold teams:text-brand-700">{items.length} new</span>
           </div>
           {!items.length ? (
             <div className="flex flex-col items-center gap-2 px-4 py-10 text-center text-[13px] text-ink-500">
@@ -229,7 +240,7 @@ export function Notifications() {
             <ul className="max-h-[420px] space-y-0.5 overflow-y-auto px-1.5 pb-1.5 scrollbar-thin max-md:max-h-none max-md:px-0">
               {items.map((n) => (
                 <li key={n.id}>
-                  <button onClick={() => (close(), navigate(n.href))} className="flex w-full gap-3 rounded-2xl px-3 py-2.5 text-left transition hover:bg-ink-100/70 active:bg-ink-100 max-md:py-3">
+                  <button onClick={() => (close(), navigate(n.href))} className="flex w-full gap-3 classic:rounded-2xl px-3 py-2.5 text-left transition classic:hover:bg-ink-100/70 active:bg-ink-100 max-md:py-3 teams:rounded-md teams:hover:bg-ink-100">
                     <span className={clsx("mt-1.5 h-2 w-2 shrink-0 rounded-full", TONE_DOT[n.tone] ?? "bg-ink-400")} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-baseline justify-between gap-2">
@@ -243,8 +254,8 @@ export function Notifications() {
               ))}
             </ul>
           )}
-          <div className="border-t border-ink-100 p-2">
-            <button onClick={() => (close(), navigate("/tasks"))} className="flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-[12.5px] font-medium text-ink-600 hover:bg-ink-100 active:bg-ink-100 max-md:min-h-[48px] max-md:text-[15px]">
+          <div className="border-t classic:border-ink-100 classic:p-2 teams:border-ink-200 teams:p-1.5">
+            <button onClick={() => (close(), navigate("/tasks"))} className="flex w-full items-center justify-center gap-1.5 classic:rounded-full py-2 classic:text-[12.5px] classic:font-medium classic:text-ink-600 classic:hover:bg-ink-100 active:bg-ink-100 max-md:min-h-[48px] max-md:text-[15px] teams:rounded-md teams:text-[13px] teams:font-semibold teams:text-brand-700 teams:hover:bg-brand-50">
               <IconCheck size={14} /> Open task inbox
             </button>
           </div>

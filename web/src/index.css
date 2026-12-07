@@ -8,6 +8,7 @@
   :root {
     --canvas: 245 244 248;
     --surface: 255 255 255;
+    --chrome: 245 244 248; /* title bar + rail (Teams style) */
     --glass: 255 255 255;
     --glass-alpha: 0.8;
     --glass-border: 255 255 255;
@@ -35,12 +36,28 @@
     --brand-700: var(--brand-700-l, 63 55 190);
 
     --shadow-soft: 0 1px 2px rgb(20 18 50 / 0.04), 0 10px 30px -14px rgb(20 18 50 / 0.12);
+    --shadow-raised: 0 1px 2px rgb(20 18 50 / 0.05), 0 16px 32px -16px rgb(20 18 50 / 0.22);
+    --shadow-pop: 0 0 0 1px rgb(0 0 0 / 0.04), 0 16px 40px -12px rgb(0 0 0 / 0.25), 0 4px 12px -6px rgb(0 0 0 / 0.1);
+    --shadow-dialog: var(--shadow-pop);
+    --shadow-glow: 0 0 0 1px rgb(var(--brand-600) / 0.25), 0 8px 24px -8px rgb(var(--brand-600) / 0.45);
+
+    /* Swapped by the interface style (see the Teams block at the end). */
+    --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter Tight", Inter, sans-serif;
+    --r-sm: 0.125rem;
+    --r: 0.25rem;
+    --r-md: 0.375rem;
+    --r-lg: 0.5rem;
+    --r-xl: 0.75rem;
+    --r-2xl: 1rem;
+    --r-3xl: 1.5rem;
     color-scheme: light;
   }
 
   .dark {
     --canvas: 9 9 11;
     --surface: 22 22 27;
+    --chrome: 9 9 11;
     --glass: 255 255 255;
     --glass-alpha: 0.04;
     --glass-border: 255 255 255;
@@ -316,5 +333,182 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ═══ Interface style: Teams (Fluent-like) ═══════════════════════════════════
+   Applied when <html data-ui="teams"> (Settings → Interface style).
+   Everything above is the default "classic" look; this block only overrides
+   tokens and the shared component classes. Per-component differences use the
+   `classic:` / `teams:` Tailwind variants. */
+@layer base {
+  html[data-ui="teams"] {
+    --canvas: 245 245 245;
+    --surface: 255 255 255;
+    --chrome: 235 235 235;
+    --glass: 255 255 255;
+    --glass-alpha: 1;
+    --glass-border: 224 224 224;
+    --glass-border-alpha: 1;
+
+    --ink-50: 250 250 250;
+    --ink-100: 240 240 240;
+    --ink-200: 224 224 224;
+    --ink-300: 209 209 209;
+    --ink-400: 138 138 138;
+    --ink-500: 97 97 97;
+    --ink-600: 82 82 82;
+    --ink-700: 66 66 66;
+    --ink-800: 51 51 51;
+    --ink-900: 36 36 36;
+    --ink-950: 20 20 20;
+
+    --brand-50: var(--brand-50-l, 240 241 252);
+    --brand-100: var(--brand-100-l, 232 235 250);
+    --brand-200: var(--brand-200-l, 197 203 250);
+    --brand-300: var(--brand-300-l, 155 161 235);
+    --brand-500: var(--brand-500-l, 109 113 214);
+    --brand-600: var(--brand-600-l, 91 95 199);
+    --brand-700: var(--brand-700-l, 79 82 178);
+
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, "Helvetica Neue", sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Roboto, "Helvetica Neue", sans-serif;
+
+    /* 4px controls, 8px cards and dialogs */
+    --r-sm: 2px;
+    --r: 4px;
+    --r-md: 4px;
+    --r-lg: 6px;
+    --r-xl: 8px;
+    --r-2xl: 8px;
+    --r-3xl: 12px;
+
+    /* Fluent elevation ramp (2 / 8 / 16 / 28) */
+    --shadow-soft: 0 0 2px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.1);
+    --shadow-raised: 0 0 2px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.14);
+    --shadow-pop: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
+    --shadow-dialog: 0 0 8px rgb(0 0 0 / 0.12), 0 14px 28px rgb(0 0 0 / 0.14);
+    --shadow-glow: 0 0 0 1px rgb(var(--brand-600) / 0.25), 0 4px 8px rgb(var(--brand-600) / 0.25);
+    font-feature-settings: normal;
+  }
+
+  html[data-ui="teams"].dark {
+    --canvas: 31 31 31;
+    --surface: 41 41 41;
+    --chrome: 20 20 20;
+    --glass: 41 41 41;
+    --glass-border: 61 61 61;
+
+    --ink-50: 46 46 46;
+    --ink-100: 56 56 56;
+    --ink-200: 71 71 71;
+    --ink-300: 97 97 97;
+    --ink-400: 138 138 138;
+    --ink-500: 173 173 173;
+    --ink-600: 199 199 199;
+    --ink-700: 214 214 214;
+    --ink-800: 230 230 230;
+    --ink-900: 255 255 255;
+    --ink-950: 255 255 255;
+
+    --brand-50: var(--brand-50-d, 37 38 66);
+    --brand-100: var(--brand-100-d, 47 49 92);
+    --brand-200: var(--brand-200-d, 68 71 145);
+    --brand-300: var(--brand-300-d, 91 95 199);
+    --brand-500: var(--brand-500-d, 127 133 245);
+    --brand-600: var(--brand-600-d, 91 95 199);
+    --brand-700: var(--brand-700-d, 170 176 255);
+
+    --shadow-soft: 0 0 2px rgb(0 0 0 / 0.24), 0 1px 2px rgb(0 0 0 / 0.28);
+  }
+
+  html[data-ui="teams"] body {
+    @apply text-[14px] leading-[1.43] text-ink-900;
+  }
+  /* flat canvas: no gradient mesh */
+  html[data-ui="teams"] body::before {
+    content: none;
+  }
+  html[data-ui="teams"] :is(h1, h2, h3, h4) {
+    @apply font-semibold tracking-normal;
+  }
+  html[data-ui="teams"] :focus-visible {
+    @apply ring-brand-600 ring-offset-1 ring-offset-surface;
+  }
+  html[data-ui="teams"] :is(input[type="checkbox"], input[type="radio"]) {
+    accent-color: rgb(var(--brand-600));
+  }
+  @media (max-width: 767.98px) {
+    html[data-ui="teams"] body {
+      font-size: 15px;
+    }
+  }
+}
+
+@layer components {
+  html[data-ui="teams"] :is(.card, .card-solid) {
+    @apply rounded-xl;
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--ink-200));
+  }
+  html[data-ui="teams"] :is(.glass, .glass-blur) {
+    backdrop-filter: none;
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--ink-200));
+  }
+  /* Fluent input: quiet outline, brand underline on focus. */
+  html[data-ui="teams"] .input {
+    @apply h-8 rounded-md border-ink-300 border-b-ink-400 bg-surface px-2.5 text-[14px] transition-colors hover:border-ink-400 focus:border-ink-300 focus:border-b-brand-600 focus:ring-0 disabled:bg-ink-100 disabled:text-ink-400 disabled:opacity-100;
+  }
+  html[data-ui="teams"] .input:focus {
+    box-shadow: inset 0 -1px 0 0 rgb(var(--brand-600));
+  }
+  html[data-ui="teams"] textarea.input {
+    @apply h-auto py-1.5;
+  }
+  html[data-ui="teams"] .label {
+    @apply mb-1 text-[13px] font-normal text-ink-800;
+  }
+  html[data-ui="teams"] .eyebrow {
+    @apply text-[12px] font-semibold normal-case tracking-normal text-ink-500;
+  }
+  html[data-ui="teams"] .kbd {
+    @apply rounded bg-ink-50 text-[11px];
+  }
+  html[data-ui="teams"] .pill {
+    @apply h-7 border-ink-300 bg-surface text-[13px] font-normal text-ink-800;
+  }
+  /* Data grid: tinted header row, hairline rules, flat hover. */
+  html[data-ui="teams"] .table-head {
+    @apply h-10 border-ink-200 bg-ink-50 px-3 text-[13px] font-semibold text-ink-700;
+  }
+  html[data-ui="teams"] .table-cell {
+    @apply h-[52px] border-ink-200 px-3;
+  }
+  html[data-ui="teams"] :is(.table-head, .table-cell):first-child {
+    @apply pl-4;
+  }
+  html[data-ui="teams"] :is(.table-head, .table-cell):last-child {
+    @apply pr-4;
+  }
+  html[data-ui="teams"] tbody tr:hover > .table-cell {
+    background-color: rgb(var(--ink-50));
+    border-color: rgb(var(--ink-200));
+    border-radius: 0;
+  }
+  html[data-ui="teams"] tbody tr:last-child:hover > .table-cell {
+    border-color: transparent;
+  }
+  html[data-ui="teams"] .pressable:active {
+    transform: none;
+    background-color: rgb(var(--ink-100));
+  }
+  html[data-ui="teams"] .text-gradient {
+    @apply from-brand-700 to-brand-500;
+  }
+  @media (max-width: 767.98px) {
+    html[data-ui="teams"] .input {
+      @apply h-11 rounded-md px-3;
+    }
   }
 }

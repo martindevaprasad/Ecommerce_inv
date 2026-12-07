@@ -120,7 +120,7 @@ export default function GalleryDetail() {
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="card p-3.5"><p className="text-xs text-ink-500">Photos</p><p className="font-display text-xl font-bold">{g.assets.length}</p></div>
-        <div className="card p-3.5"><p className="text-xs text-ink-500">Client selected</p><p className="font-display text-xl font-bold">{selected}{g.selectionLimit ? <span className="text-sm font-medium text-ink-400"> / {g.selectionLimit}</span> : null}</p></div>
+        <div className="card p-3.5"><p className="text-xs text-ink-500">Client selected</p><p className="font-display text-xl font-bold">{selected}{g.selectionLimit ? <span className="text-sm classic:font-medium text-ink-400 teams:font-semibold"> / {g.selectionLimit}</span> : null}</p></div>
         <div className="card p-3.5"><p className="text-xs text-ink-500">Originals size</p><p className="font-display text-xl font-bold">{bytes(total)}</p></div>
         <div className="card p-3.5"><p className="text-xs text-ink-500">{g.publishedAt ? "Link expires" : "Processing"}</p><p className="font-display text-xl font-bold">{g.publishedAt ? date(g.expiresAt, "d MMM") : processing}</p></div>
       </div>

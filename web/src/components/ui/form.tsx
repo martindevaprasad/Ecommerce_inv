@@ -60,10 +60,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
       <select ref={setRefs} className={clsx("input cursor-pointer appearance-none pr-9", className)} {...rest} tabIndex={usePicker ? -1 : rest.tabIndex} aria-hidden={usePicker || undefined}>
         {children}
       </select>
-      <IconChevronDown size={15} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+      <IconChevronDown size={15} className="pointer-events-none absolute classic:right-3.5 top-1/2 -translate-y-1/2 classic:text-ink-400 teams:right-2.5 teams:text-ink-500" />
       {usePicker && (
         <>
-          <button type="button" disabled={rest.disabled} onClick={() => setOpen(true)} className="absolute inset-0 rounded-2xl disabled:cursor-not-allowed" aria-haspopup="listbox" aria-label={label || "Choose"} />
+          <button type="button" disabled={rest.disabled} onClick={() => setOpen(true)} className="absolute inset-0 classic:rounded-2xl disabled:cursor-not-allowed teams:rounded-md" aria-haspopup="listbox" aria-label={label || "Choose"} />
           {open && inner.current && <SelectSheet select={inner.current} onClose={() => setOpen(false)} onPicked={setLabel} />}
         </>
       )}
@@ -98,7 +98,7 @@ function SelectSheet({ select, onClose, onPicked }: { select: HTMLSelectElement;
           const selected = o.value === select.value;
           return (
             <li key={o.value} role="option" aria-selected={selected}>
-              <button type="button" disabled={o.disabled} onClick={() => pick(o)} className={clsx("flex min-h-[50px] w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] transition active:bg-ink-100 disabled:opacity-40", selected ? "font-semibold text-brand-700" : "text-ink-800")}>
+              <button type="button" disabled={o.disabled} onClick={() => pick(o)} className={clsx("flex classic:min-h-[50px] w-full items-center gap-3 classic:rounded-xl px-3 text-left text-[15px] transition active:bg-ink-100 disabled:opacity-40 teams:min-h-[48px] teams:rounded-md", selected ? "font-semibold text-brand-700" : "text-ink-800")}>
                 <span className="min-w-0 flex-1 truncate">{o.label}</span>
                 {selected && <IconCheck size={18} className="shrink-0 text-brand-600" />}
               </button>
@@ -115,9 +115,9 @@ function SelectSheet({ select, onClose, onPicked }: { select: HTMLSelectElement;
 export function SearchInput({ value, onChange, placeholder = "Search…", className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
   return (
     <div className={clsx("relative", className)}>
-      <IconSearch size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+      <IconSearch size={16} className="pointer-events-none absolute classic:left-3.5 top-1/2 -translate-y-1/2 classic:text-ink-400 teams:left-2.5 teams:text-ink-500" />
       <input
-        className="input rounded-full pl-10 pr-9"
+        className="input classic:rounded-full classic:pl-10 classic:pr-9 teams:pl-8 teams:pr-8"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
@@ -130,7 +130,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
         onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
       />
       {value && (
-        <button type="button" onClick={() => onChange("")} className="tap-target absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700" aria-label="Clear">
+        <button type="button" onClick={() => onChange("")} className="tap-target absolute classic:right-2.5 top-1/2 -translate-y-1/2 classic:rounded-full p-1 text-ink-400 hover:bg-ink-100 hover:text-ink-700 teams:right-1.5 teams:rounded" aria-label="Clear">
           <IconX size={13} />
         </button>
       )}
@@ -142,7 +142,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
  *  Full width on phones (scrolls sideways if the options don't fit). */
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; count?: number }[]; className?: string }) {
   return (
-    <div role="radiogroup" className={clsx("inline-flex h-10 items-center gap-0.5 rounded-full border border-ink-200/80 bg-ink-100/70 p-1 max-md:no-scrollbar max-md:flex max-md:h-11 max-md:w-full max-md:overflow-x-auto", className)}>
+    <div role="radiogroup" className={clsx("inline-flex classic:h-10 items-center classic:gap-0.5 classic:rounded-full classic:border classic:border-ink-200/80 classic:bg-ink-100/70 classic:p-1 max-md:no-scrollbar max-md:flex classic:max-md:h-11 max-md:w-full max-md:overflow-x-auto teams:h-8 teams:gap-1.5 teams:max-md:h-9", className)}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -151,12 +151,12 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={clsx(
-            "flex h-full items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-medium transition-all active:scale-[0.97] max-md:flex-1 max-md:justify-center max-md:px-3 max-md:text-[13px]",
-            value === o.value ? "bg-surface text-ink-900 shadow-[0_1px_3px_rgb(0_0_0/0.08)] dark:bg-white/10" : "text-ink-500 hover:text-ink-800",
+            "flex h-full items-center gap-1.5 whitespace-nowrap rounded-full classic:px-3.5 classic:text-[12.5px] classic:font-medium classic:transition-all classic:active:scale-[0.97] classic:max-md:flex-1 max-md:justify-center classic:max-md:px-3 classic:max-md:text-[13px] teams:border teams:px-3 teams:text-[13px] teams:transition-colors teams:max-md:px-3.5 teams:max-md:text-[14px]",
+            value === o.value ? "classic:bg-surface classic:text-ink-900 classic:shadow-[0_1px_3px_rgb(0_0_0/0.08)] classic:dark:bg-white/10 teams:border-brand-300 teams:bg-brand-50 teams:font-semibold teams:text-brand-700" : "classic:text-ink-500 classic:hover:text-ink-800 teams:border-ink-300 teams:bg-surface teams:text-ink-700 teams:hover:bg-ink-50 teams:hover:text-ink-900",
           )}
         >
           {o.label}
-          {o.count != null && <span className={clsx("min-w-[20px] rounded-full px-1.5 text-center text-[10.5px] tabular-nums", value === o.value ? "bg-ink-900 text-ink-50" : "bg-ink-200/70 text-ink-500")}>{o.count}</span>}
+          {o.count != null && <span className={clsx("min-w-[20px] rounded-full px-1.5 text-center text-[10.5px] tabular-nums", value === o.value ? "classic:bg-ink-900 classic:text-ink-50 teams:bg-brand-600 teams:text-white" : "classic:bg-ink-200/70 classic:text-ink-500 teams:bg-ink-100 teams:text-ink-600")}>{o.count}</span>}
         </button>
       ))}
     </div>

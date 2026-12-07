@@ -224,7 +224,7 @@ export default function NewBooking() {
 
         {/* Summary */}
         <div>
-          <div className="sticky top-20 space-y-4">
+          <div className="sticky classic:top-20 teams:top-[108px] space-y-4">
             <Card title="Summary">
               <dl className="divide-y divide-ink-100">
                 <KeyValue label={pkg ? pkg.name : "No package"}>{money(price.base)}</KeyValue>

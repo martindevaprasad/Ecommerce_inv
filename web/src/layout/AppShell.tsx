@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate, useNavigationType } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import {
   IconCalendarPlus,
@@ -18,17 +18,22 @@ import {
 } from "@tabler/icons-react";
 import { ROLE_LABEL, type Role } from "@shared/permissions";
 import { useCan, useMe, useOrg } from "@/lib/session";
-import { useWorkspace } from "@/lib/store";
+import { useUiStyle, useWorkspace } from "@/lib/store";
 import { useDevice } from "@/lib/device";
 import { Avatar, Breadcrumbs, Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui";
 import { NAV } from "./nav";
 import { CommandPalette } from "./CommandPalette";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, ThemeToggle, useCrumbs, useGoBack, useLogout, useNavCounts, useRouteMeta, useScrolled } from "./chrome";
 import { BottomTabBar, MobileFab, MobileTopBar } from "./MobileChrome";
+import { usePageTransition, useScrollRestoration } from "./shellHooks";
+import { TeamsShell } from "./TeamsShell";
+import { InterfaceStylePicker } from "./InterfaceStyle";
 
 /**
  * Adaptive app shell.
- *  - desktop (≥1280): floating sidebar + top bar (unchanged)
+ * Two interface styles share it: this file holds the default ("classic")
+ * shell; TeamsShell.tsx holds the Teams-style one.
+ *  - desktop (≥1280): floating sidebar + top bar
  *  - tablet (768–1279): navigation rail (expandable) + top bar with back/title
  *  - phone (<768): compact top bar, bottom tab bar, floating create button
  *
@@ -37,6 +42,10 @@ import { BottomTabBar, MobileFab, MobileTopBar } from "./MobileChrome";
  * half-filled form).
  */
 export function AppShell() {
+  return useUiStyle() === "teams" ? <TeamsShell /> : <ClassicShell />;
+}
+
+function ClassicShell() {
   const { device, isPortrait } = useDevice();
   const { sidebarCollapsed, toggleSidebar, railExpanded, toggleRail } = useWorkspace();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -116,43 +125,6 @@ export function AppShell() {
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
-}
-
-/** Push → start at the top; back/forward → restore where the user was. */
-function useScrollRestoration() {
-  const location = useLocation();
-  const navType = useNavigationType();
-  const positions = useRef(new Map<string, number>());
-  const lastPath = useRef(location.pathname);
-  useEffect(() => {
-    const save = () => positions.current.set(location.key, window.scrollY);
-    window.addEventListener("scroll", save, { passive: true });
-    return () => window.removeEventListener("scroll", save);
-  }, [location.key]);
-  useLayoutEffect(() => {
-    if (lastPath.current === location.pathname) return; // only query params changed
-    lastPath.current = location.pathname;
-    if (navType === "POP") {
-      const y = positions.current.get(location.key) ?? 0;
-      // Lazily-loaded pages need a frame (or two) to reach their height.
-      requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
-    } else window.scrollTo(0, 0);
-  }, [location, navType]);
-}
-
-/** Native-style slide on touch layouts: in from the right on push, from the
- *  left on back. Animates in place — never remounts the page. */
-function usePageTransition(ref: React.RefObject<HTMLElement>, enabled: boolean) {
-  const { pathname } = useLocation();
-  const navType = useNavigationType();
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) return void (first.current = false);
-    const el = ref.current;
-    if (!enabled || !el || !el.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const from = navType === "POP" ? -18 : 24;
-    el.animate([{ opacity: 0.4, transform: `translateX(${from}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" });
-  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 // ─── Sidebar (desktop) / navigation rail (tablet) ────────────────────────────
@@ -294,6 +266,8 @@ function UserCard({ collapsed }: { collapsed: boolean }) {
               </button>
             ))}
           </div>
+          <MenuLabel>Interface style</MenuLabel>
+          <InterfaceStylePicker compact className="mx-1 mb-1" />
           <MenuSeparator />
           <MenuItem icon={<IconLogout size={16} />} onClick={() => (close(), logout())}>
             Sign out

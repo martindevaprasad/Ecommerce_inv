@@ -106,7 +106,7 @@ export function MobileCard({ leading, title, subtitle, aside, children, to, onCl
       {chevron && <IconChevronRight size={17} className="mt-0.5 shrink-0 self-center text-ink-300" aria-hidden />}
     </div>
   );
-  const cls = clsx(!inset && "card block !rounded-[20px] p-4", (to || onClick) && "pressable block w-full text-left", className);
+  const cls = clsx(!inset && "card block classic:!rounded-[20px] p-4 teams:!rounded-xl", (to || onClick) && "pressable block w-full text-left", className);
   if (to) return <Link to={to} className={cls}>{body}</Link>;
   if (onClick) return <button type="button" onClick={onClick} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;
@@ -229,7 +229,7 @@ export function PullToRefresh({ onRefresh, children }: { onRefresh: () => Promis
   return (
     <div ref={ref}>
       <div className="flex items-end justify-center overflow-hidden text-ink-400 transition-[height] duration-200" style={{ height: pull, transitionDuration: busy || !pull ? undefined : "0ms" }} aria-hidden={!busy}>
-        <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-surface shadow-card">
+        <span className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-surface classic:shadow-card teams:border teams:border-ink-200">
           {busy ? <Spinner className="h-4 w-4" /> : <IconArrowDown size={16} style={{ transform: `rotate(${pull >= THRESHOLD ? 180 : 0}deg)` }} className="transition-transform" />}
         </span>
       </div>

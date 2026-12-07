@@ -128,7 +128,7 @@ function Column({ status, leads, loading, onOpen, onDrop, onAdd, canDrag }: { st
   return (
     <section
       className={clsx(
-        "glass flex h-full w-[300px] shrink-0 snap-start flex-col rounded-[24px] transition-[box-shadow,border-color] duration-150 max-md:w-[calc(100vw-56px)] max-md:max-w-[340px]",
+        "classic:glass flex h-full w-[300px] shrink-0 snap-start flex-col classic:rounded-[24px] transition-[box-shadow,border-color] duration-150 max-md:w-[calc(100vw-56px)] max-md:max-w-[340px] teams:border teams:border-ink-200 teams:bg-ink-100/70 teams:rounded-xl",
         over && "!border-brand-500 shadow-[0_0_0_4px_rgb(var(--brand-500)/0.15)]",
       )}
       onDragOver={(e) => {
@@ -154,7 +154,7 @@ function Column({ status, leads, loading, onOpen, onDrop, onAdd, canDrag }: { st
         <span className="rounded-full bg-ink-100 px-2 text-[11px] font-semibold leading-5 text-ink-600">{leads.length}</span>
         <span className="ml-auto text-[11.5px] font-medium tabular-nums text-ink-400">{total ? moneyCompact(total) : ""}</span>
         {onAdd && (
-          <button onClick={onAdd} className="tap-target flex h-7 w-7 items-center justify-center rounded-full border border-ink-200 bg-surface text-ink-500 transition hover:text-ink-900 active:scale-95" aria-label="New enquiry">
+          <button onClick={onAdd} className="tap-target flex h-7 w-7 items-center justify-center classic:rounded-full classic:border classic:border-ink-200 classic:bg-surface classic:text-ink-500 classic:transition hover:text-ink-900 classic:active:scale-95 teams:rounded-md teams:text-ink-600 teams:transition-colors teams:hover:bg-ink-200/70" aria-label="New enquiry">
             <IconPlus size={14} />
           </button>
         )}
@@ -192,14 +192,14 @@ function LeadCard({ lead, onOpen, draggable }: { lead: Lead; onOpen: () => void;
       onClick={onOpen}
       className={clsx(
         // shrink-0 keeps cards at full height inside the scrolling column
-        "group w-full shrink-0 cursor-pointer rounded-2xl border border-ink-200/70 bg-surface p-3.5 text-left shadow-[0_1px_2px_rgb(20_18_50/0.05)] transition-[box-shadow,border-color,opacity,transform] duration-150 hover:border-ink-300 hover:shadow-raised active:scale-[0.98]",
+        "group w-full shrink-0 cursor-pointer classic:rounded-2xl border classic:border-ink-200/70 bg-surface classic:p-3.5 text-left classic:shadow-[0_1px_2px_rgb(20_18_50/0.05)] transition-[box-shadow,border-color,opacity,transform] duration-150 hover:border-ink-300 hover:shadow-raised classic:active:scale-[0.98] teams:rounded-md teams:border-ink-200 teams:p-3 teams:shadow-card",
         draggable && "active:cursor-grabbing",
         dragging && "opacity-40",
       )}
     >
       <div className="flex items-start justify-between gap-2">
         <p className="min-w-0 truncate text-[13.5px] font-medium text-ink-900">{lead.name}</p>
-        <span className={clsx("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", PRIORITY_PILL[lead.priority] ?? PRIORITY_PILL.LOW)}>
+        <span className={clsx("shrink-0 classic:rounded-full classic:px-2 py-0.5 classic:text-[10.5px] font-semibold teams:rounded teams:px-1.5 teams:text-[11px]", PRIORITY_PILL[lead.priority] ?? PRIORITY_PILL.LOW)}>
           {lead.priority.charAt(0) + lead.priority.slice(1).toLowerCase()}
         </span>
       </div>
@@ -210,7 +210,7 @@ function LeadCard({ lead, onOpen, draggable }: { lead: Lead; onOpen: () => void;
       </p>
       <div className="mt-3 flex items-center gap-2">
         {lead.budget != null && <span className="text-[12.5px] font-semibold tabular-nums text-ink-800">{moneyCompact(lead.budget)}</span>}
-        <span className="truncate rounded-full border border-ink-200 px-2 py-px text-[10.5px] font-medium text-ink-500">{LEAD_SOURCE_LABEL[lead.source as LeadSource] ?? lead.source}</span>
+        <span className="truncate classic:rounded-full classic:border classic:border-ink-200 classic:px-2 py-px classic:text-[10.5px] classic:font-medium classic:text-ink-500 teams:rounded teams:bg-ink-100 teams:px-1.5 teams:text-[11px] teams:text-ink-600">{LEAD_SOURCE_LABEL[lead.source as LeadSource] ?? lead.source}</span>
         <span className="ml-auto shrink-0">{lead.assignedTo && <Avatar name={lead.assignedTo.user.name} size="xs" />}</span>
       </div>
       {open && lead.nextFollowUp && (
