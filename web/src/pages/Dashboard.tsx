@@ -187,7 +187,7 @@ function CollectionHealthCard({ branchId, className }: { branchId: string | null
     <div className={clsx("card flex flex-col p-6", className)}>
       <h3 className="text-[17px] font-medium">Collection health</h3>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <p className="font-display classic:text-[40px] classic:font-light leading-none tracking-tight text-ink-900 teams:text-[32px] teams:font-semibold">{s ? `${pct}%` : <Skeleton className="h-10 w-24" />}</p>
+        <div className="font-display classic:text-[40px] classic:font-light leading-none tracking-tight text-ink-900 teams:text-[32px] teams:font-semibold">{s ? `${pct}%` : <Skeleton className="h-10 w-24" />}</div>
         <span className="classic:rounded-full bg-ink-100 classic:px-3 classic:py-1.5 text-[12px] text-ink-700 teams:rounded teams:px-2 teams:py-1 teams:font-semibold">{pct >= 80 ? "Healthy cash flow" : "Follow up on dues"}</span>
       </div>
       <div className="mt-5 flex gap-1.5">

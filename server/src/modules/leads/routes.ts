@@ -47,9 +47,10 @@ const convertBody = z.object({
 export async function leadRoutes(app: FastifyInstance) {
   app.get("/leads", { preHandler: guard("leads.read") }, async (req) => {
     const ctx = ctxOf(req);
-    const q = req.query as { q?: string; branchId?: string; status?: string; mine?: string };
+    const q = req.query as { q?: string; branchId?: string; status?: string; mine?: string; archived?: string };
     const where: Prisma.LeadWhereInput = {
       organizationId: ctx.orgId,
+      archivedAt: q.archived === "1" ? { not: null } : null,
       ...branchWhere(ctx, q.branchId),
       ...(q.status ? { status: q.status } : {}),
       ...(q.mine === "1" ? { assignedToId: ctx.membershipId } : {}),

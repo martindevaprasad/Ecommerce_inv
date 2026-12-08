@@ -4,7 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { IconPlus, IconUsers } from "@tabler/icons-react";
+import { IconArchive, IconPlus, IconUsers } from "@tabler/icons-react";
 import { LEAD_SOURCES, LEAD_SOURCE_LABEL, type LeadSource } from "@shared/domain";
 import { api, type Page } from "@/lib/api";
 import { useAction, useBranch, useDebounced, useParam } from "@/lib/hooks";
@@ -20,11 +20,12 @@ export default function Customers() {
   const [search, setSearch] = useState("");
   const [type, setType] = useState<"" | "INDIVIDUAL" | "BUSINESS">("");
   const [isNew, setNew] = useParam("new");
+  const [archived, setArchived] = useParam("archived");
   const q = useDebounced(search, 250);
 
   const list = useInfiniteQuery({
-    queryKey: ["customers", branchId, q, type],
-    queryFn: ({ pageParam }) => api.get<Page<Customer>>("/customers", { branchId, q, type, cursor: pageParam, limit: 30 }),
+    queryKey: ["customers", branchId, q, type, archived],
+    queryFn: ({ pageParam }) => api.get<Page<Customer>>("/customers", { branchId, q, type, archived: archived ? 1 : undefined, cursor: pageParam, limit: 30 }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.pagination.nextCursor ?? undefined,
   });
@@ -42,6 +43,7 @@ export default function Customers() {
       <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-ink-100 p-3">
           <Segmented value={type} onChange={setType} options={[{ value: "", label: "All" }, { value: "INDIVIDUAL", label: "Individuals" }, { value: "BUSINESS", label: "Businesses" }]} />
+          <Button variant={archived ? "subtle" : "ghost"} aria-pressed={!!archived} className="" icon={<IconArchive size={15} />} onClick={() => setArchived(archived ? null : "1")}>Archived</Button>
           <SearchInput value={search} onChange={setSearch} placeholder="Search name, email or phone…" className="w-full sm:ml-auto sm:w-80" />
         </div>
         {list.error ? (

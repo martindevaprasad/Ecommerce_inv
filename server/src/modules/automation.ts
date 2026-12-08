@@ -7,6 +7,8 @@
 import type { Prisma } from "@prisma/client";
 import type { BookingStatus } from "../shared/domain.js";
 import type { TenantContext } from "../plugins/auth.js";
+import { fmtDate, nextNumber } from "../services/format.js";
+import { queueMessage } from "../services/notify.js";
 
 type Tx = Prisma.TransactionClient;
 const inDays = (n: number) => new Date(Date.now() + n * 86400_000);
@@ -21,8 +23,8 @@ export async function onLeadCreated(tx: Tx, ctx: TenantContext, lead: { id: stri
 }
 
 /** A confirmed booking gets one invoice built from its frozen package snapshot. */
-async function raiseInvoice(tx: Tx, ctx: TenantContext, bookingId: string) {
-  if (await tx.invoice.count({ where: { bookingId } })) return;
+export async function raiseInvoice(tx: Tx, ctx: TenantContext, bookingId: string) {
+  if (await tx.invoice.count({ where: { bookingId, kind: "BOOKING", status: { not: "VOID" } } })) return null;
   const b = await tx.booking.findUniqueOrThrow({ where: { id: bookingId } });
   const snap = b.packageSnapshot ? (JSON.parse(b.packageSnapshot) as { name: string; price: number; addOns?: number }) : null;
   const items = [
@@ -31,17 +33,32 @@ async function raiseInvoice(tx: Tx, ctx: TenantContext, bookingId: string) {
     ...(b.discount ? [{ description: "Discount", quantity: 1, unitPrice: -b.discount, amount: -b.discount }] : []),
   ];
   if (!items.length) items.push({ description: b.title, quantity: 1, unitPrice: b.totalAmount - b.taxAmount, amount: b.totalAmount - b.taxAmount });
-  const year = new Date().getFullYear();
-  const n = await tx.invoice.count({ where: { organizationId: ctx.orgId, number: { startsWith: `INV-${year}-` } } });
-  await tx.invoice.create({
+  return tx.invoice.create({
     data: {
-      organizationId: ctx.orgId, bookingId, customerId: b.customerId, number: `INV-${year}-${String(n + 1).padStart(5, "0")}`,
+      organizationId: ctx.orgId, bookingId, customerId: b.customerId, number: await nextInvoiceNumber(tx, ctx.orgId),
       issueDate: new Date(), dueDate: inDays(7), status: "ISSUED",
       subtotal: b.totalAmount - b.taxAmount, tax: b.taxAmount, total: b.totalAmount,
       items: { create: items },
     },
   });
 }
+
+/** Statuses in which the crew needs somewhere to upload, proof and deliver photos. */
+const GALLERY_STAGES: BookingStatus[] = ["IN_PROGRESS", "EDITING", "AWAITING_SELECTION", "CLIENT_REVIEW"];
+
+/** Every booking that reaches the shoot gets exactly one gallery to upload into. */
+async function ensureGallery(tx: Tx, ctx: TenantContext, bookingId: string) {
+  if (await tx.gallery.count({ where: { bookingId } })) return;
+  const b = await tx.booking.findUniqueOrThrow({ where: { id: bookingId }, select: { customerId: true, title: true } });
+  await tx.gallery.create({ data: { organizationId: ctx.orgId, bookingId, customerId: b.customerId, title: b.title } });
+}
+
+export const nextInvoiceNumber = (tx: Tx, orgId: string) =>
+  nextNumber(
+    "INV",
+    (startsWith) => tx.invoice.count({ where: { organizationId: orgId, number: { startsWith } } }),
+    async (number) => !!(await tx.invoice.count({ where: { organizationId: orgId, number } })),
+  );
 
 export async function onBookingTransition(tx: Tx, ctx: TenantContext, booking: { id: string; title: string; branchId: string }, to: BookingStatus) {
   const assignments = await tx.bookingAssignment.findMany({ where: { bookingId: booking.id } });
@@ -63,7 +80,17 @@ export async function onBookingTransition(tx: Tx, ctx: TenantContext, booking: {
   const toCreate = plans[to];
   if (toCreate?.length) await tx.task.createMany({ data: toCreate });
 
-  if (to === "CONFIRMED") await raiseInvoice(tx, ctx, booking.id);
+  if (to === "CONFIRMED") {
+    await raiseInvoice(tx, ctx, booking.id);
+    const b = await tx.booking.findUniqueOrThrow({ where: { id: booking.id }, include: { customer: true, organization: { select: { name: true } } } });
+    await queueMessage(tx, ctx.orgId, "booking.confirmed", b.customer, [b.customer.name, b.title, firstEvent ? fmtDate(firstEvent.startsAt) : "the agreed date", b.organization.name], { entity: "Booking", entityId: b.id, once: true });
+  }
+  if (GALLERY_STAGES.includes(to)) await ensureGallery(tx, ctx, booking.id);
+
+  // A finished job leaves no stray to-dos behind on anyone's list.
+  if (to === "COMPLETED") {
+    await tx.task.updateMany({ where: { bookingId: booking.id, status: { not: "DONE" } }, data: { status: "DONE" } });
+  }
 
   if (to === "CANCELLED") {
     await tx.invoice.updateMany({ where: { bookingId: booking.id, amountPaid: 0 }, data: { status: "VOID" } });

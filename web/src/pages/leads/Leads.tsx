@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { IconAlertCircle, IconCalendar, IconClock, IconLayoutKanban, IconList, IconPlus, IconTargetArrow, IconUser } from "@tabler/icons-react";
+import { IconArchive, IconAlertCircle, IconCalendar, IconClock, IconLayoutKanban, IconList, IconPlus, IconTargetArrow, IconUser } from "@tabler/icons-react";
 import { LEAD_SOURCE_LABEL, LEAD_STATUSES, LEAD_STATUS_LABEL, type LeadSource, type LeadStatus } from "@shared/domain";
 import { api } from "@/lib/api";
 import { useBranch, useDebounced, useParam } from "@/lib/hooks";
@@ -25,16 +25,17 @@ export default function Leads() {
   const [view, setView] = useParam("view", "board");
   const [openId, setOpenId] = useParam("lead");
   const [isNew, setNew] = useParam("new");
+  const [archived, setArchived] = useParam("archived");
   const [search, setSearch] = useState("");
   const [mine, setMine] = useState<"all" | "mine">("all");
   const q = useDebounced(search, 250);
   const [convertLead, setConvertLead] = useState<Lead | null>(null);
   const [lostLead, setLostLead] = useState<Lead | null>(null);
 
-  const key = ["leads", branchId, q, mine];
+  const key = ["leads", branchId, q, mine, archived];
   const leads = useQuery({
     queryKey: key,
-    queryFn: () => api.get<{ data: Lead[] }>("/leads", { branchId, q, mine: mine === "mine" ? 1 : undefined }).then((r) => r.data),
+    queryFn: () => api.get<{ data: Lead[] }>("/leads", { branchId, q, mine: mine === "mine" ? 1 : undefined, archived: archived ? 1 : undefined }).then((r) => r.data),
   });
 
   const columns = useMemo(() => {
@@ -76,6 +77,7 @@ export default function Leads() {
         {/* Phones: both toggles share one row; md+ keeps the original layout. */}
         <div className="flex w-full gap-2 md:contents">
           <Segmented value={mine} onChange={setMine} options={[{ value: "all", label: "Everyone" }, { value: "mine", label: <><span className="md:hidden">Mine</span><span className="max-md:hidden">Assigned to me</span></> }]} />
+          <Button variant={archived ? "subtle" : "ghost"} aria-pressed={!!archived} className="max-md:hidden" icon={<IconArchive size={15} />} onClick={() => setArchived(archived ? null : "1")}>Archived</Button>
           <div className="ml-auto max-md:w-[46%] max-md:shrink-0">
             <Segmented
               value={view as "board" | "list"}

@@ -162,6 +162,10 @@ web/                             React SPA
   - New-enquiry form with live duplicate detection.
   - Activity timeline, plus WhatsApp and call shortcuts.
   - Lost reasons, and lead → booking conversion that never creates duplicate customers.
+- **Quotations:**
+  - Builder with one page per event, a services list and a price per page, plus a terms page.
+  - Eight PDF designs (Sage Arch, Blush Bloom, Noir & Gold, Ivory Classic, Royal Maroon, Terracotta Sun, Ocean Mist, Studio Minimal) with a live preview. Designs are data in `web/src/documents/themes.ts`.
+  - Download, share, mark sent (optionally emailing the PDF), accept, decline, duplicate, archive.
 - **Customers:** searchable list with lifetime value and balance; 360° profile with bookings, enquiries, invoices, payments and galleries
 - **Bookings:**
   - List filtered by lifecycle stage.
@@ -174,18 +178,28 @@ web/                             React SPA
   - Detail view with a masonry layout, favourites, comments, a lightbox and uploads.
   - Send for selection, then deliver; the booking status advances automatically.
 - **Tasks:** inbox grouped by overdue, today, this week and later
-- **Finance:** collection health, invoices, payments, expenses, and recording payments
+- **Finance:**
+  - Collection health, invoices, payments and expenses.
+  - Raise an invoice for the booking amount (to take an advance early) or for extra charges; void an unpaid invoice.
+  - Invoice PDF and a numbered receipt PDF per payment (advance, part or final) with the balance due.
+  - Expenses with add, edit and delete.
+- **Archive and delete:** leads, customers and bookings can be archived and restored; delete is allowed only when nothing depends on the record
+- **CSV import:** customers, leads, past bookings and expenses, with column matching, a dry run and day-first dates
+- **Photo storage:** direct browser uploads to any S3-compatible bucket (S3, R2) through signed URLs, with previews made in the browser
+- **Notifications:** transactional outbox delivering email (SMTP) and WhatsApp Cloud API templates, with a message log and retry
+- **Background jobs:** overdue invoices, event reminders, lead follow-ups, quotation and gallery expiry, housekeeping — on an in-process timer or a cron endpoint for serverless
 - **Catalog:** packages (create/edit) and services
 - **Team & branches:** invite members, change roles, branch access, suspend members, add branches
-- **Settings:** org profile, brand colour (themes the whole app), audit log
+- **Settings:** org profile, brand colour (themes the whole app), document details and standard terms, integration status with test buttons, notification switches, background jobs, message log, audit log
+
+Storage, email and WhatsApp are connected per studio in **Settings → Integrations**; the keys are stored encrypted (set `SETTINGS_ENCRYPTION_KEY` on the server). Environment variables can supply deployment-wide defaults, and configure the job scheduler. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md). Day-to-day use is described in [docs/SOP.md](docs/SOP.md).
 
 ## Suggested next steps
 
-1. Client portal: public gallery links with short-lived signed URLs and client login
-2. Quotation builder with PDF generation, plus a contract e-signature integration
-3. Email/WhatsApp notifications via an outbox + BullMQ
-4. Real S3/R2 uploads + a Sharp preview worker
+1. WhatsApp webhook: delivery and read receipts, incoming replies, opt-outs; send the quotation PDF as a document template
+2. Client portal: public gallery links with short-lived signed URLs and client login
+3. Payment gateways (Razorpay/Cashfree) with webhook reconciliation
+4. Contract e-signature
 5. Week/day/timeline calendar views and staff leave
-6. CSV import with field mapping
-7. Payment gateways (Razorpay/Cashfree) with webhook reconciliation
-8. Automated cross-tenant access tests
+6. Resumable (multipart) uploads for large video files
+7. Automated cross-tenant access tests

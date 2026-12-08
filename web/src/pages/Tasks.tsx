@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
 import { isBefore, isToday, startOfDay, addDays } from "date-fns";
-import { IconCheck, IconChecklist, IconPlus } from "@tabler/icons-react";
+import { IconTrash, IconCheck, IconChecklist, IconPlus } from "@tabler/icons-react";
 import { PRIORITIES, TASK_TYPES, TASK_TYPE_LABEL } from "@shared/domain";
 import { api } from "@/lib/api";
 import { useAction, useBranch, usePageMeta } from "@/lib/hooks";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import { useMembers } from "@/lib/queries";
 import { useCan, useOrg } from "@/lib/session";
 import { toast } from "@/lib/store";
@@ -43,6 +44,9 @@ export default function Tasks() {
     q.data?.forEach((t) => (g[bucket(t)] ??= []).push(t));
     return g;
   }, [q.data]);
+
+  const [removing, setRemoving] = useState<Task | null>(null);
+  const remove = useAction(() => api.delete(`/tasks/${removing!.id}`), { success: "Task deleted", invalidate: [["tasks"], ["booking"], ["dash"]], onSuccess: () => setRemoving(null) });
 
   const toggle = async (t: Task) => {
     const next = t.status === "DONE" ? "TODO" : "DONE";
@@ -106,6 +110,7 @@ export default function Tasks() {
                     {t.priority === "HIGH" && t.status !== "DONE" && <Badge tone="red">High</Badge>}
                     {t.branch && <Badge className="hidden sm:inline-flex">{t.branch.code}</Badge>}
                     {scope === "all" && t.assignee && <Avatar name={t.assignee.user.name} size="sm" />}
+                    {can("tasks.manage") && <Button size="sm" variant="ghost" aria-label={`Delete task: ${t.title}`} title="Delete task" icon={<IconTrash size={15} />} onClick={() => setRemoving(t)} />}
                   </li>
                 ))}
               </ul>
@@ -114,6 +119,10 @@ export default function Tasks() {
         </div>
       )}
       <NewTaskModal open={creating} onClose={() => setCreating(false)} />
+      <ConfirmModal open={!!removing} onClose={() => setRemoving(null)} onConfirm={() => remove.mutate(undefined)} loading={remove.isPending} danger title="Delete this task?" confirmLabel="Delete task">
+        <p className="font-medium text-ink-800">{removing?.title}</p>
+        <p>It is removed for everyone. If the work is simply finished, tick it off instead.</p>
+      </ConfirmModal>
     </div>
     </PullToRefresh>
   );

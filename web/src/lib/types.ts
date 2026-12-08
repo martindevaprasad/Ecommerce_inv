@@ -99,6 +99,8 @@ export interface Invoice {
   tax: number;
   total: number;
   amountPaid: number;
+  kind?: string;
+  notes?: string | null;
   customer: { id: string; name: string };
   booking: { id: string; number: string; title: string; branch?: { code: string } };
 }
@@ -109,6 +111,7 @@ export interface Payment {
   method: string;
   kind: string;
   reference: string | null;
+  receiptNumber?: string | null;
   paidAt: string;
   customer?: { id: string; name: string };
   booking?: { id: string; number: string };

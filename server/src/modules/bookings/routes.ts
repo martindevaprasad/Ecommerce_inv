@@ -5,6 +5,7 @@ import { prisma } from "../../db.js";
 import { ctxOf, guard } from "../../plugins/auth.js";
 import { ASSIGNMENT_ROLES, BOOKING_STATUSES, BOOKING_TRANSITIONS, type BookingStatus } from "../../shared/domain.js";
 import { badRequest, conflict, forbidden, notFound } from "../../shared/errors.js";
+import { storageFor } from "../../services/storage.js";
 import { can } from "../../shared/permissions.js";
 import { assertBranchInOrg, audit, bookingWhere, ci, paginate, parseLimit } from "../../shared/scope.js";
 import { createBooking, transitionBooking } from "./service.js";
@@ -35,11 +36,12 @@ const bookingBody = z.object({
 export async function bookingRoutes(app: FastifyInstance) {
   app.get("/bookings", { preHandler: guard("bookings.read") }, async (req) => {
     const ctx = ctxOf(req);
-    const q = req.query as { q?: string; status?: string; branchId?: string; cursor?: string; limit?: string; when?: "upcoming" | "past" };
+    const q = req.query as { q?: string; status?: string; branchId?: string; cursor?: string; limit?: string; when?: "upcoming" | "past"; archived?: string };
     const limit = parseLimit(q.limit);
     const now = new Date();
     const where: Prisma.BookingWhereInput = {
       ...bookingWhere(ctx, q.branchId),
+      archivedAt: q.archived === "1" ? { not: null } : null,
       ...(q.status ? { status: { in: q.status.split(",") } } : {}),
       ...(q.when === "upcoming" ? { events: { some: { startsAt: { gte: now } } } } : {}),
       ...(q.when === "past" ? { events: { every: { startsAt: { lt: now } } } } : {}),
@@ -60,7 +62,7 @@ export async function bookingRoutes(app: FastifyInstance) {
         },
       }),
       prisma.booking.count({ where }),
-      prisma.booking.groupBy({ by: ["status"], where: bookingWhere(ctx, q.branchId), _count: true }),
+      prisma.booking.groupBy({ by: ["status"], where: { ...bookingWhere(ctx, q.branchId), archivedAt: null }, _count: true }),
     ]);
     const showMoney = can(ctx.role, "finance.read");
     const shaped = rows.map(({ invoices, ...b }) => ({
@@ -109,6 +111,7 @@ export async function bookingRoutes(app: FastifyInstance) {
     return {
       data: {
         ...booking,
+        galleries: await (await storageFor(ctx.orgId)).withCovers(booking.galleries),
         packageSnapshot: booking.packageSnapshot ? JSON.parse(booking.packageSnapshot) : null,
         // Photographers see the shoot brief, not the commercials.
         totalAmount: showMoney || can(ctx.role, "bookings.create") ? booking.totalAmount : null,

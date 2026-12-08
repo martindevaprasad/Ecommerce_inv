@@ -4,22 +4,25 @@ import clsx from "clsx";
 import { IconSettings } from "@tabler/icons-react";
 import { api } from "@/lib/api";
 import { useAction } from "@/lib/hooks";
-import { useOrg } from "@/lib/session";
+import { useCan, useOrg } from "@/lib/session";
 import { dateTime } from "@/lib/format";
 import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows, StickyActionBar } from "@/components/ui";
 import { InterfaceStylePicker } from "@/layout/InterfaceStyle";
+import { DocumentsCard, JobsCard, MessageLogCard, NotificationsCard } from "./settings/SettingsPanels";
+import { IntegrationsCard } from "./settings/IntegrationsCard";
 
 const COLORS = ["#7c3aed", "#5b5fc7", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
 
 export default function Settings() {
   const { organization: org } = useOrg();
+  const admin = useCan()("organization.settings.manage");
   const [f, setF] = useState({ name: org.name, businessType: org.businessType, email: org.email ?? "", phone: org.phone ?? "", brandColor: org.brandColor });
   const save = useAction(() => api.patch("/organizations/current", f), { success: "Settings saved", invalidate: [["org"], ["me"]] });
   const audit = useQuery({ queryKey: ["audit"], queryFn: () => api.get<{ data: { id: string; actorName: string; action: string; entity: string; createdAt: string }[] }>("/audit").then((r) => r.data) });
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageHeader icon={<IconSettings />} title="Settings" description="Organization profile, branding and security log" />
+      <PageHeader icon={<IconSettings />} title="Settings" description="Organization profile, documents, integrations and security log" />
       <div className="space-y-6">
         <Card title="Organization profile" action={<Badge tone="brand">{org.plan} plan</Badge>}>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -39,6 +42,12 @@ export default function Settings() {
           </div>
           <StickyActionBar className="mt-5"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></StickyActionBar>
         </Card>
+
+        {admin && <DocumentsCard />}
+        {admin && <IntegrationsCard />}
+        {admin && <NotificationsCard />}
+        {admin && <JobsCard />}
+        {admin && <MessageLogCard />}
 
         <Card title="Interface style" description="How the app looks on this device. Classic is the default; Teams is an optional customization.">
           <InterfaceStylePicker />

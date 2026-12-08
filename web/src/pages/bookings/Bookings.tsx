@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { IconCalendarEvent, IconCalendarPlus } from "@tabler/icons-react";
+import { IconArchive, IconCalendarEvent, IconCalendarPlus } from "@tabler/icons-react";
 import { api, type Page } from "@/lib/api";
 import { useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan } from "@/lib/session";
@@ -28,13 +28,14 @@ export default function Bookings() {
   const can = useCan();
   const navigate = useNavigate();
   const [group, setGroup] = useParam("status", "all");
+  const [archived, setArchived] = useParam("archived");
   const [search, setSearch] = useState("");
   const q = useDebounced(search, 250);
   const statuses = GROUPS[group as Group]?.statuses ?? "";
 
   const list = useInfiniteQuery({
-    queryKey: ["bookings", branchId, q, statuses],
-    queryFn: ({ pageParam }) => api.get<Page<BookingListItem> & { statusCounts: Record<string, number> }>("/bookings", { branchId, q, status: statuses, cursor: pageParam, limit: 30 }),
+    queryKey: ["bookings", branchId, q, statuses, archived],
+    queryFn: ({ pageParam }) => api.get<Page<BookingListItem> & { statusCounts: Record<string, number> }>("/bookings", { branchId, q, status: statuses, archived: archived ? 1 : undefined, cursor: pageParam, limit: 30 }),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.pagination.nextCursor ?? undefined,
   });
@@ -55,7 +56,10 @@ export default function Bookings() {
           <div className="overflow-x-auto scrollbar-thin">
             <Segmented value={group as Group} onChange={setGroup} options={(Object.keys(GROUPS) as Group[]).map((g) => ({ value: g, label: GROUPS[g].label, count: list.data ? countFor(g) : undefined }))} />
           </div>
-          <SearchInput value={search} onChange={setSearch} placeholder="Search title, number, customer…" className="w-full lg:ml-auto lg:w-72" />
+          <div className="flex items-center gap-2 lg:ml-auto">
+            <Button variant={archived ? "subtle" : "ghost"} aria-pressed={!!archived} className="shrink-0" icon={<IconArchive size={15} />} onClick={() => setArchived(archived ? null : "1")}>Archived</Button>
+            <SearchInput value={search} onChange={setSearch} placeholder="Search title, number, customer…" className="w-full lg:w-72" />
+          </div>
         </div>
         {list.error ? (
           <ErrorState error={list.error} onRetry={() => list.refetch()} />

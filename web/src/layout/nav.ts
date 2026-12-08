@@ -2,6 +2,8 @@ import {
   IconCalendarMonth,
   IconCalendarEvent,
   IconChecklist,
+  IconFileText,
+  IconTableImport,
   IconLayoutDashboard,
   IconPackage,
   IconPhoto,
@@ -27,6 +29,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Sales",
     items: [
       { to: "/leads", label: "Leads", icon: IconTargetArrow, perm: "leads.read" },
+      { to: "/quotations", label: "Quotations", icon: IconFileText, perm: "quotations.read" },
       { to: "/customers", label: "Customers", icon: IconUsers, perm: "customers.read" },
     ],
   },
@@ -50,6 +53,7 @@ export const NAV: { group: string; items: NavItem[] }[] = [
     group: "Workspace",
     items: [
       { to: "/team", label: "Team & branches", icon: IconUsersGroup, perm: "branches.read" },
+      { to: "/import", label: "Import data", icon: IconTableImport, perm: "data.import" },
       { to: "/settings", label: "Settings", icon: IconSettings, perm: "organization.settings.manage" },
     ],
   },

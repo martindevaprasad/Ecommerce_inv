@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
+import { NOTIFY_EVENT_KEYS, QUOTE_THEME_KEYS, type NotifyEvent } from "../../shared/domain.js";
 import { prisma } from "../../db.js";
 import { authenticate, ctxOf, guard } from "../../plugins/auth.js";
 import { conflict, notFound } from "../../shared/errors.js";
@@ -90,8 +91,31 @@ export async function organizationRoutes(app: FastifyInstance) {
 
   app.patch("/organizations/current", { preHandler: guard("organization.settings.manage") }, async (req) => {
     const ctx = ctxOf(req);
-    const body = orgBody.pick({ name: true, businessType: true, email: true, phone: true, currency: true, timezone: true, brandColor: true }).partial().parse(req.body);
-    const org = await prisma.organization.update({ where: { id: ctx.orgId }, data: body });
+    const body = orgBody
+      .pick({ name: true, businessType: true, email: true, phone: true, currency: true, timezone: true, brandColor: true })
+      .partial()
+      .extend({
+        // Printed on quotations, invoices and receipts.
+        address: z.string().trim().max(300).nullable().optional(),
+        gstin: z.string().trim().max(20).nullable().optional(),
+        bankDetails: z.string().trim().max(400).nullable().optional(),
+        // Quotation defaults.
+        quoteTheme: z.enum(QUOTE_THEME_KEYS).optional(),
+        quoteHeading: z.string().trim().max(80).nullable().optional(),
+        quoteTerms: z.array(z.object({ title: z.string().trim().min(1).max(120), points: z.array(z.string().trim().min(1).max(600)).max(20) })).max(20).nullable().optional(),
+        // Which client messages go out, per event and channel.
+        notifySettings: z.record(z.enum(NOTIFY_EVENT_KEYS as [NotifyEvent, ...NotifyEvent[]]), z.object({ EMAIL: z.boolean().optional(), WHATSAPP: z.boolean().optional() })).optional(),
+      })
+      .parse(req.body);
+    const { quoteTerms, notifySettings, ...rest } = body;
+    const org = await prisma.organization.update({
+      where: { id: ctx.orgId },
+      data: {
+        ...rest,
+        ...(quoteTerms !== undefined ? { quoteTerms: quoteTerms ? JSON.stringify(quoteTerms) : null } : {}),
+        ...(notifySettings !== undefined ? { notifySettings: JSON.stringify(notifySettings) } : {}),
+      },
+    });
     await audit(ctx, "organization.updated", "Organization", ctx.orgId);
     return { data: org };
   });

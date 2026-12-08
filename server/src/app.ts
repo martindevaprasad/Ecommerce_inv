@@ -15,6 +15,10 @@ import { financeRoutes } from "./modules/finance/routes.js";
 import { taskRoutes } from "./modules/tasks/routes.js";
 import { mediaRoutes } from "./modules/media/routes.js";
 import { dashboardRoutes } from "./modules/dashboard/routes.js";
+import { quotationRoutes } from "./modules/quotations/routes.js";
+import { recordRoutes } from "./modules/records/routes.js";
+import { importRoutes } from "./modules/import/routes.js";
+import { integrationRoutes } from "./modules/integrations/routes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: { level: config.isProd ? "info" : "warn" } });
@@ -40,7 +44,7 @@ export async function buildApp() {
 
   await app.register(
     async (api) => {
-      for (const routes of [authRoutes, organizationRoutes, customerRoutes, leadRoutes, bookingRoutes, catalogRoutes, financeRoutes, taskRoutes, mediaRoutes, dashboardRoutes]) {
+      for (const routes of [authRoutes, organizationRoutes, customerRoutes, leadRoutes, bookingRoutes, catalogRoutes, financeRoutes, taskRoutes, mediaRoutes, dashboardRoutes, quotationRoutes, recordRoutes, importRoutes, integrationRoutes]) {
         await api.register(routes);
       }
     },

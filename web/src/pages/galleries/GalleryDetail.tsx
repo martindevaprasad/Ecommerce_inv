@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import clsx from "clsx";
-import { IconArrowLeft, IconChevronLeft, IconChevronRight, IconCloudUpload, IconHeart, IconHeartFilled, IconMessage, IconSend, IconX } from "@tabler/icons-react";
+import { IconArrowLeft, IconChevronLeft, IconChevronRight, IconCloudUpload, IconDownload, IconHeart, IconHeartFilled, IconMessage, IconPhoto, IconSend, IconTrash, IconX } from "@tabler/icons-react";
 import { api } from "@/lib/api";
 import { useAction, useBreadcrumb } from "@/lib/hooks";
 import { useCan } from "@/lib/session";
 import { toast } from "@/lib/store";
+import { uploadToGallery, type UploadProgress } from "@/lib/upload";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import { bytes, date } from "@/lib/format";
-import { BookingStatusBadge, Button, ErrorState, PageHeader, Segmented, Skeleton, StatusBadge } from "@/components/ui";
+import { BookingStatusBadge, Button, ErrorState, PageHeader, Progress, Segmented, Skeleton, StatusBadge } from "@/components/ui";
 
 interface Asset {
   id: string;
@@ -20,6 +22,9 @@ interface Asset {
   status: string;
   selected: boolean;
   comment: string | null;
+  /** True when the original file is in object storage (not a placeholder). */
+  stored?: boolean;
+  hasPreview?: boolean;
 }
 interface Detail {
   id: string;
@@ -31,6 +36,8 @@ interface Detail {
   customer: { id: string; name: string; email: string | null };
   booking: { id: string; number: string; title: string; status: string };
   assets: Asset[];
+  /** "direct" when object storage is configured; "placeholder" otherwise. */
+  storage?: "direct" | "placeholder";
 }
 
 export default function GalleryDetail() {
@@ -50,10 +57,17 @@ export default function GalleryDetail() {
     invalidate: [key, ["galleries"], ["booking"], ["bookings"], ["dash"]],
   });
 
-  const upload = useAction(
-    (files: File[]) => api.post<{ accepted: number; rejected: number }>(`/galleries/${id}/uploads`, { files: files.map((f) => ({ name: f.name, size: f.size, type: f.type })) }),
-    { invalidate: [key, ["galleries"]], onSuccess: (r) => toast.success(`${r.accepted} photos added`, r.rejected ? `${r.rejected} skipped (unsupported type)` : undefined) },
-  );
+  const [progress, setProgress] = useState<UploadProgress | null>(null);
+  const upload = useAction((files: File[]) => uploadToGallery(id!, files, setProgress).finally(() => setProgress(null)), {
+    invalidate: [key, ["galleries"]],
+    onSuccess: (r) => {
+      const notes = [r.rejected && `${r.rejected} skipped (not a photo)`, r.failed && `${r.failed} failed to upload — try those again`, r.mode === "placeholder" && "Storage isn't connected yet, so sample images were added instead"].filter(Boolean).join(" · ");
+      (r.failed && !r.accepted ? toast.error : toast.success)(`${r.accepted} photo${r.accepted === 1 ? "" : "s"} added`, notes || undefined);
+    },
+  });
+  const [removing, setRemoving] = useState<Asset | null>(null);
+  const remove = useAction(() => api.delete(`/galleries/${id}/assets/${removing!.id}`), { success: "Photo deleted", invalidate: [key, ["galleries"]], onSuccess: () => { setRemoving(null); setLightbox(null); } });
+  const download = useAction((a: Asset) => api.get<{ data: { url: string } }>(`/galleries/${id}/assets/${a.id}/download`).then((r) => { window.open(r.data.url, "_blank", "noopener"); }));
 
   // Optimistic favourite toggle — the most frequent action in proofing.
   const toggle = async (a: Asset) => {
@@ -104,8 +118,8 @@ export default function GalleryDetail() {
           <>
             {can("media.upload") && (
               <>
-                <input ref={fileRef} type="file" multiple accept="image/*,.cr3,.arw,.nef,.dng" className="hidden" onChange={(e) => e.target.files?.length && upload.mutate([...e.target.files])} />
-                <Button icon={<IconCloudUpload size={16} />} loading={upload.isPending} onClick={() => fileRef.current?.click()}>Upload</Button>
+                <input ref={fileRef} type="file" multiple accept="image/*,.cr3,.arw,.nef,.dng" className="hidden" onChange={(e) => { if (e.target.files?.length) upload.mutate([...e.target.files]); e.target.value = ""; }} />
+                <Button icon={<IconCloudUpload size={16} />} loading={upload.isPending} onClick={() => fileRef.current?.click()}>{progress ? `Uploading ${progress.done}/${progress.total}` : "Upload"}</Button>
               </>
             )}
             {can("media.publish") && g.status === "PROCESSING" && (
@@ -117,6 +131,16 @@ export default function GalleryDetail() {
           </>
         }
       />
+
+      {progress && (
+        <div className="card mb-4 p-3.5" role="status" aria-live="polite">
+          <p className="mb-2 flex justify-between text-[13px] text-ink-600"><span>Uploading photos — keep this tab open</span><span className="tabular-nums">{progress.done} of {progress.total}</span></p>
+          <Progress value={progress.total ? (progress.done / progress.total) * 100 : 0} />
+        </div>
+      )}
+      {g.storage === "placeholder" && can("media.upload") && (
+        <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[13px] text-amber-900">Photo storage isn't connected yet, so uploads add sample images instead of your files. An owner can connect S3 or Cloudflare R2 in Settings → Integrations.</p>
+      )}
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="card p-3.5"><p className="text-xs text-ink-500">Photos</p><p className="font-display text-xl font-bold">{g.assets.length}</p></div>
@@ -143,8 +167,14 @@ export default function GalleryDetail() {
           <div key={a.id} className="group relative mb-3 break-inside-avoid overflow-hidden rounded-lg bg-ink-100">
             {a.status === "PROCESSING" ? (
               <div className="flex items-center justify-center text-xs text-ink-500" style={{ aspectRatio: `${a.width}/${a.height}` }}>Generating preview…</div>
+            ) : !a.previewUrl ? (
+              <button type="button" onClick={() => setLightbox(i)} className="flex aspect-[3/2] w-full flex-col items-center justify-center gap-1.5 p-3 text-center text-xs text-ink-500">
+                <IconPhoto size={22} className="text-ink-400" />
+                <span className="max-w-full truncate font-medium text-ink-700">{a.fileName}</span>
+                <span>Original stored · no preview</span>
+              </button>
             ) : (
-              <img src={a.previewUrl} alt={a.fileName} loading="lazy" onClick={() => setLightbox(i)} className="w-full cursor-zoom-in transition duration-300 group-hover:scale-[1.02]" style={{ aspectRatio: `${a.width}/${a.height}` }} />
+              <img src={a.previewUrl} alt={a.fileName} loading="lazy" onClick={() => setLightbox(i)} className="w-full cursor-zoom-in transition duration-300 group-hover:scale-[1.02]" style={a.width && a.height ? { aspectRatio: `${a.width}/${a.height}` } : undefined} />
             )}
             <button
               onClick={() => toggle(a)}
@@ -179,17 +209,29 @@ export default function GalleryDetail() {
           <button className="tap-target absolute right-4 top-[max(16px,env(safe-area-inset-top))] rounded-full p-2 text-white/70 hover:bg-white/10" aria-label="Close"><IconX /></button>
           <button className="absolute left-4 rounded-full p-2 text-white/70 hover:bg-white/10" onClick={(e) => (e.stopPropagation(), setLightbox(Math.max(0, lightbox! - 1)))} aria-label="Previous"><IconChevronLeft size={28} /></button>
           <figure className="max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-            <img src={current.previewUrl.replace(/\/(\d+)\/(\d+)$/, (_, w, h) => `/${w * 2}/${h * 2}`)} alt={current.fileName} className="max-h-[80vh] rounded-lg object-contain max-md:max-h-[70dvh]" />
+{current.previewUrl ? (
+              <img src={current.previewUrl.replace(/\/(\d+)\/(\d+)$/, (_, w, h) => `/${w * 2}/${h * 2}`)} alt={current.fileName} className="max-h-[80vh] rounded-lg object-contain max-md:max-h-[70dvh]" />
+            ) : (
+              <div className="flex h-64 w-[min(80vw,480px)] flex-col items-center justify-center gap-2 rounded-lg bg-white/5 text-white/70"><IconPhoto size={32} /><span className="text-sm">No preview for this file type — download the original to view it.</span></div>
+            )}
             <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm text-white/70">
               <span className="min-w-0 truncate">{current.fileName}<span className="max-md:hidden"> · {current.width}×{current.height} · {bytes(current.sizeBytes)}</span></span>
-              <button onClick={() => toggle(current)} className={clsx("flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 max-md:py-2", current.selected ? "bg-rose-500 text-white" : "bg-white/10 text-white")}>
-                {current.selected ? <IconHeartFilled size={15} /> : <IconHeart size={15} />} {current.selected ? "Selected" : "Select"}
-              </button>
+              <span className="flex shrink-0 items-center gap-2">
+                {current.stored && <button onClick={() => download.mutate(current)} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-white hover:bg-white/20 max-md:py-2" aria-label="Download original"><IconDownload size={15} /><span className="max-md:hidden">Original</span></button>}
+                {can("media.upload") && <button onClick={() => setRemoving(current)} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-white hover:bg-rose-500 max-md:py-2" aria-label="Delete photo"><IconTrash size={15} /></button>}
+                <button onClick={() => toggle(current)} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1 max-md:py-2", current.selected ? "bg-rose-500 text-white" : "bg-white/10 text-white")}>
+                  {current.selected ? <IconHeartFilled size={15} /> : <IconHeart size={15} />} {current.selected ? "Selected" : "Select"}
+                </button>
+              </span>
             </figcaption>
           </figure>
           <button className="absolute right-4 rounded-full p-2 text-white/70 hover:bg-white/10" onClick={(e) => (e.stopPropagation(), setLightbox(Math.min(assets.length - 1, lightbox! + 1)))} aria-label="Next"><IconChevronRight size={28} /></button>
         </div>
       )}
+      <ConfirmModal open={!!removing} onClose={() => setRemoving(null)} onConfirm={() => remove.mutate(undefined)} loading={remove.isPending} danger title="Delete this photo?" confirmLabel="Delete photo">
+        <p className="font-medium text-ink-800">{removing?.fileName}</p>
+        <p>{removing?.stored ? "The original file and its preview are removed from storage for good." : "It is removed from this gallery."}{removing?.selected ? " The client had selected this photo." : ""}</p>
+      </ConfirmModal>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import {
@@ -9,10 +9,13 @@ import {
   IconCheck,
   IconChevronDown,
   IconClockHour4,
+  IconDotsVertical,
+  IconDownload,
   IconMapPin,
   IconPhone,
   IconPhoto,
   IconPlus,
+  IconReceipt,
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
@@ -24,7 +27,9 @@ import { useMembers } from "@/lib/queries";
 import { toast } from "@/lib/store";
 import { date, dateTime, money, relativeDay, time } from "@/lib/format";
 import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, Menu, MenuItem, Modal, Progress, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
+import { ArchivedNote, RecordMenu } from "@/components/RecordMenu";
 import { RecordPaymentModal, type PayableInvoice } from "../finance/RecordPaymentModal";
+import { RaiseInvoiceModal, runDownload } from "../finance/FinanceModals";
 
 interface Detail {
   id: string;
@@ -39,6 +44,7 @@ interface Detail {
   notes: string | null;
   deliveryDeadline: string | null;
   createdAt: string;
+  archivedAt: string | null;
   packageSnapshot: { name: string; price: number; hours: number; deliverables: number; advancePercent: number; addOns?: number } | null;
   allowedTransitions: BookingStatus[];
   customer: { id: string; name: string; phone: string | null; email: string | null };
@@ -49,10 +55,14 @@ interface Detail {
   tasks: { id: string; title: string; status: string; priority: string; dueDate: string | null; assignee: { user: { name: string } } | null }[];
   galleries: { id: string; title: string; status: string; coverUrl: string | null; _count: { assets: number } }[];
   history: { id: string; fromStatus: string | null; toStatus: string; note: string | null; actorName: string | null; createdAt: string }[];
-  invoices?: (PayableInvoice & { status: string; dueDate: string })[];
-  payments?: { id: string; amount: number; method: string; kind: string; paidAt: string; reference: string | null }[];
+  invoices?: (PayableInvoice & { status: string; dueDate: string; kind?: string })[];
+  payments?: { id: string; amount: number; method: string; kind: string; paidAt: string; reference: string | null; receiptNumber?: string | null }[];
   lead: { id: string; source: string } | null;
 }
+
+// Mirrors the server rules: what may be deleted outright, and what may be archived.
+const DELETABLE = ["DRAFT", "TENTATIVE", "QUOTED", "CANCELLED"];
+const ARCHIVABLE = [...DELETABLE, "DELIVERED", "COMPLETED"];
 
 // Happy-path order for the progress stepper.
 const STEPS: BookingStatus[] = ["TENTATIVE", "CONFIRMED", "SCHEDULED", "IN_PROGRESS", "EDITING", "CLIENT_REVIEW", "DELIVERED", "COMPLETED"];
@@ -66,6 +76,8 @@ export default function BookingDetail() {
   const [transition, setTransition] = useState<BookingStatus | null>(null);
   const [payInvoice, setPayInvoice] = useState<PayableInvoice | null>(null);
   const [addTeam, setAddTeam] = useState(false);
+  const [raising, setRaising] = useState(false);
+  const navigate = useNavigate();
   const inv = [["booking", id], ["bookings"], ["dash"], ["tasks"]];
 
   const toggleTask = useAction((t: { id: string; status: string }) => api.patch(`/tasks/${t.id}`, { status: t.status === "DONE" ? "TODO" : "DONE" }), { invalidate: inv });
@@ -86,6 +98,8 @@ export default function BookingDetail() {
     <div>
       <Link to="/bookings" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Bookings</Link>
 
+      {b.archivedAt && <ArchivedNote noun="booking" />}
+
       {/* Header */}
       <div className="card mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -93,6 +107,16 @@ export default function BookingDetail() {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-bold">{b.title}</h1>
               <BookingStatusBadge status={b.status} />
+              <RecordMenu
+                kind="booking"
+                id={b.id}
+                name={`${b.number} · ${b.title}`}
+                archived={!!b.archivedAt}
+                canArchive={can("bookings.update") && (!!b.archivedAt || ARCHIVABLE.includes(b.status))}
+                canDelete={can("bookings.delete") && DELETABLE.includes(b.status) && !b.payments?.length}
+                onGone={(how) => how === "deleted" && navigate("/bookings", { replace: true })}
+                trigger={<Button size="sm" variant="ghost" aria-label="Archive or delete" icon={<IconDotsVertical size={16} />} />}
+              />
             </div>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
               <span>{b.number}</span>
@@ -315,23 +339,33 @@ export default function BookingDetail() {
               )}
               {b.invoices?.map((i) => (
                 <div key={i.id} className="mt-4 flex items-center justify-between rounded-lg border border-ink-200 p-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-medium">{i.number}</p>
-                    <p className="text-xs text-ink-500">Due {date(i.dueDate)}</p>
+                    <p className="text-xs text-ink-500">{i.kind === "ADDITIONAL" && "Extras · "}{money(i.total)} · due {date(i.dueDate)}</p>
                   </div>
-                  {i.total > i.amountPaid && can("payments.record") ? (
-                    <Button size="sm" variant="subtle" onClick={() => setPayInvoice(i)}>Record payment</Button>
-                  ) : (
-                    <StatusBadge status={i.status} />
-                  )}
+                  <span className="flex shrink-0 items-center gap-1">
+                    {i.status !== "VOID" && i.total > i.amountPaid && can("payments.record") ? (
+                      <Button size="sm" variant="subtle" onClick={() => setPayInvoice(i)}>Record payment</Button>
+                    ) : (
+                      <StatusBadge status={i.status} />
+                    )}
+                    <Button size="sm" variant="ghost" aria-label={`Download invoice ${i.number}`} title="Download invoice PDF" icon={<IconDownload size={15} />} onClick={() => runDownload("invoice", i.id)} />
+                  </span>
                 </div>
               ))}
+              {can("finance.manage") && b.status !== "CANCELLED" && (
+                <Button size="sm" className="mt-3 w-full justify-center" icon={<IconReceipt size={15} />} onClick={() => setRaising(true)}>
+                  {b.invoices?.some((i) => i.kind !== "ADDITIONAL" && i.status !== "VOID") ? "Raise invoice for extras" : "Raise invoice"}
+                </Button>
+              )}
               {!!b.payments?.length && (
                 <ul className="mt-4 space-y-2 border-t border-ink-100 pt-3">
                   {b.payments.map((p) => (
-                    <li key={p.id} className="flex justify-between text-sm">
-                      <span className="text-ink-600">{date(p.paidAt, "d MMM")} · {p.method.replace("_", " ")}</span>
-                      <span className="font-medium text-emerald-600">+{money(p.amount)}</span>
+                    <li key={p.id} className="flex items-center justify-between gap-2 text-sm">
+                      <span className="min-w-0 truncate text-ink-600">{date(p.paidAt, "d MMM")} · {p.method.replace("_", " ")}</span>
+                      <span className="flex shrink-0 items-center gap-1 font-medium text-emerald-600">+{money(p.amount)}
+                        <Button size="sm" variant="ghost" aria-label="Download receipt" title="Download receipt" icon={<IconDownload size={15} />} onClick={() => runDownload("receipt", p.id)} />
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -352,6 +386,7 @@ export default function BookingDetail() {
 
       <TransitionModal bookingId={b.id} to={transition} onClose={() => setTransition(null)} />
       <AssignModal bookingId={b.id} open={addTeam} onClose={() => setAddTeam(false)} existing={b.assignments.map((a) => a.membership.id)} />
+      <RaiseInvoiceModal open={raising} onClose={() => setRaising(false)} booking={{ id: b.id, number: b.number, title: b.title, totalAmount: b.totalAmount, hasInvoice: !!b.invoices?.some((i) => i.kind !== "ADDITIONAL" && i.status !== "VOID") }} />
       <RecordPaymentModal invoice={payInvoice} onClose={() => setPayInvoice(null)} />
     </div>
   );

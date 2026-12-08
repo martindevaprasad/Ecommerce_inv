@@ -59,6 +59,7 @@ const GENERIC_TONE: Record<string, Tone> = {
   TODO: "gray", IN_PROGRESS: "blue", DONE: "green",
   HIGH: "red", MEDIUM: "amber", LOW: "green",
   SENT: "blue", ACCEPTED: "green", REJECTED: "red", ACTIVE: "green", SUSPENDED: "red",
+  EXPIRED: "amber", PENDING: "amber", FAILED: "red", SKIPPED: "gray",
 };
 const PRIORITY = new Set(["HIGH", "MEDIUM", "LOW"]);
 const pretty = (s: string) => s.charAt(0) + s.slice(1).toLowerCase().replace(/_/g, " ");

@@ -22,6 +22,9 @@ const Galleries = lazy(() => import("./pages/galleries/Galleries"));
 const GalleryDetail = lazy(() => import("./pages/galleries/GalleryDetail"));
 const Tasks = lazy(() => import("./pages/Tasks"));
 const Finance = lazy(() => import("./pages/finance/Finance"));
+const Quotations = lazy(() => import("./pages/quotations/Quotations"));
+const QuoteBuilder = lazy(() => import("./pages/quotations/QuoteBuilder"));
+const ImportData = lazy(() => import("./pages/ImportData"));
 const Catalog = lazy(() => import("./pages/Catalog"));
 const Team = lazy(() => import("./pages/Team"));
 const Settings = lazy(() => import("./pages/Settings"));
@@ -98,7 +101,11 @@ export function App() {
                   <Route path="/galleries" element={<Guard perm="media.read"><Galleries /></Guard>} />
                   <Route path="/galleries/:id" element={<Guard perm="media.read"><GalleryDetail /></Guard>} />
                   <Route path="/tasks" element={<Guard perm="tasks.read"><Tasks /></Guard>} />
+                  <Route path="/quotations" element={<Guard perm="quotations.read"><Quotations /></Guard>} />
+                  <Route path="/quotations/new" element={<Guard perm="quotations.manage"><QuoteBuilder /></Guard>} />
+                  <Route path="/quotations/:id" element={<Guard perm="quotations.read"><QuoteBuilder /></Guard>} />
                   <Route path="/finance" element={<Guard perm="finance.read"><Finance /></Guard>} />
+                  <Route path="/import" element={<Guard perm="data.import"><ImportData /></Guard>} />
                   <Route path="/catalog" element={<Guard perm="catalog.read"><Catalog /></Guard>} />
                   <Route path="/team" element={<Guard perm="branches.read"><Team /></Guard>} />
                   <Route path="/settings" element={<Guard perm="organization.settings.manage"><Settings /></Guard>} />

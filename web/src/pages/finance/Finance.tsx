@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { IconAlertTriangle, IconCash, IconReceipt, IconReceiptTax, IconTrendingDown } from "@tabler/icons-react";
+import { IconAlertTriangle, IconBan, IconCash, IconDotsVertical, IconDownload, IconPencil, IconPlus, IconReceipt, IconReceiptTax, IconTrendingDown } from "@tabler/icons-react";
 import { api, type Page } from "@/lib/api";
-import { useBranch, useDebounced, useParam } from "@/lib/hooks";
+import { useAction, useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan } from "@/lib/session";
 import { date, money, moneyCompact } from "@/lib/format";
 import type { Invoice, Payment } from "@/lib/types";
 import { BarList, Donut } from "@/components/charts";
-import { Badge, Button, Card, EmptyState, LoadMoreFooter, LogoTile, MobileCard, PageHeader, ResponsiveTable, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, LoadMoreFooter, LogoTile, Menu, MenuItem, MenuSeparator, MobileCard, PageHeader, ResponsiveTable, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
+import { ConfirmModal } from "@/components/ConfirmModal";
 import { RecordPaymentModal, type PayableInvoice } from "./RecordPaymentModal";
+import { ExpenseModal, RaiseInvoiceModal, runDownload, type Expense } from "./FinanceModals";
 
 interface Summary {
   invoiced: number;
@@ -28,11 +30,21 @@ export default function Finance() {
   const [tab, setTab] = useParam("tab", "invoices");
   const summary = useQuery({ queryKey: ["finance", "summary", branchId], queryFn: () => api.get<{ data: Summary }>("/finance/summary", { branchId }).then((r) => r.data) });
   const s = summary.data;
+  const can = useCan();
+  const [raising, setRaising] = useState(false);
+  const [expense, setExpense] = useState<Expense | "new" | null>(null);
   const collectedPct = s && s.invoiced ? Math.round((s.collected / s.invoiced) * 100) : 0;
 
   return (
     <div>
-      <PageHeader icon={<IconReceipt />} title="Finance" description="Invoices, collections and expenses. Cash collected is tracked separately from revenue earned." />
+      <PageHeader icon={<IconReceipt />} title="Finance" description="Invoices, collections and expenses. Cash collected is tracked separately from revenue earned."
+        actions={can("finance.manage") && (
+          <>
+            <Button icon={<IconPlus size={16} />} onClick={() => { setTab("expenses"); setExpense("new"); }}>Add expense</Button>
+            <Button variant="primary" icon={<IconReceipt size={16} />} onClick={() => setRaising(true)}>Raise invoice</Button>
+          </>
+        )}
+      />
 
       <div className="mb-6 grid grid-cols-2 gap-3 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 lg:grid-cols-4 max-sm:[&>*]:w-[80%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start">
         <Stat loading={!s} label="Collected (YTD)" value={moneyCompact(s?.collectedThisYear)} icon={<IconCash size={17} />} tone="emerald" />
@@ -51,7 +63,7 @@ export default function Finance() {
           <div className="mt-4">
             {tab === "invoices" && <InvoicesTab branchId={branchId} />}
             {tab === "payments" && <PaymentsTab branchId={branchId} />}
-            {tab === "expenses" && <ExpensesTab branchId={branchId} />}
+            {tab === "expenses" && <ExpensesTab branchId={branchId} onEdit={setExpense} />}
           </div>
         </div>
         <div className="space-y-6 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0 xl:block xl:space-y-6">
@@ -78,7 +90,29 @@ export default function Finance() {
           </Card>
         </div>
       </div>
+      <RaiseInvoiceModal open={raising} onClose={() => setRaising(false)} />
+      <ExpenseModal expense={expense} onClose={() => setExpense(null)} />
     </div>
+  );
+}
+
+/** Per-invoice actions: download the PDF, void an invoice raised by mistake. */
+function InvoiceMenu({ invoice, onVoid }: { invoice: Invoice; onVoid: (i: Invoice) => void }) {
+  const can = useCan();
+  return (
+    <Menu align="right" title={invoice.number} trigger={() => <Button size="sm" variant="ghost" aria-label={`More actions for ${invoice.number}`} icon={<IconDotsVertical size={16} />} />}>
+      {(close) => (
+        <>
+          <MenuItem icon={<IconDownload size={15} />} onClick={() => { close(); runDownload("invoice", invoice.id); }}>Download invoice PDF</MenuItem>
+          {can("finance.manage") && invoice.status !== "VOID" && invoice.amountPaid === 0 && (
+            <>
+              <MenuSeparator />
+              <MenuItem danger icon={<IconBan size={15} />} onClick={() => { close(); onVoid(invoice); }}>Void invoice</MenuItem>
+            </>
+          )}
+        </>
+      )}
+    </Menu>
   );
 }
 
@@ -88,6 +122,8 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
   const [search, setSearch] = useState("");
   const q = useDebounced(search, 250);
   const [pay, setPay] = useState<PayableInvoice | null>(null);
+  const [voiding, setVoiding] = useState<Invoice | null>(null);
+  const voidInvoice = useAction(() => api.post(`/invoices/${voiding!.id}/void`), { success: "Invoice voided", invalidate: [["invoices"], ["finance"], ["booking"], ["bookings"], ["customer"], ["dash"]], onSuccess: () => setVoiding(null) });
   const list = useInfiniteQuery({
     queryKey: ["invoices", branchId, status, q],
     queryFn: ({ pageParam }) => api.get<Page<Invoice>>("/invoices", { branchId, status, q, cursor: pageParam }),
@@ -115,7 +151,7 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
                 header: "Invoice",
                 cell: (i) => (
                   <>
-                    <p className="font-medium text-ink-900">{i.number}</p>
+                    <p className="font-medium text-ink-900">{i.number}{i.kind === "ADDITIONAL" && <span className="ml-1.5 rounded-full bg-sky-50 px-1.5 py-px text-[10px] font-semibold text-sky-700">Extra</span>}</p>
                     <p className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-400">
                       <Link to={`/bookings/${i.booking.id}`} className="hover:text-brand-600">{i.booking.number}</Link>
                       {i.booking.branch && <span className="rounded-full bg-ink-100 px-1.5 text-[10px] font-semibold leading-4 text-ink-500">{i.booking.branch.code}</span>}
@@ -137,7 +173,12 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
               { key: "total", header: "Total", priority: 3, className: "text-right", cellClassName: "tabular-nums", cell: (i) => money(i.total) },
               { key: "balance", header: "Balance", className: "text-right", cellClassName: "font-medium tabular-nums", cell: (i) => (i.total - i.amountPaid ? money(i.total - i.amountPaid) : <span className="text-ink-400">—</span>) },
               { key: "status", header: "Status", cell: (i) => <StatusBadge status={i.status} /> },
-              { key: "action", header: "", className: "text-right", cell: (i) => i.total > i.amountPaid && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button> },
+              { key: "action", header: "", className: "text-right", cell: (i) => (
+                <span className="flex items-center justify-end gap-1">
+                  {i.status !== "VOID" && i.total > i.amountPaid && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button>}
+                  <InvoiceMenu invoice={i} onVoid={setVoiding} />
+                </span>
+              ) },
             ]}
             card={(i) => {
               const balance = i.total - i.amountPaid;
@@ -146,14 +187,14 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
                   leading={<LogoTile name={i.customer.name} className="!h-9 !w-9 !text-[11px]" />}
                   title={i.customer.name}
                   subtitle={`${i.number} · due ${date(i.dueDate)}`}
-                  aside={<StatusBadge status={i.status} />}
+                  aside={<span className="flex items-center gap-1"><StatusBadge status={i.status} /><InvoiceMenu invoice={i} onVoid={setVoiding} /></span>}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[13px] text-ink-500">
                       <span className="font-semibold tabular-nums text-ink-900">{balance ? money(balance) : money(i.total)}</span> {balance ? "due" : "paid"}
                       {balance > 0 && balance !== i.total && <span> of {money(i.total)}</span>}
                     </span>
-                    {balance > 0 && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button>}
+                    {i.status !== "VOID" && balance > 0 && can("payments.record") && <Button size="sm" variant="subtle" onClick={() => setPay(i)}>Record payment</Button>}
                   </div>
                 </MobileCard>
               );
@@ -165,6 +206,10 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
         )}
       </div>
       <RecordPaymentModal invoice={pay} onClose={() => setPay(null)} />
+      <ConfirmModal open={!!voiding} onClose={() => setVoiding(null)} onConfirm={() => voidInvoice.mutate(undefined)} loading={voidInvoice.isPending} danger title={`Void ${voiding?.number ?? "invoice"}?`} confirmLabel="Void invoice">
+        <p>The invoice stays on record as void and no longer counts towards what the customer owes. This can't be undone.</p>
+        {voiding?.kind === "ADDITIONAL" && <p>Its amount is also taken off the booking total.</p>}
+      </ConfirmModal>
     </>
   );
 }
@@ -186,9 +231,10 @@ function PaymentsTab({ branchId }: { branchId: string | null }) {
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><IconCash size={17} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink-900">{p.customer?.name}</p>
-                <p className="text-xs text-ink-500 max-md:truncate">{date(p.paidAt)} · {p.method.replace("_", " ")} · {p.kind.toLowerCase()} · {p.invoice?.number}{p.reference && ` · ${p.reference}`}</p>
+                <p className="text-xs text-ink-500 max-md:truncate">{p.receiptNumber && `${p.receiptNumber} · `}{date(p.paidAt)} · {p.method.replace("_", " ")} · {p.kind.toLowerCase()} · {p.invoice?.number}{p.reference && ` · ${p.reference}`}</p>
               </div>
               <span className="font-semibold tabular-nums text-emerald-600">+{money(p.amount)}</span>
+              <Button size="sm" variant="ghost" aria-label="Download receipt" title="Download receipt" icon={<IconDownload size={16} />} onClick={() => runDownload("receipt", p.id)} />
             </li>
           ))}
         </ul>
@@ -198,24 +244,33 @@ function PaymentsTab({ branchId }: { branchId: string | null }) {
   );
 }
 
-function ExpensesTab({ branchId }: { branchId: string | null }) {
-  const q = useQuery({ queryKey: ["expenses", branchId], queryFn: () => api.get<{ data: { id: string; category: string; description: string; amount: number; date: string; branch: { code: string } | null }[] }>("/expenses", { branchId }).then((r) => r.data) });
+function ExpensesTab({ branchId, onEdit }: { branchId: string | null; onEdit: (e: Expense | "new") => void }) {
+  const can = useCan();
+  const manage = can("finance.manage");
+  const q = useQuery({ queryKey: ["expenses", branchId], queryFn: () => api.get<{ data: Expense[] }>("/expenses", { branchId }).then((r) => r.data) });
+  const rows = q.data ?? [];
   return (
     <div className="card overflow-hidden">
-      {q.isLoading ? <SkeletonRows rows={8} /> : !q.data?.length ? <EmptyState title="No expenses recorded" /> : (
-        <div className="overflow-x-auto"><table className="w-full text-sm">
-          <thead><tr><th className="table-head">Date</th><th className="table-head">Category</th><th className="table-head">Branch</th><th className="table-head text-right">Amount</th></tr></thead>
-          <tbody>
-            {q.data.map((e) => (
-              <tr key={e.id}>
-                <td className="table-cell text-ink-600">{date(e.date)}</td>
-                <td className="table-cell">{e.category}</td>
-                <td className="table-cell"><Badge>{e.branch?.code ?? "—"}</Badge></td>
-                <td className="table-cell text-right font-medium tabular-nums">{money(e.amount)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
+      {q.isLoading ? <SkeletonRows rows={8} /> : !rows.length ? (
+        <EmptyState title="No expenses recorded" description="Track travel, equipment hire, printing and freelancer costs to see what each month really earned." action={manage && <Button variant="primary" icon={<IconPlus size={16} />} onClick={() => onEdit("new")}>Add expense</Button>} />
+      ) : (
+        <ResponsiveTable
+          rows={rows}
+          rowKey={(e) => e.id}
+          tableClassName="w-full text-[13px]"
+          scrollClassName="overflow-x-auto scrollbar-thin"
+          onRowClick={manage ? onEdit : undefined}
+          columns={[
+            { key: "date", header: "Date", cellClassName: "whitespace-nowrap text-ink-600", cell: (e) => date(e.date) },
+            { key: "what", header: "Expense", cell: (e) => (<><p className="font-medium text-ink-900">{e.description}</p><p className="mt-0.5 text-[11.5px] text-ink-400">{e.category}{e.vendor && ` · ${e.vendor}`}</p></>) },
+            { key: "branch", header: "Branch", priority: 3, cell: (e) => <Badge>{e.branch?.code ?? "All"}</Badge> },
+            { key: "amount", header: "Amount", className: "text-right", cellClassName: "font-medium tabular-nums", cell: (e) => money(e.amount) },
+            { key: "action", header: "", className: "text-right", cell: (e) => manage && <Button size="sm" variant="ghost" aria-label="Edit expense" icon={<IconPencil size={15} />} onClick={(ev) => { ev.stopPropagation(); onEdit(e); }} /> },
+          ]}
+          card={(e) => (
+            <MobileCard title={e.description} subtitle={`${date(e.date)} · ${e.category}${e.vendor ? ` · ${e.vendor}` : ""}`} aside={<span className="font-semibold tabular-nums text-ink-900">{money(e.amount)}</span>}/>
+          )}
+        />
       )}
     </div>
   );

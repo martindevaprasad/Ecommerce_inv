@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { IconArrowLeft, IconBrandWhatsapp, IconCalendarPlus, IconMail, IconMapPin, IconPhone, IconPhoto } from "@tabler/icons-react";
+import { IconArrowLeft, IconBrandWhatsapp, IconCalendarPlus, IconDotsVertical, IconMail, IconMapPin, IconPhone, IconPhoto } from "@tabler/icons-react";
 import { LEAD_SOURCE_LABEL, type LeadSource } from "@shared/domain";
 import { api } from "@/lib/api";
 import { useCan } from "@/lib/session";
 import { useBreadcrumb, usePageMeta } from "@/lib/hooks";
 import { date, money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
+import { ArchivedNote, RecordMenu } from "@/components/RecordMenu";
 import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, LeadStatusBadge, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
 
 interface Detail {
-  customer: Customer & { branch: { id: string; name: string } | null };
+  customer: Customer & { branch: { id: string; name: string } | null; archivedAt?: string | null };
   bookings: { id: string; number: string; title: string; status: string; totalAmount: number; eventType: string; events: { startsAt: string; venue: string | null }[]; branch: { name: string } }[];
   leads: { id: string; status: string; eventType: string; createdAt: string; budget: number | null; source: string }[];
   invoices: { id: string; number: string; status: string; total: number; amountPaid: number; dueDate: string }[];
@@ -39,6 +40,8 @@ export default function CustomerDetail() {
     <div>
       <Link to="/customers" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Customers</Link>
 
+      {c.archivedAt && <ArchivedNote noun="customer" />}
+
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         {/* Profile */}
         <div className="space-y-4">
@@ -49,10 +52,20 @@ export default function CustomerDetail() {
             <div className="px-5 pb-5">
             <div className="-mt-9 flex items-end gap-4">
               <Avatar name={c.name} size="xl" className="!ring-4" />
-              <div className="min-w-0 pb-1">
+              <div className="min-w-0 flex-1 pb-1">
                 <h1 className="truncate text-xl font-bold">{c.name}</h1>
                 <p className="text-[12.5px] text-ink-500">{c.type === "BUSINESS" ? "Business client" : "Individual"} · since {date(c.createdAt, "MMM yyyy")}</p>
               </div>
+              <RecordMenu
+                kind="customer"
+                id={c.id}
+                name={c.name}
+                archived={!!c.archivedAt}
+                canArchive={can("customers.update")}
+                canDelete={can("customers.delete") && !bookings.length && !invoices.length && !payments.length && !galleries.length}
+                onGone={(how) => how === "deleted" && navigate("/customers", { replace: true })}
+                trigger={<Button size="sm" variant="ghost" aria-label="Archive or delete" icon={<IconDotsVertical size={16} />} />}
+              />
             </div>
             <div className="mt-3 flex flex-wrap gap-1">{c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}</div>
             <div className="mt-4 flex gap-2">

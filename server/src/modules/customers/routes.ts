@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../../db.js";
 import { ctxOf, guard, type TenantContext } from "../../plugins/auth.js";
 import { notFound } from "../../shared/errors.js";
+import { storageFor } from "../../services/storage.js";
 import { assertBranchInOrg, audit, bookingWhere, branchWhere, ci, paginate, parseLimit } from "../../shared/scope.js";
 
 const customerBody = z.object({
@@ -35,10 +36,11 @@ export async function findDuplicates(ctx: TenantContext, email?: string | null, 
 export async function customerRoutes(app: FastifyInstance) {
   app.get("/customers", { preHandler: guard("customers.read") }, async (req) => {
     const ctx = ctxOf(req);
-    const q = req.query as { q?: string; branchId?: string; type?: string; cursor?: string; limit?: string };
+    const q = req.query as { q?: string; branchId?: string; type?: string; cursor?: string; limit?: string; archived?: string };
     const limit = parseLimit(q.limit);
     const where: Prisma.CustomerWhereInput = {
       organizationId: ctx.orgId,
+      archivedAt: q.archived === "1" ? { not: null } : null,
       ...branchWhere(ctx, q.branchId),
       ...(q.type ? { type: q.type } : {}),
       ...(q.q ? { OR: [{ name: ci(q.q) }, { email: ci(q.q) }, { phone: ci(q.q) }] } : {}),
@@ -105,7 +107,7 @@ export async function customerRoutes(app: FastifyInstance) {
         : [],
       prisma.gallery.findMany({ where: { organizationId: ctx.orgId, customerId: id }, include: { _count: { select: { assets: true } } } }),
     ]);
-    return { data: { customer, bookings, leads, invoices, payments, galleries } };
+    return { data: { customer, bookings, leads, invoices, payments, galleries: await (await storageFor(ctx.orgId)).withCovers(galleries) } };
   });
 
   app.patch("/customers/:id", { preHandler: guard("customers.update") }, async (req) => {

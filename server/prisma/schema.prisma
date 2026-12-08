@@ -49,36 +49,47 @@ model Session {
 // ─── Tenancy ─────────────────────────────────────────────────────────────────
 
 model Organization {
-  id           String   @id @default(cuid())
-  name         String
-  slug         String   @unique
-  businessType String
-  email        String?
-  phone        String?
-  country      String   @default("India")
-  currency     String   @default("INR")
-  timezone     String   @default("Asia/Kolkata")
-  plan         String   @default("TRIAL")
-  brandColor   String   @default("#6d28d9")
+  id             String          @id @default(cuid())
+  name           String
+  slug           String          @unique
+  businessType   String
+  email          String?
+  phone          String?
+  country        String          @default("India")
+  currency       String          @default("INR")
+  timezone       String          @default("Asia/Kolkata")
+  plan           String          @default("TRIAL")
+  brandColor     String          @default("#6d28d9")
   // Comma-separated onboarding steps already completed.
-  onboarding   String   @default("")
-  createdAt    DateTime @default(now())
-
-  branches     Branch[]
-  memberships  Membership[]
-  customers    Customer[]
-  leads        Lead[]
-  services     Service[]
-  packages     Package[]
-  bookings     Booking[]
-  invoices     Invoice[]
-  payments     Payment[]
-  expenses     Expense[]
-  tasks        Task[]
-  galleries    Gallery[]
-  resources    Resource[]
-  quotations   Quotation[]
-  auditLogs    AuditLog[]
+  onboarding     String          @default("")
+  // Printed on quotations, invoices and receipts.
+  address        String?
+  gstin          String?
+  bankDetails    String?
+  // Quotation defaults: theme key, heading line and terms (JSON, see shared/documents.ts).
+  quoteTheme     String          @default("sage")
+  quoteHeading   String?
+  quoteTerms     String?
+  // Which client messages are sent, per event and channel (JSON).
+  notifySettings String          @default("{}")
+  createdAt      DateTime        @default(now())
+  outbox         OutboxMessage[]
+  integrations   IntegrationSetting[]
+  branches       Branch[]
+  memberships    Membership[]
+  customers      Customer[]
+  leads          Lead[]
+  services       Service[]
+  packages       Package[]
+  bookings       Booking[]
+  invoices       Invoice[]
+  payments       Payment[]
+  expenses       Expense[]
+  tasks          Task[]
+  galleries      Gallery[]
+  resources      Resource[]
+  quotations     Quotation[]
+  auditLogs      AuditLog[]
 }
 
 model Branch {
@@ -120,11 +131,11 @@ model Membership {
   status         String       @default("ACTIVE")
   createdAt      DateTime     @default(now())
 
-  branches        BranchMembership[]
-  assignedLeads   Lead[]
-  assignments     BookingAssignment[]
-  tasks           Task[]
-  leadActivities  LeadActivity[]
+  branches       BranchMembership[]
+  assignedLeads  Lead[]
+  assignments    BookingAssignment[]
+  tasks          Task[]
+  leadActivities LeadActivity[]
 
   @@unique([organizationId, userId])
   @@index([userId])
@@ -156,6 +167,7 @@ model Customer {
   source         String?
   tags           String       @default("")
   notes          String?
+  archivedAt     DateTime?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 
@@ -196,10 +208,12 @@ model Lead {
   notes          String?
   bookingId      String?      @unique
   booking        Booking?     @relation(fields: [bookingId], references: [id])
+  archivedAt     DateTime?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 
   activities LeadActivity[]
+  quotations Quotation[]
 
   @@index([organizationId, status])
   @@index([organizationId, branchId])
@@ -287,6 +301,7 @@ model Booking {
   taxAmount        Int          @default(0)
   deliveryDeadline DateTime?
   notes            String?
+  archivedAt       DateTime?
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
 
@@ -382,16 +397,37 @@ model Quotation {
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   number         String
-  customerId     String
-  customer       Customer     @relation(fields: [customerId], references: [id])
+  customerId     String?
+  customer       Customer?    @relation(fields: [customerId], references: [id])
+  leadId         String?
+  lead           Lead?        @relation(fields: [leadId], references: [id], onDelete: SetNull)
   bookingId      String?
   booking        Booking?     @relation(fields: [bookingId], references: [id])
+  branchId       String?
   status         String       @default("DRAFT")
+  // Who the quote is addressed to (a lead may not be a customer yet).
+  clientName     String       @default("")
+  clientPhone    String?
+  clientEmail    String?
+  title          String       @default("Quote")
+  heading        String?
+  theme          String       @default("sage")
+  // JSON: [{ title, dateLabel, items: string[], amount }] — one block per event.
+  sections       String       @default("[]")
+  // JSON: [{ title, points: string[] }]; null = use the organization default.
+  terms          String?
+  showTerms      Boolean      @default(true)
+  notes          String?
+  discount       Int          @default(0)
   total          Int
+  issueDate      DateTime     @default(now())
   validUntil     DateTime
+  sentAt         DateTime?
+  archivedAt     DateTime?
   createdAt      DateTime     @default(now())
 
   @@unique([organizationId, number])
+  @@index([organizationId, status])
 }
 
 model Invoice {
@@ -406,6 +442,9 @@ model Invoice {
   issueDate      DateTime
   dueDate        DateTime
   status         String        @default("ISSUED")
+  // BOOKING = raised automatically on confirmation; ADDITIONAL = raised by hand.
+  kind           String        @default("BOOKING")
+  notes          String?
   subtotal       Int
   tax            Int
   total          Int
@@ -441,6 +480,7 @@ model Payment {
   method         String
   kind           String       @default("PARTIAL")
   reference      String?
+  receiptNumber  String?
   status         String       @default("SUCCEEDED")
   // Client-supplied key so retried requests never record a payment twice.
   idempotencyKey String?
@@ -458,6 +498,7 @@ model Expense {
   branch         Branch?      @relation(fields: [branchId], references: [id])
   category       String
   description    String
+  vendor         String?
   amount         Int
   date           DateTime
 
@@ -515,6 +556,9 @@ model MediaAsset {
   gallery        Gallery  @relation(fields: [galleryId], references: [id], onDelete: Cascade)
   fileName       String
   storageKey     String
+  // Object-storage key of the resized preview; null for placeholder assets.
+  previewKey     String?
+  contentType    String?
   previewUrl     String
   width          Int
   height         Int
@@ -538,4 +582,62 @@ model AuditLog {
   createdAt      DateTime     @default(now())
 
   @@index([organizationId, createdAt])
+}
+
+// ─── Messaging & background jobs ─────────────────────────────────────────────
+
+// Outbox: every client message is written here in the same transaction as the
+// change that caused it, then delivered by the "outbox.deliver" job.
+model OutboxMessage {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  channel        String // EMAIL | WHATSAPP
+  event          String // e.g. booking.confirmed
+  toAddress      String
+  toName         String?
+  subject        String?
+  body           String
+  // JSON: WhatsApp template parameters, email attachment, etc.
+  payload        String?
+  status         String       @default("PENDING") // PENDING | SENT | FAILED | SKIPPED
+  attempts       Int          @default(0)
+  lastError      String?
+  entity         String?
+  entityId       String?
+  scheduledAt    DateTime     @default(now())
+  sentAt         DateTime?
+  createdAt      DateTime     @default(now())
+
+  @@index([status, scheduledAt])
+  @@index([organizationId, createdAt])
+  @@index([entityId, event])
+}
+
+// One row per run of a scheduled job; also used to stop overlapping runs.
+model JobRun {
+  id         String    @id @default(cuid())
+  name       String
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  ok         Boolean?
+  result     String?
+
+  @@index([name, startedAt])
+}
+
+// Storage, email and WhatsApp credentials entered in Settings → Integrations.
+// `data` is the whole configuration as AES-256-GCM encrypted JSON; it is only
+// ever decrypted on the server and never returned to the browser.
+model IntegrationSetting {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  kind           String // storage | email | whatsapp
+  data           String
+  updatedByName  String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([organizationId, kind])
 }

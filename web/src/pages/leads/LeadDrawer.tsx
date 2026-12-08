@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import {
   IconBrandWhatsapp,
   IconCalendarEvent,
+  IconDotsVertical,
+  IconFileText,
   IconMail,
   IconMapPin,
   IconMessage,
@@ -23,9 +25,11 @@ import { useCan } from "@/lib/session";
 import { useMembers } from "@/lib/queries";
 import { ago, date, dateTime, money } from "@/lib/format";
 import type { Customer, Lead } from "@/lib/types";
+import { RecordMenu } from "@/components/RecordMenu";
 import { Avatar, BookingStatusBadge, Button, Drawer, Input, KeyValue, LeadStatusBadge, Select, SkeletonRows, Textarea } from "@/components/ui";
 
 interface LeadDetail extends Lead {
+  archivedAt?: string | null;
   customer: { id: string; name: string } | null;
   booking: { id: string; number: string; status: string } | null;
   activities: { id: string; type: string; body: string; createdAt: string; membership: { user: { name: string } } | null }[];
@@ -40,6 +44,7 @@ const ACTIVITY_ICON: Record<string, JSX.Element> = {
 export function LeadDrawer({ id, onClose, onConvert, onLost }: { id: string | null; onClose: () => void; onConvert: (l: Lead) => void; onLost: (l: Lead) => void }) {
   const can = useCan();
   const members = useMembers();
+  const navigate = useNavigate();
   const q = useQuery({ queryKey: ["lead", id], queryFn: () => api.get<{ data: LeadDetail }>(`/leads/${id}`).then((r) => r.data), enabled: !!id });
   const lead = q.data;
   const [type, setType] = useState("CALL");
@@ -81,7 +86,21 @@ export function LeadDrawer({ id, onClose, onConvert, onLost }: { id: string | nu
             {lead.phone && <a href={`tel:${lead.phone}`}><Button size="sm" icon={<IconPhone size={15} />}>Call</Button></a>}
             {digits && <a href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer"><Button size="sm" icon={<IconBrandWhatsapp size={15} />}>WhatsApp</Button></a>}
             {lead.email && <a href={`mailto:${lead.email}`}><Button size="sm" icon={<IconMail size={15} />}>Email</Button></a>}
+            {can("quotations.manage") && <Button size="sm" icon={<IconFileText size={15} />} onClick={() => navigate(`/quotations/new?leadId=${lead.id}`)}>Quotation</Button>}
+            <span className="ml-auto">
+              <RecordMenu
+                kind="lead"
+                id={lead.id}
+                name={lead.name}
+                archived={!!lead.archivedAt}
+                canArchive={can("leads.update")}
+                canDelete={can("leads.delete") && !lead.booking}
+                onGone={onClose}
+                trigger={<Button size="sm" variant="ghost" aria-label="Archive or delete" icon={<IconDotsVertical size={16} />} />}
+              />
+            </span>
           </div>
+          {lead.archivedAt && <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">This enquiry is archived. Restore it from the ⋮ menu to work on it again.</p>}
 
           {lead.booking && (
             <Link to={`/bookings/${lead.booking.id}`} className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm">
