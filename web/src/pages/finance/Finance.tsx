@@ -8,7 +8,7 @@ import { useCan } from "@/lib/session";
 import { date, money, moneyCompact } from "@/lib/format";
 import type { Invoice, Payment } from "@/lib/types";
 import { BarList, Donut } from "@/components/charts";
-import { Badge, Button, Card, EmptyState, LoadMoreFooter, LogoTile, Menu, MenuItem, MenuSeparator, MobileCard, PageHeader, ResponsiveTable, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, LogoTile, Menu, MenuItem, MenuSeparator, MobileCard, PageHeader, Pagination, ResponsiveTable, usePagination, SearchInput, Segmented, SkeletonRows, Stat, StatusBadge, Tabs } from "@/components/ui";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { RecordPaymentModal, type PayableInvoice } from "./RecordPaymentModal";
 import { ExpenseModal, RaiseInvoiceModal, runDownload, type Expense } from "./FinanceModals";
@@ -145,6 +145,9 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
             tableClassName="w-full text-[13px]"
             scrollClassName="overflow-x-auto scrollbar-thin"
             minWidth="xl:min-w-[820px]"
+            noun="invoices"
+            resetKey={`${branchId}|${status}|${q}`}
+            server={{ total: list.data?.pages[0]?.total, hasNext: list.hasNextPage, loading: list.isFetchingNextPage, onLoadMore: () => list.fetchNextPage() }}
             columns={[
               {
                 key: "invoice",
@@ -201,9 +204,6 @@ function InvoicesTab({ branchId }: { branchId: string | null }) {
             }}
           />
         )}
-        {!!rows.length && (
-          <LoadMoreFooter className="flex items-center justify-between border-t border-ink-100 px-6 py-3 text-[12.5px] text-ink-500 max-md:px-4" shown={rows.length} noun="invoices" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
-        )}
       </div>
       <RecordPaymentModal invoice={pay} onClose={() => setPay(null)} />
       <ConfirmModal open={!!voiding} onClose={() => setVoiding(null)} onConfirm={() => voidInvoice.mutate(undefined)} loading={voidInvoice.isPending} danger title={`Void ${voiding?.number ?? "invoice"}?`} confirmLabel="Void invoice">
@@ -222,11 +222,12 @@ function PaymentsTab({ branchId }: { branchId: string | null }) {
     getNextPageParam: (l) => l.pagination.nextCursor ?? undefined,
   });
   const rows = list.data?.pages.flatMap((p) => p.data) ?? [];
+  const paging = usePagination(rows, { resetKey: branchId, server: { total: list.data?.pages[0]?.total, hasNext: list.hasNextPage, loading: list.isFetchingNextPage, onLoadMore: () => list.fetchNextPage() } });
   return (
     <div className="card overflow-hidden">
-      {list.isLoading ? <SkeletonRows rows={8} /> : !rows.length ? <EmptyState title="No payments yet" /> : (
+      {list.isLoading || (paging.waiting && !paging.pageRows.length) ? <SkeletonRows rows={8} /> : !rows.length ? <EmptyState title="No payments yet" /> : (
         <ul className="divide-y divide-ink-100">
-          {rows.map((p) => (
+          {paging.pageRows.map((p) => (
             <li key={p.id} className="flex items-center gap-4 px-5 py-3 max-md:gap-3 max-md:px-4">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-emerald-600"><IconCash size={17} /></span>
               <div className="min-w-0 flex-1">
@@ -239,7 +240,7 @@ function PaymentsTab({ branchId }: { branchId: string | null }) {
           ))}
         </ul>
       )}
-      {list.hasNextPage && <div className="border-t border-ink-100 p-3 text-center"><Button variant="ghost" loading={list.isFetchingNextPage} onClick={() => list.fetchNextPage()}>Load more</Button></div>}
+      {!!rows.length && <Pagination state={paging} noun="payments" />}
     </div>
   );
 }
@@ -260,6 +261,8 @@ function ExpensesTab({ branchId, onEdit }: { branchId: string | null; onEdit: (e
           tableClassName="w-full text-[13px]"
           scrollClassName="overflow-x-auto scrollbar-thin"
           onRowClick={manage ? onEdit : undefined}
+          noun="expenses"
+          resetKey={branchId}
           columns={[
             { key: "date", header: "Date", cellClassName: "whitespace-nowrap text-ink-600", cell: (e) => date(e.date) },
             { key: "what", header: "Expense", cell: (e) => (<><p className="font-medium text-ink-900">{e.description}</p><p className="mt-0.5 text-[11.5px] text-ink-400">{e.category}{e.vendor && ` · ${e.vendor}`}</p></>) },

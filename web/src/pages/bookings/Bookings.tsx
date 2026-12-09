@@ -7,7 +7,7 @@ import { useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan } from "@/lib/session";
 import { date, money, relativeDay } from "@/lib/format";
 import type { BookingListItem } from "@/lib/types";
-import { AvatarStack, Badge, BookingStatusBadge, Button, EmptyState, ErrorState, LoadMoreFooter, MobileCard, PageHeader, Progress, PullToRefresh, ResponsiveTable, SearchInput, Segmented, SkeletonRows } from "@/components/ui";
+import { AvatarStack, Badge, BookingStatusBadge, Button, EmptyState, ErrorState, MobileCard, PageHeader, Progress, PullToRefresh, ResponsiveTable, SearchInput, Segmented, SkeletonRows } from "@/components/ui";
 
 // Lifecycle groups keep the filter bar short while statuses stay granular.
 const GROUPS = {
@@ -74,6 +74,9 @@ export default function Bookings() {
             onRowClick={(b) => navigate(`/bookings/${b.id}`)}
             rowClassName="group cursor-pointer hover:bg-ink-50"
             minWidth="xl:min-w-[900px]"
+            noun="bookings"
+            resetKey={`${branchId}|${q}|${statuses}|${archived}`}
+            server={{ total: list.data?.pages[0]?.total, hasNext: list.hasNextPage, loading: list.isFetchingNextPage, onLoadMore: () => list.fetchNextPage() }}
             columns={[
               {
                 key: "booking",
@@ -159,9 +162,6 @@ export default function Bookings() {
               );
             }}
           />
-        )}
-        {!!rows.length && (
-          <LoadMoreFooter shown={rows.length} total={list.data?.pages[0]?.total} noun="bookings" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
         )}
       </div>
     </PullToRefresh>

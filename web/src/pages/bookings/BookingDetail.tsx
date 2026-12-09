@@ -103,10 +103,20 @@ export default function BookingDetail() {
       {/* Header */}
       <div className="card mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold">{b.title}</h1>
+          <div className="flex min-w-0 flex-1 items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h1 className="text-2xl font-bold max-md:text-[22px] max-md:leading-tight">{b.title}</h1>
               <BookingStatusBadge status={b.status} />
+            </div>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
+              <span>{b.number}</span>
+              <span className="flex items-center gap-1"><IconBuildingStore size={14} />{b.branch.name}</span>
+              <span>{b.eventType}</span>
+              {b.packageSnapshot && <span>{b.packageSnapshot.name} package</span>}
+            </p>
+          </div>
+          <div className="shrink-0">
               <RecordMenu
                 kind="booking"
                 id={b.id}
@@ -117,13 +127,7 @@ export default function BookingDetail() {
                 onGone={(how) => how === "deleted" && navigate("/bookings", { replace: true })}
                 trigger={<Button size="sm" variant="ghost" aria-label="Archive or delete" icon={<IconDotsVertical size={16} />} />}
               />
-            </div>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
-              <span>{b.number}</span>
-              <span className="flex items-center gap-1"><IconBuildingStore size={14} />{b.branch.name}</span>
-              <span>{b.eventType}</span>
-              {b.packageSnapshot && <span>{b.packageSnapshot.name} package</span>}
-            </p>
+          </div>
           </div>
           {!!b.allowedTransitions.length && (
             <StickyActionBar>

@@ -8,7 +8,7 @@ import { useAction } from "@/lib/hooks";
 import { useOrg } from "@/lib/session";
 import { ago, dateTime } from "@/lib/format";
 import { QUOTE_THEME_LIST, THEME_GROUPS } from "@/documents/themes";
-import { Badge, Button, Card, EmptyState, Field, Input, Segmented, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, Field, Input, Pagination, Segmented, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea, usePagination } from "@/components/ui";
 
 // ─── Documents ───────────────────────────────────────────────────────────────
 
@@ -65,7 +65,7 @@ export function DocumentsCard() {
           <Textarea rows={12} value={f.terms} onChange={(e) => setF({ ...f, terms: e.target.value })} className="font-mono text-[12.5px] leading-relaxed" />
         </Field>
       </div>
-      <StickyActionBar className="mt-5">
+      <StickyActionBar pin={false} className="mt-5">
         <Button variant="ghost" onClick={() => setF({ ...f, terms: termsToText([...DEFAULT_QUOTE_TERMS]) })}>Reset terms to standard</Button>
         <Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save documents</Button>
       </StickyActionBar>
@@ -137,7 +137,7 @@ export function NotificationsCard() {
               </tbody>
             </table>
           </div>
-          <StickyActionBar className="mt-4"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save notifications</Button></StickyActionBar>
+          <StickyActionBar pin={false} className="mt-4"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save notifications</Button></StickyActionBar>
         </>
       )}
     </Card>
@@ -197,6 +197,7 @@ export function MessageLogCard() {
   const [status, setStatus] = useState("");
   const q = useQuery({ queryKey: ["outbox", status], queryFn: () => api.get<{ data: OutboxRow[] }>("/outbox", { status: status || undefined }).then((r) => r.data) });
   const retry = useAction((id: string) => api.post(`/outbox/${id}/retry`), { success: "Queued to send again", invalidate: [["outbox"]] });
+  const paging = usePagination(q.data ?? [], { pageSize: 10, remember: false, resetKey: status });
   return (
     <Card
       title="Message log"
@@ -204,10 +205,11 @@ export function MessageLogCard() {
       action={<Button size="sm" variant="ghost" aria-label="Refresh" icon={<IconRefresh size={15} />} loading={q.isFetching} onClick={() => q.refetch()} />}
       bodyClassName="p-0"
     >
-      <div className="border-b border-ink-100 p-3"><Segmented value={status} onChange={setStatus} options={[{ value: "", label: "All" }, { value: "SENT", label: "Sent" }, { value: "PENDING", label: "Waiting" }, { value: "FAILED", label: "Failed" }, { value: "SKIPPED", label: "Skipped" }]} /></div>
+      <div className="overflow-x-auto border-b border-ink-100 p-3 no-scrollbar"><Segmented value={status} onChange={setStatus} options={[{ value: "", label: "All" }, { value: "SENT", label: "Sent" }, { value: "PENDING", label: "Waiting" }, { value: "FAILED", label: "Failed" }, { value: "SKIPPED", label: "Skipped" }]} /></div>
       {q.isLoading ? <SkeletonRows rows={5} /> : !q.data?.length ? <EmptyState title="No messages yet" description="They appear here when a quotation is sent, a booking is confirmed or a payment is recorded." className="!py-8" /> : (
-        <ul className="max-h-[420px] divide-y divide-ink-100 overflow-y-auto scrollbar-thin max-md:max-h-none">
-          {q.data.map((m) => (
+        <>
+        <ul className="divide-y divide-ink-100">
+          {paging.pageRows.map((m) => (
             <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 max-md:px-4">
               <span className="text-ink-400">{m.channel === "WHATSAPP" ? <IconBrandWhatsapp size={17} /> : <IconMail size={17} />}</span>
               <div className="min-w-0 flex-1 basis-52">
@@ -219,6 +221,8 @@ export function MessageLogCard() {
             </li>
           ))}
         </ul>
+        <Pagination state={paging} noun="messages" sizes={false} />
+        </>
       )}
     </Card>
   );

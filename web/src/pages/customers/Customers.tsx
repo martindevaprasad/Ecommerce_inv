@@ -11,7 +11,7 @@ import { useAction, useBranch, useDebounced, useParam } from "@/lib/hooks";
 import { useCan, useOrg } from "@/lib/session";
 import { date, money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
-import { Avatar, Badge, Button, EmptyState, ErrorState, Field, Input, LoadMoreFooter, MobileCard, Modal, PageHeader, PullToRefresh, ResponsiveTable, SearchInput, Segmented, Select, SkeletonRows, Textarea } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, ErrorState, Field, Input, MobileCard, Modal, PageHeader, PullToRefresh, ResponsiveTable, SearchInput, Segmented, Select, SkeletonRows, Textarea } from "@/components/ui";
 
 export default function Customers() {
   const branchId = useBranch();
@@ -57,6 +57,9 @@ export default function Customers() {
             rows={rows}
             rowKey={(c) => c.id}
             onRowClick={(c) => navigate(`/customers/${c.id}`)}
+            noun="customers"
+            resetKey={`${branchId}|${q}|${type}|${archived}`}
+            server={{ total, hasNext: list.hasNextPage, loading: list.isFetchingNextPage, onLoadMore: () => list.fetchNextPage() }}
             rowClassName="cursor-pointer hover:bg-ink-50"
             minWidth="xl:min-w-[820px]"
             columns={[
@@ -114,9 +117,6 @@ export default function Customers() {
               </MobileCard>
             )}
           />
-        )}
-        {!!rows.length && (
-          <LoadMoreFooter shown={rows.length} total={total} noun="customers" hasNext={list.hasNextPage} loading={list.isFetchingNextPage} onLoadMore={() => list.fetchNextPage()} />
         )}
       </div>
       <NewCustomerModal open={isNew === "1"} onClose={() => setNew(null)} />

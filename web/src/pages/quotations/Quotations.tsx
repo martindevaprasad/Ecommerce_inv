@@ -89,6 +89,7 @@ export default function Quotations() {
           <ResponsiveTable
             rows={rows}
             rowKey={(r) => r.id}
+            noun="quotations"
             onRowClick={(r) => nav(`/quotations/${r.id}`)}
             tableClassName="w-full text-[13px]"
             columns={[

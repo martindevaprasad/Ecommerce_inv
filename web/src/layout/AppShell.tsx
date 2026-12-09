@@ -21,7 +21,7 @@ import { useCan, useMe, useOrg } from "@/lib/session";
 import { useUiStyle, useWorkspace } from "@/lib/store";
 import { useDevice } from "@/lib/device";
 import { Avatar, Breadcrumbs, Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui";
-import { NAV } from "./nav";
+import { NAV, railLabel } from "./nav";
 import { CommandPalette } from "./CommandPalette";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, ThemeToggle, useCrumbs, useGoBack, useLogout, useNavCounts, useRouteMeta, useScrolled } from "./chrome";
 import { BottomTabBar, MobileFab, MobileTopBar } from "./MobileChrome";
@@ -165,7 +165,7 @@ function Sidebar({ collapsed, rail, onToggle, onSearch, solid }: { collapsed: bo
               {g.group && !collapsed && <p className="mb-1.5 px-3 text-[12px] font-medium text-ink-400">{g.group}</p>}
               {g.group && collapsed && <div className="mx-auto mb-2 h-px w-6 bg-ink-200" />}
               <ul className="space-y-0.5">
-                {items.map(({ to, label, icon: Icon }) => (
+                {items.map(({ to, label, short, icon: Icon }) => (
                   <li key={to}>
                     <NavLink
                       to={to}
@@ -184,7 +184,7 @@ function Sidebar({ collapsed, rail, onToggle, onSearch, solid }: { collapsed: bo
                       {({ isActive }) => (
                         <>
                           <Icon size={rail ? 20 : 18} stroke={isActive ? 2 : 1.7} className={isActive ? "text-ink-900" : "text-ink-400 group-hover:text-ink-700"} />
-                          {rail ? <span className="w-full truncate text-center">{label.split(" ")[0]}</span> : !collapsed && <span className="flex-1">{label}</span>}
+                          {rail ? <span className="w-full truncate text-center">{railLabel({ label, short })}</span> : !collapsed && <span className="flex-1">{label}</span>}
                           {!!counts[to] &&
                             (collapsed ? (
                               <span className={clsx("absolute h-2 w-2 rounded-full bg-ink-900", rail ? "right-4 top-2.5" : "right-2 top-2")} />

@@ -13,7 +13,7 @@ import { useCan, useOrg } from "@/lib/session";
 import { toast } from "@/lib/store";
 import { relativeDay } from "@/lib/format";
 import type { Task } from "@/lib/types";
-import { Avatar, Badge, Button, EmptyState, Field, Input, Modal, PageHeader, PullToRefresh, Segmented, Select, SkeletonRows } from "@/components/ui";
+import { Avatar, Badge, Button, EmptyState, Field, Input, Modal, PageHeader, Pagination, PullToRefresh, Segmented, Select, SkeletonRows, usePagination } from "@/components/ui";
 
 const BUCKETS = ["Overdue", "Today", "This week", "Later", "No date"] as const;
 function bucket(t: Task) {
@@ -44,6 +44,14 @@ export default function Tasks() {
     q.data?.forEach((t) => (g[bucket(t)] ??= []).push(t));
     return g;
   }, [q.data]);
+  // Page through the tasks in bucket order, then regroup the visible page.
+  const ordered = useMemo(() => BUCKETS.flatMap((b) => grouped[b] ?? []), [grouped]);
+  const paging = usePagination(ordered, { resetKey: `${scope}|${show}|${branchId}` });
+  const pageGrouped = useMemo(() => {
+    const g: Record<string, Task[]> = {};
+    paging.pageRows.forEach((t) => (g[bucket(t)] ??= []).push(t));
+    return g;
+  }, [paging.pageRows]);
 
   const [removing, setRemoving] = useState<Task | null>(null);
   const remove = useAction(() => api.delete(`/tasks/${removing!.id}`), { success: "Task deleted", invalidate: [["tasks"], ["booking"], ["dash"]], onSuccess: () => setRemoving(null) });
@@ -84,13 +92,13 @@ export default function Tasks() {
         <div className="card"><EmptyState icon={<IconChecklist />} title={show === "open" ? "Inbox zero 🎉" : "Nothing completed yet"} /></div>
       ) : (
         <div className="space-y-5">
-          {BUCKETS.filter((b) => grouped[b]?.length).map((b) => (
+          {BUCKETS.filter((b) => pageGrouped[b]?.length).map((b) => (
             <section key={b}>
               <h3 className={clsx("mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider", b === "Overdue" ? "text-rose-600" : "text-ink-500")}>
                 {b} <span className="rounded-full bg-ink-100 px-1.5 text-ink-500">{grouped[b].length}</span>
               </h3>
               <ul className="card divide-y divide-ink-100">
-                {grouped[b].map((t) => (
+                {pageGrouped[b].map((t) => (
                   <li key={t.id} className="flex items-center gap-3 px-4 py-3 max-md:min-h-[60px]">
                     <button
                       onClick={() => toggle(t)}
@@ -116,6 +124,7 @@ export default function Tasks() {
               </ul>
             </section>
           ))}
+          {paging.pageCount > 1 && <div className="card overflow-hidden"><Pagination state={paging} noun="tasks" className="!border-t-0" /></div>}
         </div>
       )}
       <NewTaskModal open={creating} onClose={() => setCreating(false)} />

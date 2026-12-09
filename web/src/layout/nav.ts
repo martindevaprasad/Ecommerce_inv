@@ -19,18 +19,23 @@ import type { Permission } from "@shared/permissions";
 export interface NavItem {
   to: string;
   label: string;
+  /** One short word for the tablet navigation rail, where labels sit under the icon. */
+  short?: string;
   icon: Icon;
   perm: Permission;
 }
 
+/** Label for the narrow navigation rail: the short form, else the first word. */
+export const railLabel = (i: { label: string; short?: string }) => i.short ?? i.label.split(" ")[0];
+
 export const NAV: { group: string; items: NavItem[] }[] = [
-  { group: "", items: [{ to: "/dashboard", label: "Dashboard", icon: IconLayoutDashboard, perm: "dashboard.view" }] },
+  { group: "", items: [{ to: "/dashboard", label: "Dashboard", short: "Home", icon: IconLayoutDashboard, perm: "dashboard.view" }] },
   {
     group: "Sales",
     items: [
       { to: "/leads", label: "Leads", icon: IconTargetArrow, perm: "leads.read" },
-      { to: "/quotations", label: "Quotations", icon: IconFileText, perm: "quotations.read" },
-      { to: "/customers", label: "Customers", icon: IconUsers, perm: "customers.read" },
+      { to: "/quotations", label: "Quotations", short: "Quotes", icon: IconFileText, perm: "quotations.read" },
+      { to: "/customers", label: "Customers", short: "Clients", icon: IconUsers, perm: "customers.read" },
     ],
   },
   {

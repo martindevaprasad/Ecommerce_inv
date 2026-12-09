@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { useAction } from "@/lib/hooks";
 import { useCan, useOrg } from "@/lib/session";
 import { dateTime } from "@/lib/format";
-import { Badge, Button, Card, Field, Input, PageHeader, SkeletonRows, StickyActionBar } from "@/components/ui";
+import { Badge, Button, Card, Field, Input, PageHeader, Pagination, SkeletonRows, StickyActionBar, usePagination } from "@/components/ui";
 import { InterfaceStylePicker } from "@/layout/InterfaceStyle";
 import { DocumentsCard, JobsCard, MessageLogCard, NotificationsCard } from "./settings/SettingsPanels";
 import { IntegrationsCard } from "./settings/IntegrationsCard";
@@ -19,6 +19,7 @@ export default function Settings() {
   const [f, setF] = useState({ name: org.name, businessType: org.businessType, email: org.email ?? "", phone: org.phone ?? "", brandColor: org.brandColor });
   const save = useAction(() => api.patch("/organizations/current", f), { success: "Settings saved", invalidate: [["org"], ["me"]] });
   const audit = useQuery({ queryKey: ["audit"], queryFn: () => api.get<{ data: { id: string; actorName: string; action: string; entity: string; createdAt: string }[] }>("/audit").then((r) => r.data) });
+  const auditPages = usePagination(audit.data ?? [], { pageSize: 10, remember: false });
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -40,7 +41,7 @@ export default function Settings() {
               </div>
             </Field>
           </div>
-          <StickyActionBar className="mt-5"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></StickyActionBar>
+          <StickyActionBar pin={false} className="mt-5"><Button variant="primary" loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></StickyActionBar>
         </Card>
 
         {admin && <DocumentsCard />}
@@ -56,8 +57,9 @@ export default function Settings() {
 
         <Card title="Audit log" description="Security-relevant actions in this organization" bodyClassName="p-0">
           {audit.isLoading ? <SkeletonRows rows={6} /> : (
-            <ul className="max-h-[420px] divide-y divide-ink-100 overflow-y-auto scrollbar-thin max-md:max-h-none">
-              {audit.data?.map((a) => (
+            <>
+            <ul className="divide-y divide-ink-100">
+              {auditPages.pageRows.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 px-5 py-2.5 text-sm max-md:flex-wrap max-md:gap-x-2 max-md:gap-y-0.5 max-md:px-4">
                   <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs text-ink-700">{a.action}</code>
                   <span className="min-w-0 flex-1 truncate text-ink-600">{a.actorName}</span>
@@ -65,6 +67,8 @@ export default function Settings() {
                 </li>
               ))}
             </ul>
+            <Pagination state={auditPages} noun="entries" sizes={false} />
+            </>
           )}
         </Card>
       </div>

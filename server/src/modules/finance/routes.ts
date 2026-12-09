@@ -90,14 +90,17 @@ export async function financeRoutes(app: FastifyInstance) {
       ...(q.status ? { status: { in: q.status.split(",") } } : {}),
       ...(q.q ? { OR: [{ number: ci(q.q) }, { customer: { name: ci(q.q) } }] } : {}),
     };
-    const rows = await prisma.invoice.findMany({
-      where,
-      include: { customer: { select: { id: true, name: true } }, booking: { select: { id: true, number: true, title: true, branch: { select: { code: true } } } } },
-      orderBy: [{ issueDate: "desc" }, { id: "desc" }],
-      take: limit + 1,
-      ...(q.cursor ? { cursor: { id: q.cursor }, skip: 1 } : {}),
-    });
-    return paginate(rows, limit);
+    const [rows, total] = await Promise.all([
+      prisma.invoice.findMany({
+        where,
+        include: { customer: { select: { id: true, name: true } }, booking: { select: { id: true, number: true, title: true, branch: { select: { code: true } } } } },
+        orderBy: [{ issueDate: "desc" }, { id: "desc" }],
+        take: limit + 1,
+        ...(q.cursor ? { cursor: { id: q.cursor }, skip: 1 } : {}),
+      }),
+      prisma.invoice.count({ where }),
+    ]);
+    return { ...paginate(rows, limit), total };
   });
 
   app.get("/invoices/:id", { preHandler: guard("finance.read") }, async (req) => {
@@ -191,14 +194,18 @@ export async function financeRoutes(app: FastifyInstance) {
     const ctx = ctxOf(req);
     const q = req.query as { branchId?: string; cursor?: string; limit?: string };
     const limit = parseLimit(q.limit, 30);
-    const rows = await prisma.payment.findMany({
-      where: { organizationId: ctx.orgId, booking: branchWhere(ctx, q.branchId) },
-      include: { customer: { select: { id: true, name: true } }, booking: { select: { id: true, number: true } }, invoice: { select: { number: true } } },
-      orderBy: [{ paidAt: "desc" }, { id: "desc" }],
-      take: limit + 1,
-      ...(q.cursor ? { cursor: { id: q.cursor }, skip: 1 } : {}),
-    });
-    return paginate(rows, limit);
+    const where: Prisma.PaymentWhereInput = { organizationId: ctx.orgId, booking: branchWhere(ctx, q.branchId) };
+    const [rows, total] = await Promise.all([
+      prisma.payment.findMany({
+        where,
+        include: { customer: { select: { id: true, name: true } }, booking: { select: { id: true, number: true } }, invoice: { select: { number: true } } },
+        orderBy: [{ paidAt: "desc" }, { id: "desc" }],
+        take: limit + 1,
+        ...(q.cursor ? { cursor: { id: q.cursor }, skip: 1 } : {}),
+      }),
+      prisma.payment.count({ where }),
+    ]);
+    return { ...paginate(rows, limit), total };
   });
 
   /**

@@ -5,4 +5,5 @@ export * from "./display";
 export * from "./overlay";
 export * from "./list";
 export * from "./responsive";
+export * from "./pagination";
 export { AreaChart, BarList, ColumnBars, Donut, Funnel, PillBars, Sparkline } from "../charts";

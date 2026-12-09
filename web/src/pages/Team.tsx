@@ -51,6 +51,7 @@ export default function Team() {
               <ResponsiveTable
                 rows={members.data ?? []}
                 rowKey={(m) => m.id}
+                noun="people"
                 onRowClick={can("users.manage") ? setEditing : undefined}
                 rowClassName={can("users.manage") ? "cursor-pointer hover:bg-ink-50/70" : ""}
                 minWidth="xl:min-w-[720px]"

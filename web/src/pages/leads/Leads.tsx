@@ -234,6 +234,7 @@ function LeadTable({ leads, loading, onOpen }: { leads?: Lead[]; loading: boolea
       <ResponsiveTable
         rows={leads}
         rowKey={(l) => l.id}
+        noun="enquiries"
         onRowClick={(l) => onOpen(l.id)}
         rowClassName="cursor-pointer hover:bg-ink-50/70"
         minWidth="xl:min-w-[860px]"

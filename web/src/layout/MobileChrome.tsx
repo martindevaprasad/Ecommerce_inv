@@ -56,7 +56,7 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
     >
       <div className="relative flex classic:h-14 items-center classic:gap-2 classic:px-3 teams:h-12 teams:gap-1 teams:px-2">
         {back ? (
-          <button onClick={() => goBack(back)} className="tap-target -ml-1 flex h-10 max-w-[38%] items-center gap-0.5 pl-1 pr-2 classic:rounded-full classic:text-[16px] classic:text-brand-600 classic:active:opacity-60 teams:rounded-md teams:text-[15px] teams:font-semibold teams:text-brand-700 teams:active:bg-ink-200" aria-label={`Back to ${backLabel}`}>
+          <button onClick={() => goBack(back)} className="tap-target -ml-1 flex h-10 max-w-[34%] shrink-0 items-center gap-0.5 pl-1 pr-2 classic:rounded-full classic:text-[16px] classic:text-brand-600 classic:active:opacity-60 teams:rounded-md teams:text-[15px] teams:font-semibold teams:text-brand-700 teams:active:bg-ink-200" aria-label={`Back to ${backLabel}`}>
             <IconChevronLeft size={26} stroke={2} className="shrink-0 teams:h-[22px] teams:w-[22px]" />
             <span className="truncate">{backLabel}</span>
           </button>
@@ -66,13 +66,16 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
         <div
           aria-hidden={!showTitle}
           className={clsx(
-            "pointer-events-none absolute left-1/2 max-w-[44%] -translate-x-1/2 truncate text-center font-sans text-[16px] font-semibold tracking-normal text-ink-900 transition-opacity duration-200",
+            "pointer-events-none truncate text-center font-sans text-[16px] font-semibold tracking-normal text-ink-900 transition-opacity duration-200",
+            // With a back button the title takes the space between it and the icons, so the two
+            // can never overlap; root pages centre it on the screen.
+            back ? "min-w-0 flex-1" : "absolute left-1/2 max-w-[44%] -translate-x-1/2",
             showTitle ? "opacity-100" : "opacity-0",
           )}
         >
           {title}
         </div>
-        <div className="ml-auto flex items-center classic:gap-2 teams:gap-0.5">
+        <div className={clsx("flex shrink-0 items-center classic:gap-2 teams:gap-0.5", !back && "ml-auto")}>
           {!back && <BranchPicker />}
           <button onClick={onSearch} className={iconBtn} aria-label="Search">
             <IconSearch size={18} />

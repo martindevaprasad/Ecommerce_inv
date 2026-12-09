@@ -248,18 +248,19 @@ function WelcomeCard({ k, className }: { k?: Kpis; className?: string }) {
     { to: "/calendar", icon: IconCalendarMonth, title: "Calendar", sub: `${k?.upcomingShoots ?? "…"} upcoming`, tint: "bg-amber-50 text-amber-600" },
   ].filter(Boolean) as { to: string; icon: typeof IconTargetArrow; title: string; sub: string; tint: string }[];
   return (
-    <div className={clsx("card flex flex-col p-6", className)}>
+    <div className={clsx("card flex flex-col p-6 max-md:p-5", className)}>
       <p className="flex items-center gap-2 text-[12.5px] text-ink-500"><Dot className="bg-emerald-500" pulse /> {date(new Date(), "EEEE, d MMMM")}</p>
       <h2 className="mt-2 text-[26px] font-medium leading-tight">
         {greeting()}, {me?.user.name.split(" ")[0]}!
       </h2>
       <p className="mt-1 text-[13px] text-ink-500">How can we help your studio today?</p>
-      <div className="mt-auto grid grid-cols-3 gap-2.5 pt-5">
+      <div className="mt-auto grid grid-cols-3 gap-2.5 pt-5 max-md:gap-2">
         {tiles.slice(0, 3).map((t) => (
-          <Link key={t.to} to={t.to} className="group rounded-2xl border border-ink-200/70 bg-surface/80 p-3 transition hover:-translate-y-0.5 hover:shadow-raised">
+          <Link key={t.to} to={t.to} className="group min-w-0 rounded-2xl border border-ink-200/70 bg-surface/80 p-3 transition hover:-translate-y-0.5 hover:shadow-raised max-md:p-2.5">
             <span className={clsx("flex h-8 w-8 items-center justify-center classic:rounded-full teams:rounded-md", t.tint)}><t.icon size={16} /></span>
-            <p className="mt-2.5 truncate text-[12.5px] font-semibold text-ink-900">{t.title}</p>
-            <p className="truncate text-[11px] text-ink-500">{t.sub}</p>
+            {/* Phones: let short labels wrap to two lines instead of cutting them off. */}
+            <p className="mt-2.5 truncate text-[12.5px] font-semibold text-ink-900 max-md:line-clamp-2 max-md:whitespace-normal max-md:leading-tight">{t.title}</p>
+            <p className="truncate text-[11px] text-ink-500 max-md:mt-0.5 max-md:line-clamp-2 max-md:whitespace-normal max-md:leading-snug">{t.sub}</p>
           </Link>
         ))}
       </div>

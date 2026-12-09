@@ -70,7 +70,22 @@ the trigger and lock page scroll.
 
 - **`MobileCard`**: leading, title, subtitle, aside and children; `to` / `onClick` make it pressable.
 - **`ListGroup` / `ListItem` / `ListIcon`**: settings-style grouped rows, each at least 52px tall.
+- **`ResponsiveTable` layout:** phones always get the card list. Tablets get the table when
+  it fits the screen and the card list when it would need sideways scrolling (it measures
+  itself, so a portrait tablet and a landscape one can differ). Desktop always gets the table.
+- **Pagination:** `ResponsiveTable` splits rows into pages (25 by default; the reader's
+  rows-per-page choice is remembered). Props: `pageSize` (`false` shows everything), `noun`
+  for the footer ("1–25 of 134 bookings"), `resetKey` (change it with the filters to jump
+  back to page 1), and `server={{ total, hasNext, loading, onLoadMore }}` for cursor-paged
+  API lists: moving past the loaded rows fetches the next chunk.
+  For lists that aren't tables use the hook and footer directly:
+  `const paging = usePagination(rows, { pageSize: 12, remember: false, resetKey })`, render
+  `paging.pageRows`, then `<Pagination state={paging} noun="galleries" />`. Tablet and desktop
+  show numbered pages; phones show a compact thumb-sized ‹ 2 / 6 › pager.
 - **`StickyActionBar`**: pinned above the tab bar on phones; an ordinary right-aligned row elsewhere.
+  Use one pinned bar per page with at most three buttons; put the rest in a ⋮ `Menu`.
+  For a save button inside one of several cards (Settings) pass `pin={false}`: on phones it
+  becomes a full-width button at the end of its card.
 - **`LoadMoreFooter`**: "Showing x of y" with a Load more button. On touch screens
   it also loads the next page automatically (same `fetchNextPage`).
 - **`PullToRefresh`**: `<PullToRefresh onRefresh={() => query.refetch()}>…</PullToRefresh>`.

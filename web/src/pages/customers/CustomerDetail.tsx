@@ -9,7 +9,7 @@ import { useBreadcrumb, usePageMeta } from "@/lib/hooks";
 import { date, money } from "@/lib/format";
 import type { Customer } from "@/lib/types";
 import { ArchivedNote, RecordMenu } from "@/components/RecordMenu";
-import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, LeadStatusBadge, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
+import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, LeadStatusBadge, MobileCard, ResponsiveTable, SkeletonRows, StatusBadge, Tabs } from "@/components/ui";
 
 interface Detail {
   customer: Customer & { branch: { id: string; name: string } | null; archivedAt?: string | null };
@@ -50,12 +50,9 @@ export default function CustomerDetail() {
               <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:14px_14px]" />
             </div>
             <div className="px-5 pb-5">
-            <div className="-mt-9 flex items-end gap-4">
+            {/* The avatar overlaps the cover; the name sits below it so it is never drawn on the banner. */}
+            <div className="relative -mt-9 flex items-end justify-between gap-4">
               <Avatar name={c.name} size="xl" className="!ring-4" />
-              <div className="min-w-0 flex-1 pb-1">
-                <h1 className="truncate text-xl font-bold">{c.name}</h1>
-                <p className="text-[12.5px] text-ink-500">{c.type === "BUSINESS" ? "Business client" : "Individual"} · since {date(c.createdAt, "MMM yyyy")}</p>
-              </div>
               <RecordMenu
                 kind="customer"
                 id={c.id}
@@ -66,6 +63,10 @@ export default function CustomerDetail() {
                 onGone={(how) => how === "deleted" && navigate("/customers", { replace: true })}
                 trigger={<Button size="sm" variant="ghost" aria-label="Archive or delete" icon={<IconDotsVertical size={16} />} />}
               />
+            </div>
+            <div className="mt-3 min-w-0">
+              <h1 className="break-words text-xl font-bold leading-tight">{c.name}</h1>
+              <p className="mt-0.5 text-[12.5px] text-ink-500">{c.type === "BUSINESS" ? "Business client" : "Individual"} · since {date(c.createdAt, "MMM yyyy")}</p>
             </div>
             <div className="mt-3 flex flex-wrap gap-1">{c.tags.split(",").filter(Boolean).map((t) => <Badge key={t} tone={t === "VIP" ? "amber" : "gray"}>{t}</Badge>)}</div>
             <div className="mt-4 flex gap-2">
@@ -95,6 +96,7 @@ export default function CustomerDetail() {
         {/* 360° activity */}
         <div className="min-w-0">
           <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
             <Tabs
               value={tab}
               onChange={setTab}
@@ -105,8 +107,9 @@ export default function CustomerDetail() {
                 { value: "galleries", label: "Galleries", count: galleries.length },
               ]}
             />
+            </div>
             {can("bookings.create") && (
-              <Link to={`/bookings/new?customerId=${c.id}`} className="max-md:hidden"><Button variant="primary" size="sm" icon={<IconCalendarPlus size={15} />}>New booking</Button></Link>
+              <Link to={`/bookings/new?customerId=${c.id}`} className="shrink-0 max-md:hidden"><Button variant="primary" size="sm" icon={<IconCalendarPlus size={15} />}>New booking</Button></Link>
             )}
           </div>
 
@@ -155,20 +158,20 @@ export default function CustomerDetail() {
             <div className="space-y-4">
               <Card title="Invoices" bodyClassName="p-0">
                 {!invoices.length ? <EmptyState title="No invoices" /> : (
-                  <div className="overflow-x-auto"><table className="w-full text-sm">
-                    <thead><tr><th className="table-head">Invoice</th><th className="table-head">Due</th><th className="table-head text-right">Total</th><th className="table-head text-right">Paid</th><th className="table-head">Status</th></tr></thead>
-                    <tbody>
-                      {invoices.map((i) => (
-                        <tr key={i.id}>
-                          <td className="table-cell font-medium">{i.number}</td>
-                          <td className="table-cell text-ink-600">{date(i.dueDate)}</td>
-                          <td className="table-cell text-right tabular-nums">{money(i.total)}</td>
-                          <td className="table-cell text-right tabular-nums">{money(i.amountPaid)}</td>
-                          <td className="table-cell"><StatusBadge status={i.status} /></td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table></div>
+                  <ResponsiveTable
+                    rows={invoices}
+                    rowKey={(i) => i.id}
+                    pageSize={10}
+                    noun="invoices"
+                    columns={[
+                      { key: "number", header: "Invoice", cellClassName: "font-medium", cell: (i) => i.number },
+                      { key: "due", header: "Due", cellClassName: "whitespace-nowrap text-ink-600", cell: (i) => date(i.dueDate) },
+                      { key: "total", header: "Total", className: "text-right", cellClassName: "tabular-nums", cell: (i) => money(i.total) },
+                      { key: "paid", header: "Paid", className: "text-right", cellClassName: "tabular-nums", cell: (i) => money(i.amountPaid) },
+                      { key: "status", header: "Status", cell: (i) => <StatusBadge status={i.status} /> },
+                    ]}
+                    card={(i) => <MobileCard title={i.number} subtitle={`Due ${date(i.dueDate)} · paid ${money(i.amountPaid)}`} aside={<><p className="font-semibold tabular-nums text-ink-900">{money(i.total)}</p><div className="mt-1"><StatusBadge status={i.status} /></div></>} />}
+                  />
                 )}
               </Card>
               <Card title="Payments" bodyClassName="p-0">

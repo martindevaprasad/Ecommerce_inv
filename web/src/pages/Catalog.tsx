@@ -60,6 +60,7 @@ export default function Catalog() {
             <ResponsiveTable
               rows={services.data ?? []}
               rowKey={(s) => s.id}
+              noun="items"
               columns={[
                 { key: "name", header: "Service", cellClassName: "font-medium", cell: (s) => s.name },
                 { key: "category", header: "Category", cell: (s) => <Badge>{s.category}</Badge> },

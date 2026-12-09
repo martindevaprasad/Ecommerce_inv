@@ -2,13 +2,15 @@
  * Content primitives that adapt between phone, tablet and desktop.
  * See README.md in this folder for usage.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import { IconArrowDown, IconChevronRight } from "@tabler/icons-react";
 import { useDevice } from "@/lib/device";
 import { Button } from "./Button";
-import { Spinner } from "./feedback";
+import { SkeletonRows, Spinner } from "./feedback";
+import { Pagination, usePagination, type ServerPaging } from "./pagination";
 
 // ─── ResponsiveTable ────────────────────────────────────────────────────────
 
@@ -26,54 +28,103 @@ export interface Column<T> {
 
 /**
  * Desktop: the full table. Tablet: the same table without priority-3
- * columns (and without the desktop min-width, so it fits). Phone: a card
- * list rendered by `card(row)`.
+ * columns (and without the desktop min-width) when it fits the screen, or
+ * the card list when it does not (portrait tablets, narrow windows) — so a
+ * tablet never has to scroll a table sideways. Phone: a card list rendered
+ * by `card(row)`.
  *
  * `minWidth` must be a literal `xl:` class, e.g. "xl:min-w-[900px]".
+ *
+ * Rows are split into pages (25 by default, the reader can change it).
+ * `pageSize={false}` shows everything. For server-paged lists pass
+ * `server` and the pager fetches further chunks as the reader moves on.
  */
-export function ResponsiveTable<T>({ rows, columns, rowKey, onRowClick, rowClassName, card, minWidth, tableClassName = "w-full text-sm", scrollClassName = "overflow-x-auto" }: {
+export function ResponsiveTable<T>({ rows, columns, rowKey, onRowClick, rowClassName, card, minWidth, tableClassName = "w-full text-sm", scrollClassName = "overflow-x-auto", pageSize = 25, server, noun, resetKey }: {
   rows: T[]; columns: Column<T>[]; rowKey: (row: T) => string; onRowClick?: (row: T) => void; rowClassName?: string;
   card: (row: T) => ReactNode; minWidth?: string; tableClassName?: string; scrollClassName?: string;
+  pageSize?: number | false; server?: ServerPaging; noun?: string; resetKey?: unknown;
 }) {
-  const { isMobile } = useDevice();
-  if (isMobile) {
+  const { isMobile, isDesktop } = useDevice();
+  const paging = usePagination(rows, { pageSize: pageSize || 25, server, resetKey });
+  // Width of the list when the table stopped fitting (null = the table fits).
+  const [fellBackAt, setFellBackAt] = useState<number | null>(null);
+  const shown = pageSize === false ? rows : paging.pageRows;
+  const top = useRef<HTMLDivElement>(null);
+  const firstPage = useRef(true);
+  useEffect(() => {
+    // Bring the top of the list back into view when the page changes.
+    if (firstPage.current) return void (firstPage.current = false);
+    const el = top.current;
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "smooth" });
+  }, [paging.page]);
+  useLayoutEffect(() => {
+    const el = top.current;
+    if (isMobile || isDesktop || !el) return void setFellBackAt(null);
+    const check = () => {
+      const w = el.clientWidth;
+      if (fellBackAt != null) {
+        // Try the table again once there is clearly more room (rotation, wider window).
+        if (w > fellBackAt + 48) setFellBackAt(null);
+        return;
+      }
+      const sc = el.querySelector<HTMLElement>("[data-table-scroll]");
+      if (sc && sc.scrollWidth > sc.clientWidth + 2) setFellBackAt(w);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isMobile, isDesktop, fellBackAt, shown]);
+  const footer = pageSize === false ? null : <Pagination state={paging} noun={noun} />;
+  const body = paging.waiting && !shown.length ? <SkeletonRows rows={6} /> : null;
+  if (isMobile || fellBackAt != null) {
     return (
-      <ul className="divide-y divide-ink-100">
-        {rows.map((r) => (
-          <li key={rowKey(r)}>
-            {onRowClick ? (
-              <button type="button" onClick={() => onRowClick(r)} className="block w-full px-4 py-3.5 text-left transition-colors active:bg-ink-100">
-                {card(r)}
-              </button>
-            ) : (
-              <div className="px-4 py-3.5">{card(r)}</div>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div ref={top} className="scroll-mt-20">
+        {body ?? (
+          <ul className="divide-y divide-ink-100">
+            {shown.map((r) => (
+              <li key={rowKey(r)}>
+                {onRowClick ? (
+                  <button type="button" onClick={() => onRowClick(r)} className="block w-full px-4 py-3.5 text-left transition-colors active:bg-ink-100 md:px-5 md:hover:bg-ink-50">
+                    {card(r)}
+                  </button>
+                ) : (
+                  <div className="px-4 py-3.5 md:px-5">{card(r)}</div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {footer}
+      </div>
     );
   }
   const vis = (c: Column<T>) => (c.priority === 3 ? "hidden xl:table-cell" : undefined);
   return (
-    <div className={scrollClassName}>
-      <table className={clsx(tableClassName, minWidth)}>
-        <thead>
-          <tr>
-            {columns.map((c) => (
-              <th key={c.key} className={clsx("table-head", c.className, vis(c))}>{c.header}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={rowClassName}>
-              {columns.map((c) => (
-                <td key={c.key} className={clsx("table-cell", c.className, c.cellClassName, vis(c))}>{c.cell(r)}</td>
+    <div ref={top} className="scroll-mt-20">
+      {body ?? (
+        <div className={scrollClassName} data-table-scroll>
+          <table className={clsx(tableClassName, minWidth)}>
+            <thead>
+              <tr>
+                {columns.map((c) => (
+                  <th key={c.key} className={clsx("table-head", c.className, vis(c))}>{c.header}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((r) => (
+                <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={rowClassName}>
+                  {columns.map((c) => (
+                    <td key={c.key} className={clsx("table-cell", c.className, c.cellClassName, vis(c))}>{c.cell(r)}</td>
+                  ))}
+                </tr>
               ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            </tbody>
+          </table>
+        </div>
+      )}
+      {footer}
     </div>
   );
 }
@@ -116,19 +167,28 @@ export function MobileCard({ leading, title, subtitle, aside, children, to, onCl
 
 /**
  * Primary/secondary page actions. Phone: pinned to the bottom of the screen
- * (above the tab bar, if shown) with equal-width buttons. Tablet/desktop:
- * an ordinary right-aligned row in the page flow.
+ * (above the tab bar, if shown) with equal-width buttons; keep it to two or
+ * three buttons and put the rest in a "More" menu. Tablet/desktop: an
+ * ordinary right-aligned row in the page flow.
+ *
+ * Use one pinned bar per page. For a save button inside one of several cards
+ * (a settings page) pass `pin={false}`: on phones it becomes a full-width
+ * button at the end of its card instead.
  */
-export function StickyActionBar({ children, className }: { children: ReactNode; className?: string }) {
+export function StickyActionBar({ children, className, pin = true }: { children: ReactNode; className?: string; pin?: boolean }) {
   const { isMobile } = useDevice();
   if (!isMobile) return <div className={clsx("flex items-center justify-end gap-2", className)}>{children}</div>;
-  return (
+  if (!pin) return <div className={clsx("flex gap-2 [&>*]:h-11 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:justify-center", className)}>{children}</div>;
+  // Rendered at the end of <body> so it never leaves a gap inside the card it
+  // is declared in. The page already keeps room at the bottom on phones
+  // (AppShell pads the main area), so no spacer is needed.
+  return createPortal(
     <>
-      <div className="h-20" aria-hidden />
-      <div className="glass-blur fixed inset-x-0 bottom-[var(--tabbar-h,0px)] z-fab flex gap-2 !rounded-none !border-x-0 !border-b-0 px-[max(16px,env(safe-area-inset-left))] pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] [&>*]:h-12 [&>*]:flex-1 [&>*]:justify-center">
+      <div className="glass-blur fixed inset-x-0 bottom-[var(--tabbar-h,0px)] z-fab flex gap-2 !rounded-none !border-x-0 !border-b-0 px-[max(16px,env(safe-area-inset-left))] pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] [&>*]:h-12 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:justify-center">
         {children}
       </div>
-    </>
+    </>,
+    document.body,
   );
 }
 

@@ -8,6 +8,7 @@ import type { QuoteSection, TermsSection } from "@shared/domain";
 import { api } from "@/lib/api";
 import { useAction, useBreadcrumb, usePageMeta } from "@/lib/hooks";
 import { useCan, useOrg } from "@/lib/session";
+import { useDevice } from "@/lib/device";
 import { toast } from "@/lib/store";
 import { money } from "@/lib/format";
 import { QuotePdf, type QuoteDoc } from "@/documents/QuotePdf";
@@ -78,6 +79,7 @@ export default function QuoteBuilder() {
   const can = useCan();
   const { organization: org } = useOrg();
   const canManage = can("quotations.manage");
+  const { isMobile } = useDevice();
 
   const defaults = useQuery({ queryKey: ["quotations", "defaults"], queryFn: () => api.get<{ data: Defaults }>("/quotations/defaults").then((r) => r.data) });
   const existing = useQuery({ queryKey: ["quotation", id], enabled: !isNew, queryFn: () => api.get<{ data: Quotation }>(`/quotations/${id}`).then((r) => r.data) });
@@ -186,6 +188,7 @@ export default function QuoteBuilder() {
   const q = existing.data;
   const locked = q?.status === "ACCEPTED";
   const editable = canManage && !locked;
+  const compactBar = isMobile && editable;
   const set = (patch: Partial<Form>) => setF((cur) => (cur ? { ...cur, ...patch } : cur));
   const setSection = (i: number, patch: Partial<QuoteSection>) => set({ sections: f.sections.map((s, k) => (k === i ? { ...s, ...patch } : s)) });
   const setTerm = (i: number, patch: Partial<TermsSection>) => set({ terms: f.terms.map((t, k) => (k === i ? { ...t, ...patch } : t)) });
@@ -331,14 +334,20 @@ export default function QuoteBuilder() {
         description={locked ? "Accepted quotations are locked. Duplicate it to make a revised version." : `${f.sections.length} page${f.sections.length > 1 ? "s" : ""}${f.showTerms ? " + terms" : ""} · ${money(total)}`}
         actions={
           <StickyActionBar>
-            <Button icon={<IconDownload size={16} />} loading={busy === "download"} onClick={download}>Download PDF</Button>
-            <Button className="xl:hidden" icon={<IconShare size={16} />} loading={busy === "share"} onClick={share}>Share</Button>
+            {/* Phones: Save and Mark as sent stay as buttons; download and share move into the ⋮ menu. */}
+            {!compactBar && <Button icon={<IconDownload size={16} />} loading={busy === "download"} onClick={download}>Download PDF</Button>}
+            {!compactBar && <Button className="xl:hidden" icon={<IconShare size={16} />} loading={busy === "share"} onClick={share}>Share</Button>}
             {editable && <Button variant={isNew || q?.status !== "DRAFT" ? "primary" : "secondary"} disabled={!!problem} title={problem ?? undefined} loading={save.isPending} onClick={() => save.mutate(undefined)}>{isNew ? "Save quotation" : "Save"}</Button>}
             {editable && q && (q.status === "DRAFT" || q.status === "EXPIRED") && <Button variant="primary" icon={<IconSend size={16} />} disabled={!!problem} onClick={() => setSendOpen(true)}>Mark as sent</Button>}
-            {q && canManage && (
-              <Menu align="right" title="Quotation" trigger={() => <Button aria-label="More actions" icon={<IconDotsVertical size={16} />} />}>
+            {((q && canManage) || compactBar) && (
+              <div className="max-md:!w-12 max-md:!flex-none">
+              <Menu align="right" title="Quotation" trigger={() => <Button aria-label="More actions" className="max-md:!h-12 max-md:!w-12 max-md:justify-center" icon={<IconDotsVertical size={16} />} />}>
                 {(close) => (
                   <>
+                    {compactBar && <MenuItem icon={<IconDownload size={16} />} onClick={() => (close(), download())}>Download PDF</MenuItem>}
+                    {compactBar && <MenuItem icon={<IconShare size={16} />} onClick={() => (close(), share())}>Share</MenuItem>}
+                    {compactBar && q && canManage && <MenuSeparator />}
+                    {q && canManage && <>
                     {q.status === "SENT" && <MenuItem icon={<IconCheck size={16} />} onClick={() => (close(), setStatus.mutate({ status: "ACCEPTED" }))}>Client accepted</MenuItem>}
                     {q.status === "SENT" && <MenuItem icon={<IconX size={16} />} onClick={() => (close(), setStatus.mutate({ status: "REJECTED" }))}>Client declined</MenuItem>}
                     {q.status === "SENT" && <MenuItem icon={<IconSend size={16} />} onClick={() => (close(), setSendOpen(true))}>Send again</MenuItem>}
@@ -348,9 +357,11 @@ export default function QuoteBuilder() {
                     <MenuSeparator />
                     {q.archivedAt ? <MenuItem icon={<IconArchive size={16} />} onClick={() => (close(), archive.mutate(false))}>Restore from archive</MenuItem> : <MenuItem icon={<IconArchive size={16} />} onClick={() => (close(), setConfirm("archive"))}>Archive</MenuItem>}
                     {q.status !== "ACCEPTED" && <MenuItem danger icon={<IconTrash size={16} />} onClick={() => (close(), setConfirm("delete"))}>Delete</MenuItem>}
+                    </>}
                   </>
                 )}
               </Menu>
+              </div>
             )}
           </StickyActionBar>
         }

@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { useDebounced } from "@/lib/hooks";
 import { date } from "@/lib/format";
 import type { Gallery } from "@/lib/types";
-import { EmptyState, ErrorState, PageHeader, Progress, SearchInput, Segmented, Skeleton, StatusBadge } from "@/components/ui";
+import { EmptyState, ErrorState, PageHeader, Pagination, Progress, SearchInput, Segmented, Skeleton, StatusBadge, usePagination } from "@/components/ui";
 
 const FILTERS = [
   { value: "", label: "All" },
@@ -20,13 +20,16 @@ export default function Galleries() {
   const [search, setSearch] = useState("");
   const q = useDebounced(search, 250);
   const list = useQuery({ queryKey: ["galleries", status, q], queryFn: () => api.get<{ data: Gallery[] }>("/galleries", { status, q }).then((r) => r.data) });
+  const paging = usePagination(list.data ?? [], { pageSize: 12, remember: false, resetKey: `${status}|${q}` });
 
   return (
     <div>
       <PageHeader icon={<IconPhoto />} title="Galleries" description="Proofing, selection and final delivery" />
       <div className="mb-5 flex flex-wrap items-center gap-2">
         <SearchInput value={search} onChange={setSearch} placeholder="Search gallery or client…" className="w-full sm:w-72" />
-        <Segmented value={status} onChange={setStatus} options={FILTERS.map((f) => ({ ...f }))} />
+        <div className="max-w-full overflow-x-auto no-scrollbar max-md:w-full">
+          <Segmented value={status} onChange={setStatus} options={FILTERS.map((f) => ({ ...f }))} />
+        </div>
       </div>
 
       {list.error ? (
@@ -36,8 +39,9 @@ export default function Galleries() {
       ) : !list.data?.length ? (
         <div className="card"><EmptyState icon={<IconPhoto />} title="No galleries" description="A gallery is created once a shoot moves to editing." /></div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {list.data.map((g) => (
+        <>
+        <div className="grid gap-5 max-md:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+          {paging.pageRows.map((g) => (
             <Link key={g.id} to={`/galleries/${g.id}`} className="card group overflow-hidden transition hover:shadow-pop active:scale-[0.99]">
               <div className="relative aspect-[3/2] overflow-hidden bg-ink-100">
                 {g.coverUrl && <img src={g.coverUrl} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
@@ -62,6 +66,8 @@ export default function Galleries() {
             </Link>
           ))}
         </div>
+        {paging.pageCount > 1 && <div className="card mt-5 overflow-hidden"><Pagination state={paging} noun="galleries" sizes={false} className="!border-t-0" /></div>}
+        </>
       )}
     </div>
   );
