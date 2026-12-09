@@ -94,7 +94,7 @@ export function ConvertLeadModal({ lead, onClose }: { lead: Lead | null; onClose
 
         <div>
           <p className="label">Package</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {packages.data?.filter((p) => p.active).map((p) => (
               <button
                 key={p.id}
@@ -111,7 +111,7 @@ export function ConvertLeadModal({ lead, onClose }: { lead: Lead | null; onClose
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Booking title" className="sm:col-span-2"><Input value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
           <Field label="Event type">
             <Select value={eventType} onChange={(e) => setEventType(e.target.value)}>{EVENT_TYPES.map((t) => <option key={t}>{t}</option>)}</Select>

@@ -163,7 +163,7 @@ function ConfigForm({ def, status, onDone }: { def: Def; status: IntegrationStat
       <p className="mb-4 text-[13px] leading-relaxed text-ink-600">{def.intro}</p>
       {status.source === "env" && <p className="mb-4 rounded-xl bg-sky-50 px-3 py-2 text-[12.5px] text-sky-900">This studio is currently using the connection set on the server. Saving here replaces it for this studio.</p>}
       {status.configured && def.changeWarning && <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-[12.5px] text-amber-900">{def.changeWarning}</p>}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {shown.map((f) => {
           const id = `${def.kind}-${f.key}`;
           const hint = f.key === "endpoint" && provider ? provider.endpointHint : f.hint;

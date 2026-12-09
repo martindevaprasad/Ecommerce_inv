@@ -81,7 +81,7 @@ export default function Calendar() {
       </div>
 
       {view === "month" ? (
-        <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]">
           <div className="card overflow-hidden">
             <div className="grid grid-cols-7 border-b border-ink-200 bg-ink-50 text-center classic:text-[11px] font-semibold classic:uppercase classic:tracking-wider classic:text-ink-500 teams:text-[12px] teams:text-ink-600">
               {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="py-2">{d}</div>)}

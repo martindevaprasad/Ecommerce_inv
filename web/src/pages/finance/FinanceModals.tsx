@@ -135,7 +135,7 @@ export function RaiseInvoiceModal({ open, onClose, booking }: { open: boolean; o
                 ))}
                 <Button size="sm" icon={<IconPlus size={15} />} onClick={() => setLines([...lines, { description: "", quantity: "1", unitPrice: "" }])}>Add line</Button>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field label="GST">
                   <Select value={taxRate} onChange={(e) => setTaxRate(e.target.value)}>{["0", "5", "12", "18", "28"].map((r) => <option key={r} value={r}>{r === "0" ? "No GST" : `${r}%`}</option>)}</Select>
                 </Field>
@@ -147,7 +147,7 @@ export function RaiseInvoiceModal({ open, onClose, booking }: { open: boolean; o
               </div>
             </>
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Due date"><Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} /></Field>
             <Field label="Note on the invoice" hint="Optional"><Input value={notes} maxLength={300} onChange={(e) => setNotes(e.target.value)} placeholder="50% advance to confirm the date" /></Field>
           </div>
@@ -209,7 +209,7 @@ export function ExpenseModal({ expense, onClose }: { expense: Expense | "new" | 
         )
       }
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Amount (₹)" required><Input type="number" inputMode="numeric" min={1} value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} autoFocus={!editing} /></Field>
         <Field label="Date" required><Input type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></Field>
         <Field label="Category"><Select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>{categories.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field>

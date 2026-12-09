@@ -35,7 +35,7 @@ export default function Galleries() {
       {list.error ? (
         <ErrorState error={list.error} />
       ) : list.isLoading ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3] rounded-xl" />)}</div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[4/3] rounded-xl" />)}</div>
       ) : !list.data?.length ? (
         <div className="card"><EmptyState icon={<IconPhoto />} title="No galleries" description="A gallery is created once a shoot moves to editing." /></div>
       ) : (

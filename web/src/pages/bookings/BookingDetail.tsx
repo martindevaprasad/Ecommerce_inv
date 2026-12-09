@@ -181,7 +181,7 @@ export default function BookingDetail() {
         )}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-6">
           {/* Schedule */}
           <Card title="Schedule" description={`${b.events.length} event${b.events.length > 1 ? "s" : ""}`} bodyClassName="p-0">
@@ -268,7 +268,7 @@ export default function BookingDetail() {
           {/* Galleries */}
           {!!b.galleries.length && (
             <Card title="Galleries" bodyClassName="p-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {b.galleries.map((g) => (
                   <Link key={g.id} to={`/galleries/${g.id}`} className="group flex items-center gap-3 rounded-lg border border-ink-200 p-2 hover:border-brand-300">
                     <div className="h-14 w-20 overflow-hidden rounded-md bg-ink-100">{g.coverUrl ? <img src={g.coverUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <IconPhoto className="m-auto mt-4 text-ink-300" />}</div>

@@ -42,7 +42,7 @@ export default function CustomerDetail() {
 
       {c.archivedAt && <ArchivedNote noun="customer" />}
 
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[320px_1fr]">
         {/* Profile */}
         <div className="space-y-4">
           <div className="card overflow-hidden">
@@ -191,7 +191,7 @@ export default function CustomerDetail() {
 
           {tab === "galleries" && (
             !galleries.length ? <div className="card"><EmptyState icon={<IconPhoto />} title="No galleries yet" /></div> : (
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {galleries.map((g) => (
                   <Link key={g.id} to={`/galleries/${g.id}`} className="card group overflow-hidden">
                     <div className="aspect-[3/2] overflow-hidden bg-ink-100">{g.coverUrl && <img src={g.coverUrl} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />}</div>

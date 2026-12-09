@@ -153,7 +153,7 @@ function NewTaskModal({ open, onClose }: { open: boolean; onClose: () => void })
   });
   return (
     <Modal open={open} onClose={onClose} title="New task" footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={title.length < 2} loading={create.isPending} onClick={() => create.mutate(undefined)}>Create</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Title" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
         <Field label="Type"><Select value={type} onChange={(e) => setType(e.target.value)}>{TASK_TYPES.map((t) => <option key={t} value={t}>{TASK_TYPE_LABEL[t]}</option>)}</Select></Field>
         <Field label="Priority"><Select value={priority} onChange={(e) => setPriority(e.target.value)}>{PRIORITIES.map((p) => <option key={p} value={p}>{p.charAt(0) + p.slice(1).toLowerCase()}</option>)}</Select></Field>

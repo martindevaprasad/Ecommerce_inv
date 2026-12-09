@@ -130,7 +130,7 @@ export default function ImportData() {
       <PageHeader icon={<IconTableImport />} title="Import data" description="Bring in records from a spreadsheet — including past years. Nothing is saved until you have checked the file." />
       <div className="space-y-6">
         <Card title="1 · What are you importing?">
-          <div className="grid gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Type of data">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" role="radiogroup" aria-label="Type of data">
             {IMPORT_ENTITY_KEYS.map((key) => (
               <button key={key} type="button" role="radio" aria-checked={entity === key} onClick={() => pickEntity(key)} className={clsx("rounded-xl border p-3.5 text-left transition", entity === key ? "border-brand-500 bg-brand-50 ring-1 ring-brand-500" : "border-ink-200 hover:border-ink-300")}>
                 <p className="text-sm font-semibold text-ink-900">{IMPORT_ENTITIES[key].label}</p>

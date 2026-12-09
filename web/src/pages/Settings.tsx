@@ -26,7 +26,7 @@ export default function Settings() {
       <PageHeader icon={<IconSettings />} title="Settings" description="Organization profile, documents, integrations and security log" />
       <div className="space-y-6">
         <Card title="Organization profile" action={<Badge tone="brand">{org.plan} plan</Badge>}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Name"><Input autoComplete="organization" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
             <Field label="Business type"><Input value={f.businessType} onChange={(e) => setF({ ...f, businessType: e.target.value })} /></Field>
             <Field label="Email"><Input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>

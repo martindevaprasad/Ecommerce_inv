@@ -220,7 +220,7 @@ export default function QuoteBuilder() {
   const form = (
     <div className="space-y-5">
       <Card title="Client">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Client name" required className="sm:col-span-2"><Input value={f.clientName} disabled={!editable} onChange={(e) => set({ clientName: e.target.value })} placeholder="e.g. Sundramoorthy" /></Field>
           <Field label="Phone" hint="For WhatsApp"><Input type="tel" inputMode="tel" value={f.clientPhone} disabled={!editable} onChange={(e) => set({ clientPhone: e.target.value })} placeholder="+91 98xxx xxxxx" /></Field>
           <Field label="Email"><Input type="email" value={f.clientEmail} disabled={!editable} onChange={(e) => set({ clientEmail: e.target.value })} /></Field>
@@ -254,7 +254,7 @@ export default function QuoteBuilder() {
           description={i === 0 ? "Each section becomes one page with its own list of services and price." : undefined}
           action={editable && f.sections.length > 1 && <Button size="sm" variant="ghost" icon={<IconX size={15} />} onClick={() => set({ sections: f.sections.filter((_, k) => k !== i) })}>Remove</Button>}
         >
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Event" required><Input value={s.title} disabled={!editable} onChange={(e) => setSection(i, { title: e.target.value })} placeholder="Engagement and Sadangu" /></Field>
             <Field label="Date" hint="Free text, so a range works too"><Input value={s.dateLabel} disabled={!editable} onChange={(e) => setSection(i, { dateLabel: e.target.value })} placeholder="13.03.2027 to 14.03.2027" /></Field>
             <Field label="Services" hint="One per line" className="sm:col-span-2">
@@ -278,7 +278,7 @@ export default function QuoteBuilder() {
       {editable && f.sections.length < 12 && <Button icon={<IconPlus size={16} />} onClick={() => set({ sections: [...f.sections, blankSection()] })}>Add another event</Button>}
 
       <Card title="Total">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Discount (₹)"><Input type="number" inputMode="numeric" min={0} value={f.discount} disabled={!editable} onChange={(e) => set({ discount: e.target.value })} placeholder="0" /></Field>
           <div className="flex items-end justify-between rounded-xl bg-ink-50 px-4 py-3">
             <span className="text-sm text-ink-500">Total amount</span>
@@ -371,7 +371,7 @@ export default function QuoteBuilder() {
       <div className="mb-4 xl:hidden">
         <Segmented value={view} onChange={setView} options={[{ value: "edit", label: "Edit" }, { value: "preview", label: "Preview" }]} className="w-full" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,440px)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(360px,440px)]">
         <div className={clsx("min-w-0", view === "preview" && "max-xl:hidden")}>{form}</div>
         <div className={clsx(view === "edit" && "max-xl:hidden")}>
           <div className="xl:sticky classic:xl:top-20 teams:xl:top-[108px] xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto xl:pr-1 scrollbar-thin">

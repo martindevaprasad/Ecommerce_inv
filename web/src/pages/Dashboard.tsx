@@ -69,7 +69,7 @@ export default function Dashboard() {
     <PullToRefresh onRefresh={() => Promise.all([qc.invalidateQueries({ queryKey: ["dash"] }), qc.invalidateQueries({ queryKey: ["payments"] })])}>
     <div className="space-y-5">
       {/* Row 1 — insight, health, welcome */}
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
         <InsightCard k={k} className="lg:col-span-4" />
         {finance ? <CollectionHealthCard branchId={branchId} className="lg:col-span-4" /> : <SetupCard steps={organization.onboarding} className="lg:col-span-4" />}
         <WelcomeCard k={k} className="md:col-span-2 lg:col-span-4" />
@@ -87,21 +87,21 @@ export default function Dashboard() {
       </div>
 
       {/* Row 3 — charts */}
-      <div className="grid gap-5 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {finance && <RevenueCard branchId={branchId} className="xl:col-span-8" />}
         {sales && <SourcesCard branchId={branchId} className={finance ? "xl:col-span-4" : "xl:col-span-6"} />}
         {!finance && <ScheduleCard branchId={branchId} className={sales ? "xl:col-span-6" : "xl:col-span-12"} />}
       </div>
 
       {/* Row 4 — payments table + activity */}
-      <div className="grid gap-5 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {finance ? <RecentPaymentsCard branchId={branchId} className="xl:col-span-8" /> : <MyTasksCard className="xl:col-span-8" />}
         <ActivityCard branchId={branchId} className="xl:col-span-4" />
       </div>
 
       {/* Row 5 — schedule & follow-ups */}
       {finance && (
-        <div className="grid gap-5 xl:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
           <ScheduleCard branchId={branchId} className="xl:col-span-8" />
           <div className="space-y-5 xl:col-span-4">
             {sales && <FollowUpsCard branchId={branchId} />}
@@ -111,7 +111,7 @@ export default function Dashboard() {
       )}
 
       {sales && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <PipelineCard branchId={branchId} />
           {can("reports.view") && <BranchCard />}
         </div>

@@ -55,7 +55,7 @@ export function DocumentsCard() {
 
   return (
     <Card title="Quotations, invoices & receipts" description="What gets printed on the documents you send to clients.">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Studio address" hint="Shown under your name on invoices and receipts" className="sm:col-span-2"><Textarea rows={2} maxLength={300} value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} placeholder="12, Bharathiar Road, Karaikal 609602" /></Field>
         <Field label="GSTIN" hint="Leave empty if you are not registered"><Input value={f.gstin} maxLength={20} onChange={(e) => setF({ ...f, gstin: e.target.value.toUpperCase() })} placeholder="34ABCDE1234F1Z5" /></Field>
         <Field label="Default quotation design"><Select value={f.quoteTheme} onChange={(e) => setF({ ...f, quoteTheme: e.target.value })}>{THEME_GROUPS.map((g) => <optgroup key={g.key} label={g.label}>{QUOTE_THEME_LIST.filter((t) => t.group === g.key).map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</optgroup>)}</Select></Field>

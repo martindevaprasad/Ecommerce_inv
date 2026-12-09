@@ -31,7 +31,7 @@ export default function Catalog() {
 
       <div className="mt-5">
         {tab === "packages" ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {packages.isLoading && Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-72 rounded-xl" />)}
             {packages.data?.map((p) => (
               <div key={p.id} className={clsx("card relative flex flex-col p-5", p.featured && "ring-2 ring-brand-500", !p.active && "opacity-60")}>
@@ -108,7 +108,7 @@ function PackageModal({ pkg, onClose }: { pkg: Package | "new" | null; onClose: 
   return (
     <Modal open={!!pkg} onClose={onClose} size="lg" title={existing ? `Edit ${existing.name}` : "New package"} description={existing ? "Existing bookings keep the price they were booked at." : undefined}
       footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={f.name.length < 2} loading={save.isPending} onClick={() => save.mutate(undefined)}>Save</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="Name" className="sm:col-span-2"><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Price (₹)"><Input type="number" value={f.price} onChange={num("price")} /></Field>
         <Field label="Description" className="sm:col-span-3"><Textarea rows={2} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
@@ -143,7 +143,7 @@ function ServiceModal({ open, onClose }: { open: boolean; onClose: () => void })
   const save = useAction(() => api.post("/services", f), { success: "Service added", invalidate: [["services"]], onSuccess: onClose });
   return (
     <Modal open={open} onClose={onClose} title="New service" footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={f.name.length < 2} loading={save.isPending} onClick={() => save.mutate(undefined)}>Save</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Name" className="sm:col-span-2"><Input autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Category"><Select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}>{["Photography", "Video", "Prints", "Commercial", "Other"].map((c) => <option key={c}>{c}</option>)}</Select></Field>
         <Field label="Pricing unit"><Select value={f.unit} onChange={(e) => setF({ ...f, unit: e.target.value })}>{Object.keys(UNIT_LABEL).map((u) => <option key={u} value={u}>{u.replace("_", " ").toLowerCase()}</option>)}</Select></Field>

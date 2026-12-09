@@ -102,7 +102,7 @@ export default function NewBooking() {
       <Link to="/bookings" className="mb-4 hidden items-center gap-1 text-sm text-ink-500 hover:text-ink-800 xl:inline-flex"><IconArrowLeft size={16} /> Bookings</Link>
       <PageHeader title="New booking" description="Reserve dates, team and studio in one step. Conflicts are checked when you save." />
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-6">
           <Card title="Customer">
             {customer ? (
@@ -127,7 +127,7 @@ export default function NewBooking() {
           </Card>
 
           <Card title="Package" description="Pricing is frozen into the booking when saved">
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {packages.data?.filter((p) => p.active).map((p) => (
                 <button
                   type="button"
@@ -145,7 +145,7 @@ export default function NewBooking() {
           </Card>
 
           <Card title="Booking details">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Title" required error={errors.title?.message} className="sm:col-span-2"><Input {...register("title")} placeholder="e.g. Ananya & Rohan's Wedding" /></Field>
               <Field label="Event type"><Select {...register("eventType")}>{EVENT_TYPES.map((e) => <option key={e}>{e}</option>)}</Select></Field>
               <Field label="Branch"><Select {...register("branchId")}>{branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</Select></Field>

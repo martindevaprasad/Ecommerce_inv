@@ -153,7 +153,7 @@ function NewCustomerModal({ open, onClose }: { open: boolean; onClose: () => voi
       title="New customer"
       footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" loading={create.isPending} onClick={handleSubmit((v) => create.mutate(v))}>Create</Button></>}
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Name" required error={errors.name?.message} className="sm:col-span-2"><Input autoFocus {...register("name")} /></Field>
         <Field label="Phone"><Input type="tel" {...register("phone")} /></Field>
         <Field label="Email" error={errors.email?.message}><Input type="email" {...register("email")} /></Field>

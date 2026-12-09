@@ -93,7 +93,7 @@ export default function Team() {
             )}
           </Card>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {branches.data?.map((b) => (
               <div key={b.id} className="card p-5">
                 <div className="flex items-start justify-between">
@@ -157,7 +157,7 @@ function InviteModal({ open, onClose }: { open: boolean; onClose: () => void }) 
   });
   return (
     <Modal open={open} onClose={onClose} title="Invite team member" description="They'll get access according to their role and branches." footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={!f.name || !f.email} loading={invite.isPending} onClick={() => invite.mutate(undefined)}>Send invite</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Full name"><Input autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Email"><Input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
         <Field label="Role"><Select value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as Role })}>{ROLES.filter((r) => r !== "OWNER").map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</Select></Field>
@@ -186,7 +186,7 @@ function EditMemberModal({ member, onClose }: { member: Member | null; onClose: 
     <Modal open={!!member} onClose={onClose} title={member?.user.name ?? ""} description={member?.user.email} footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={isSelf} loading={save.isPending} onClick={() => save.mutate(undefined)}>Save changes</Button></>}>
       <div className="space-y-4">
         {isSelf && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">You can't change your own role or access.</p>}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Role"><Select value={role} disabled={isSelf} onChange={(e) => setRole(e.target.value)}>{ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}</Select></Field>
           <Field label="Status"><Select value={status} disabled={isSelf} onChange={(e) => setStatus(e.target.value)}><option value="ACTIVE">Active</option><option value="SUSPENDED">Suspended</option></Select></Field>
         </div>
@@ -201,7 +201,7 @@ function BranchModal({ open, onClose }: { open: boolean; onClose: () => void }) 
   const save = useAction(() => api.post("/branches", f), { success: "Branch added", invalidate: [["branches"], ["org"]], onSuccess: () => (setF({ name: "", code: "", city: "", state: "", address: "", phone: "" }), onClose()) });
   return (
     <Modal open={open} onClose={onClose} title="Add branch" footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button variant="primary" disabled={!f.name || !f.code || !f.city} loading={save.isPending} onClick={() => save.mutate(undefined)}>Add branch</Button></>}>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label="Name" className="sm:col-span-2"><Input autoFocus value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <Field label="Code"><Input maxLength={5} autoCapitalize="characters" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value.toUpperCase() })} /></Field>
         <Field label="City"><Input autoComplete="address-level2" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>

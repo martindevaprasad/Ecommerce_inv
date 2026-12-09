@@ -128,7 +128,7 @@ export default function Onboarding() {
 
         <div className="card mt-6 p-6 max-md:p-4">
           {d.step === 0 && (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Studio name" required className="sm:col-span-2">
                 <Input autoFocus autoComplete="organization" value={d.name} placeholder="LensCraft Photography" onChange={(e) => set({ name: e.target.value, ...(slugTouched ? {} : { slug: slugify(e.target.value) }) })} />
               </Field>
@@ -156,7 +156,7 @@ export default function Onboarding() {
           )}
 
           {d.step === 1 && (
-            <div className="grid gap-4 sm:grid-cols-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
               <Field label="Branch name" required className="sm:col-span-4"><Input autoFocus value={d.branch.name} placeholder="Chennai Studio" onChange={(e) => setBranch({ name: e.target.value })} /></Field>
               <Field label="Code" required className="sm:col-span-2" hint="2–5 letters"><Input autoCapitalize="characters" value={d.branch.code} maxLength={5} placeholder="CHN" onChange={(e) => setBranch({ code: e.target.value.toUpperCase() })} /></Field>
               <Field label="City" required className="sm:col-span-3"><Input autoComplete="address-level2" value={d.branch.city} onChange={(e) => setBranch({ city: e.target.value })} /></Field>
@@ -170,7 +170,7 @@ export default function Onboarding() {
           {d.step === 2 && (
             <div>
               <p className="mb-4 text-sm text-ink-600">Pick the services you offer. Prices are starting points you can edit later.</p>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {SERVICE_PRESETS.map((s) => {
                   const on = d.services.includes(s.name);
                   return (

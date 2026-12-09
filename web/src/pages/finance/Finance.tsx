@@ -53,7 +53,7 @@ export default function Finance() {
         <Stat loading={!s} label="Expenses (YTD)" value={moneyCompact(s?.expensesThisYear)} icon={<IconTrendingDown size={17} />} tone="sky" hint={s ? `Net ${moneyCompact(s.collectedThisYear - s.expensesThisYear)}` : undefined} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]">
         <div className="min-w-0">
           <Tabs
             value={tab as "invoices" | "payments" | "expenses"}

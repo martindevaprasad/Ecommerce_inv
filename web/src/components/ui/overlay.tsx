@@ -474,7 +474,7 @@ export function Tooltip({ label, children, side = "bottom" }: { label: string; c
       {children}
       <span
         className={clsx(
-          "pointer-events-none absolute z-50 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-[11.5px] font-medium text-white opacity-0 shadow-pop transition-opacity delay-300 group-hover/tt:opacity-100 touch:hidden",
+          "pointer-events-none absolute z-50 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-[11.5px] font-medium text-white opacity-0 shadow-pop transition-opacity delay-300 group-hover/tt:opacity-100 touch:hidden max-md:hidden",
           side === "bottom" ? "left-1/2 top-full mt-2 -translate-x-1/2" : "left-full top-1/2 ml-3 -translate-y-1/2",
         )}
       >

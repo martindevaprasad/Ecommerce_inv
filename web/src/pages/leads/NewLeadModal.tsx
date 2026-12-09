@@ -67,7 +67,7 @@ export function NewLeadModal({ open, onClose }: { open: boolean; onClose: () => 
         </>
       }
     >
-      <form className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit((v) => create.mutate(v))}>
+      <form className="grid grid-cols-1 gap-4 sm:grid-cols-2" onSubmit={handleSubmit((v) => create.mutate(v))}>
         <Field label="Customer name" required error={errors.name?.message} className="sm:col-span-2">
           <Input autoFocus {...register("name")} invalid={!!errors.name} placeholder="e.g. Ananya Krishnan" />
         </Field>
