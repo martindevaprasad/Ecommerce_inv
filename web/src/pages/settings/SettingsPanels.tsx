@@ -7,7 +7,7 @@ import { api } from "@/lib/api";
 import { useAction } from "@/lib/hooks";
 import { useOrg } from "@/lib/session";
 import { ago, dateTime } from "@/lib/format";
-import { QUOTE_THEME_LIST } from "@/documents/themes";
+import { QUOTE_THEME_LIST, THEME_GROUPS } from "@/documents/themes";
 import { Badge, Button, Card, EmptyState, Field, Input, Segmented, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
 
 // ─── Documents ───────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ export function DocumentsCard() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Studio address" hint="Shown under your name on invoices and receipts" className="sm:col-span-2"><Textarea rows={2} maxLength={300} value={f.address} onChange={(e) => setF({ ...f, address: e.target.value })} placeholder="12, Bharathiar Road, Karaikal 609602" /></Field>
         <Field label="GSTIN" hint="Leave empty if you are not registered"><Input value={f.gstin} maxLength={20} onChange={(e) => setF({ ...f, gstin: e.target.value.toUpperCase() })} placeholder="34ABCDE1234F1Z5" /></Field>
-        <Field label="Default quotation design"><Select value={f.quoteTheme} onChange={(e) => setF({ ...f, quoteTheme: e.target.value })}>{QUOTE_THEME_LIST.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</Select></Field>
+        <Field label="Default quotation design"><Select value={f.quoteTheme} onChange={(e) => setF({ ...f, quoteTheme: e.target.value })}>{THEME_GROUPS.map((g) => <optgroup key={g.key} label={g.label}>{QUOTE_THEME_LIST.filter((t) => t.group === g.key).map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</optgroup>)}</Select></Field>
         <Field label="Payment details" hint="Bank account or UPI ID, printed at the foot of invoices" className="sm:col-span-2"><Textarea rows={3} maxLength={400} value={f.bankDetails} onChange={(e) => setF({ ...f, bankDetails: e.target.value })} placeholder={"A/c name: Venus Studio\nA/c no: 1234567890 · IFSC: SBIN0001234\nUPI: venus@upi"} /></Field>
         <Field label="Quotation heading line" hint="Shown above the title — usually your studio and town" className="sm:col-span-2"><Input value={f.quoteHeading} maxLength={80} onChange={(e) => setF({ ...f, quoteHeading: e.target.value })} placeholder={org.name} /></Field>
         <Field label="Standard terms & conditions" hint={`${sections.length} section${sections.length === 1 ? "" : "s"} · a heading on its own line, each point on a line starting with “-”. New quotations start with these.`} className="sm:col-span-2">

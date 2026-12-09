@@ -22,21 +22,17 @@ export interface QuoteDoc {
 
 const day = (d: string | Date) => format(new Date(d), "dd.MM.yyyy");
 
-/** Where the text block sits on the page, per panel shape. */
-function frame(t: QuoteTheme) {
-  const arch = t.panel.shape === "arch";
-  return { top: t.panel.inset + (arch ? 92 : t.ornament === "mandala" ? 84 : 62), side: t.panel.inset + (arch ? 44 : 46), bottom: t.panel.inset + (t.ornament === "waves" ? 112 : arch ? 52 : t.ornament === "mandala" ? 70 : 44) };
-}
+/** Where the text block sits on the page. Each theme keeps its artwork outside this box. */
+const frame = (t: QuoteTheme) => t.content;
 
 function Rule({ t, width = "100%", my = 10 }: { t: QuoteTheme; width?: string | number; my?: number }) {
   return <View style={{ width, height: 0.8, backgroundColor: t.rule, marginVertical: my, alignSelf: "center" }} />;
 }
 
 function Header({ doc, t, dateLine }: { doc: QuoteDoc; t: QuoteTheme; dateLine?: string }) {
-  const left = t.ornament === "bar";
   return (
-    <View style={{ alignItems: left ? "flex-start" : "center" }}>
-      {!!doc.heading && <Text style={{ fontFamily: t.fonts.label, fontSize: 15, color: t.accent, textDecoration: left ? "none" : "underline", letterSpacing: 0.6 }}>{doc.heading}</Text>}
+    <View style={{ alignItems: "center" }}>
+      {!!doc.heading && <Text style={{ fontFamily: t.fonts.label, fontSize: 15, color: t.accent, textDecoration: "underline", letterSpacing: 0.6 }}>{doc.heading}</Text>}
       <Text style={{ fontFamily: t.fonts.display, fontWeight: t.fonts.display === "Poppins" ? 600 : 400, fontSize: doc.title.length > 8 ? 36 : 50, color: t.accent, letterSpacing: t.titleTracking, marginTop: 10, marginBottom: 6, textTransform: "uppercase" }}>
         {doc.title}
       </Text>

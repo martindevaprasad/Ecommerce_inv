@@ -164,7 +164,7 @@ web/                             React SPA
   - Lost reasons, and lead → booking conversion that never creates duplicate customers.
 - **Quotations:**
   - Builder with one page per event, a services list and a price per page, plus a terms page.
-  - Eight PDF designs (Sage Arch, Blush Bloom, Noir & Gold, Ivory Classic, Royal Maroon, Terracotta Sun, Ocean Mist, Studio Minimal) with a live preview. Designs are data in `web/src/documents/themes.ts`.
+  - Eight PDF designs with a live preview. Six are Tamil and Indian wedding designs: Sage Arch (the default), Thoranam (mango leaves, marigolds and banana trees), Kuthuvilakku (brass lamps), Pattu Saree (silk-saree border), Thamarai (lotus) and Kolam (sikku kolam and pookolam). Two are for other shoots: Little Moments (kids and family) and Studio Classic (corporate and events). The artwork stays in the margins and never covers the quotation or the terms. Designs are data in `web/src/documents/themes.ts`, and the artwork is in `web/src/documents/art.tsx`.
   - Download, share, mark sent (optionally emailing the PDF), accept, decline, duplicate, archive.
 - **Customers:** searchable list with lifetime value and balance; 360° profile with bookings, enquiries, invoices, payments and galleries
 - **Bookings:**

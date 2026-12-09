@@ -12,7 +12,8 @@ import { toast } from "@/lib/store";
 import { money } from "@/lib/format";
 import { QuotePdf, type QuoteDoc } from "@/documents/QuotePdf";
 import { PdfPreview, blobToBase64, renderPdf, saveBlob, sharePdf } from "@/documents/pdf";
-import { QUOTE_THEME_LIST, type QuoteTheme } from "@/documents/themes";
+import { QUOTE_THEME_LIST, THEME_GROUPS, type QuoteTheme } from "@/documents/themes";
+import { H, SVG_PRIMS, ThemeArt, W } from "@/documents/art";
 import { Button, Card, ErrorState, Field, Input, Menu, MenuItem, MenuSeparator, Modal, PageHeader, Segmented, Skeleton, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import type { Quotation } from "./Quotations";
@@ -47,23 +48,22 @@ const blankSection = (): QuoteSection => ({ title: "", dateLabel: "", items: [],
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
 /** A miniature of the design, drawn from the theme's own colours and panel shape. */
+/** A real miniature of the design: the same artwork as the PDF, with grey bars standing in for the text. */
 function ThemeCard({ t, active, onPick }: { t: QuoteTheme; active: boolean; onPick: () => void }) {
+  const c = t.content;
+  const inner = W - 2 * c.side;
   return (
-    <button type="button" onClick={onPick} role="radio" aria-checked={active} title={t.mood} className={clsx("group rounded-xl p-1.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500", active ? "bg-brand-50 ring-2 ring-brand-500" : "ring-1 ring-ink-200 hover:ring-ink-300")}>
-      <div className="relative aspect-[1/1.3] overflow-hidden rounded-lg" style={{ background: t.page }}>
-        <div
-          className={clsx("absolute inset-x-[9%] bottom-[7%] top-[7%] flex flex-col items-center justify-center gap-[7%]", t.panel.shape === "arch" && "rounded-t-full", t.panel.shape === "rounded" && "rounded-md")}
-          style={{ background: t.panel.color, border: t.panel.border || t.ornament === "frame" ? `1px solid ${t.panel.border ?? t.tones[0]}` : undefined }}
-        >
-          <span className="h-[5%] w-[46%] rounded-full" style={{ background: t.accent }} />
-          <span className="h-[2.5%] w-[60%] rounded-full" style={{ background: t.rule }} />
-          <span className="h-[2.5%] w-[40%] rounded-full opacity-70" style={{ background: t.ink }} />
-          <span className="h-[2.5%] w-[48%] rounded-full opacity-70" style={{ background: t.ink }} />
-          <span className="h-[4%] w-[34%] rounded-full" style={{ background: t.accent }} />
-        </div>
-        <span className="absolute -left-1 -top-1 h-4 w-4 rounded-full opacity-80" style={{ background: t.tones[0] }} />
-        <span className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full opacity-80" style={{ background: t.tones[1] }} />
-      </div>
+    <button type="button" onClick={onPick} role="radio" aria-checked={active} title={t.mood} className={clsx("group rounded-xl p-1.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-brand-500", active ? "bg-brand-50 ring-2 ring-brand-500" : "hover:bg-ink-50")}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-hidden rounded-lg shadow-sm" aria-hidden>
+        <ThemeArt P={SVG_PRIMS} t={t} />
+        <rect x={W / 2 - 95} y={c.top + 6} width={190} height={34} rx={5} fill={t.accent} />
+        <rect x={c.side} y={c.top + 58} width={inner} height={3} fill={t.rule} />
+        <rect x={c.side + 8} y={c.top + 72} width={inner * 0.55} height={12} rx={4} fill={t.ink} opacity={0.75} />
+        <rect x={c.side + 8} y={c.top + 94} width={inner * 0.4} height={8} rx={4} fill={t.muted} opacity={0.6} />
+        <rect x={c.side} y={c.top + 114} width={inner} height={3} fill={t.rule} />
+        {[0, 1, 2, 3].map((k) => <rect key={k} x={W / 2 - inner * 0.3} y={c.top + 160 + k * 52} width={inner * (0.42 + (k % 2) * 0.12)} height={12} rx={4} fill={t.ink} opacity={0.5} />)}
+        <rect x={W / 2 - 80} y={H - c.bottom - 74} width={160} height={22} rx={5} fill={t.accent} opacity={0.9} />
+      </svg>
       <p className="mt-1.5 truncate px-0.5 text-[11.5px] font-medium text-ink-800">{t.name}</p>
     </button>
   );
@@ -228,8 +228,15 @@ export default function QuoteBuilder() {
       </Card>
 
       <Card title="Design" description="Pick a look. The preview updates as you go.">
-        <div className="grid grid-cols-4 gap-2.5 max-sm:grid-cols-3" role="radiogroup" aria-label="Quotation design">
-          {QUOTE_THEME_LIST.map((t) => <ThemeCard key={t.key} t={t} active={f.theme === t.key} onPick={() => editable && set({ theme: t.key })} />)}
+        <div className="space-y-4" role="radiogroup" aria-label="Quotation design">
+          {THEME_GROUPS.map((g) => (
+            <div key={g.key}>
+              <p className="mb-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink-500">{g.label}</p>
+              <div className="grid grid-cols-4 gap-2.5 max-sm:grid-cols-3">
+                {QUOTE_THEME_LIST.filter((t) => t.group === g.key).map((t) => <ThemeCard key={t.key} t={t} active={f.theme === t.key} onPick={() => editable && set({ theme: t.key })} />)}
+              </div>
+            </div>
+          ))}
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Heading line" hint="Shown above the title, e.g. your studio and town"><Input value={f.heading} disabled={!editable} onChange={(e) => set({ heading: e.target.value })} placeholder="VENUS - karaikal" /></Field>

@@ -185,7 +185,7 @@ export interface TermsSection {
   points: string[];
 }
 
-export const QUOTE_THEME_KEYS = ["sage", "blush", "noir", "ivory", "royal", "terracotta", "ocean", "minimal"] as const;
+export const QUOTE_THEME_KEYS = ["sage", "thoranam", "kuthuvilakku", "pattu", "thamarai", "kolam", "kids", "studio"] as const;
 export type QuoteThemeKey = (typeof QUOTE_THEME_KEYS)[number];
 
 /** Starting terms for a new studio; each studio edits its own copy in Settings. */
