@@ -1,5 +1,5 @@
 /**
- * Quotation artwork — Tamil and Indian wedding motifs drawn as vectors.
+ * Quotation artwork — Tamil, Hindu, Christian, Muslim and event motifs drawn as vectors.
  *
  * Every motif is drawn with a small set of primitives (`Prims`) so the same
  * code renders inside the PDF (@react-pdf/renderer) and as plain SVG for the
@@ -373,11 +373,11 @@ function Balloon({ P, x, y, fill, string, tail }: { P: Prims; x: number; y: numb
   );
 }
 
-function Star({ P, x, y, r, fill }: { P: Prims; x: number; y: number; r: number; fill: string }) {
+function Star({ P, x, y, r, fill, n = 5, inner = 0.45 }: { P: Prims; x: number; y: number; r: number; fill: string; n?: number; inner?: number }) {
   let d = "";
-  for (let k = 0; k < 10; k++) {
-    const rr = k % 2 ? r * 0.45 : r;
-    const a = rad(-90 + k * 36);
+  for (let k = 0; k < n * 2; k++) {
+    const rr = k % 2 ? r * inner : r;
+    const a = rad(-90 + (k * 180) / n);
     d += `${k ? "L" : "M"} ${pt(x + Math.cos(a) * rr, y + Math.sin(a) * rr)} `;
   }
   return <P.Path d={d + "Z"} fill={fill} />;
@@ -396,6 +396,402 @@ function Aperture({ P, x, y, r, color }: { P: Prims; x: number; y: number; r: nu
   );
 }
 
+const tf = (x: number, y: number, sx: number, sy = sx, deg = 0) => `translate(${x.toFixed(1)}, ${y.toFixed(1)})${deg ? ` rotate(${deg})` : ""} scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+
+// ─── Gopuram (temple tower) ──────────────────────────────────────────────────
+
+/** Temple tower standing at (x, y), about 86 × s tall: gateway, five tiers, barrel roof and kalasams. */
+function Gopuram({ P, x, y, s }: { P: Prims; x: number; y: number; s: number }) {
+  const tiers: ReactNode[] = [];
+  for (let k = 0; k < 5; k++) {
+    const w = 80 - k * 13;
+    const top = -16 - (k + 1) * 10;
+    const niches = Math.max(2, 6 - k);
+    tiers.push(
+      <P.G key={k}>
+        <P.Rect x={-w / 2} y={top} width={w} height={10} fill={k % 2 ? C.brassMid : C.brass} />
+        <P.Rect x={-w / 2 - 2} y={top} width={w + 4} height={1.8} fill={C.brassDark} />
+        {Array.from({ length: niches }, (_, n) => {
+          const nx = -w / 2 + ((n + 0.5) * w) / niches;
+          return <P.Path key={n} d={`M ${pt(nx - 2, top + 9)} L ${pt(nx - 2, top + 5)} Q ${pt(nx, top + 2.6)} ${pt(nx + 2, top + 5)} L ${pt(nx + 2, top + 9)} Z`} fill={C.brassDark} opacity={0.55} />;
+        })}
+      </P.G>,
+    );
+  }
+  return (
+    <P.G transform={tf(x, y, s)}>
+      <P.Rect x={-46} y={-16} width={92} height={16} fill={C.brass} />
+      <P.Rect x={-48} y={-16} width={96} height={2} fill={C.brassDark} />
+      <P.Path d="M -8 0 L -8 -8 Q 0 -15 8 -8 L 8 0 Z" fill="#5a1d0a" />
+      {tiers}
+      <P.Path d="M -16 -66 L 16 -66 Q 19 -79 0 -81 Q -19 -79 -16 -66 Z" fill={C.brassMid} stroke={C.brassDark} strokeWidth={0.8} />
+      {[-10, 0, 10].map((kx) => (
+        <P.G key={kx}>
+          <P.Circle cx={kx} cy={-83} r={2.3} fill={C.marigoldHeart} />
+          <P.Line x1={kx} y1={-85} x2={kx} y2={-90} stroke={C.marigoldHeart} strokeWidth={1.2} />
+        </P.G>
+      ))}
+    </P.G>
+  );
+}
+
+/** Bell hanging from (x, y), about 42 × s tall. Used for temple bells and church wedding bells. */
+function Bell({ P, x, y, s, deg = 0, body, rim }: { P: Prims; x: number; y: number; s: number; deg?: number; body: string; rim: string }) {
+  return (
+    <P.G transform={tf(x, y, s, s, deg)}>
+      <P.Circle cx={0} cy={-2} r={2.6} fill="none" stroke={rim} strokeWidth={1.4} />
+      <P.Path d="M -4 0 C -12 2 -13 18 -14 27 Q -16 31 -20 33 L 20 33 Q 16 31 14 27 C 13 18 12 2 4 0 Z" fill={body} />
+      <P.Path d="M -6 5 C -9 11 -10 18 -10.5 26" stroke="#ffffff" strokeWidth={1.4} fill="none" opacity={0.45} />
+      <P.Rect x={-21} y={32} width={42} height={4} rx={2} fill={rim} />
+      <P.Circle cx={0} cy={39.5} r={3.6} fill={rim} />
+    </P.G>
+  );
+}
+
+// ─── Malligai (jasmine strings) ──────────────────────────────────────────────
+
+const JASMINE = { bud: "#ffffff", outline: "#7c9a5e", thread: "#6b8e4e", rose: "#c2255c", roseLight: "#f06595", kanakambaram: "#fd7e14" };
+
+function Rose({ P, x, y, r, fill = JASMINE.rose }: { P: Prims; x: number; y: number; r: number; fill?: string }) {
+  return (
+    <P.G>
+      <P.Circle cx={x} cy={y} r={r} fill={fill} />
+      <P.Circle cx={x - r * 0.15} cy={y - r * 0.1} r={r * 0.55} fill={JASMINE.roseLight} opacity={0.75} />
+      <P.Circle cx={x} cy={y} r={r * 0.22} fill={fill} />
+    </P.G>
+  );
+}
+
+/** A string of jasmine buds along a quadratic curve, with a rose every few buds. */
+function JasmineString({ P, p0, p1, p2, n, tassel }: { P: Prims; p0: [number, number]; p1: [number, number]; p2: [number, number]; n: number; tassel?: boolean }) {
+  const buds: ReactNode[] = [];
+  for (let k = 0; k <= n; k++) {
+    const { x, y, deg } = onCurve(p0, p1, p2, k / n);
+    if (k % 7 === 3) {
+      buds.push(<Rose key={k} P={P} x={x} y={y} r={3.6} fill={k % 14 === 3 ? JASMINE.rose : JASMINE.kanakambaram} />);
+      continue;
+    }
+    buds.push(
+      <P.G key={k}>
+        <P.Path d={leaf(x, y, 7.5, 2.5, deg + 68)} fill={JASMINE.bud} stroke={JASMINE.outline} strokeWidth={0.5} />
+        <P.Path d={leaf(x, y, 7.5, 2.5, deg - 112)} fill={JASMINE.bud} stroke={JASMINE.outline} strokeWidth={0.5} />
+      </P.G>,
+    );
+  }
+  const end = onCurve(p0, p1, p2, 1);
+  return (
+    <P.G>
+      <P.Path d={`M ${pt(...p0)} Q ${pt(...p1)} ${pt(...p2)}`} stroke={JASMINE.thread} strokeWidth={0.7} fill="none" />
+      {buds}
+      {tassel && (
+        <P.G>
+          {[-24, 0, 24].map((dd) => <P.Path key={dd} d={leaf(end.x, end.y + 3, 10, 2.6, 90 + dd)} fill={JASMINE.bud} stroke={JASMINE.outline} strokeWidth={0.5} />)}
+          <Rose P={P} x={end.x} y={end.y + 2} r={4.4} />
+        </P.G>
+      )}
+    </P.G>
+  );
+}
+
+// ─── Kalasam and agal vilakku ────────────────────────────────────────────────
+
+/** Brass kalasam with mango leaves and a coconut, standing at (x, y), about 72 × s tall. */
+function Kalasam({ P, x, y, s }: { P: Prims; x: number; y: number; s: number }) {
+  return (
+    <P.G transform={tf(x, y, s)}>
+      {[-150, -125, -100, -80, -55, -30].map((deg, k) => <P.Path key={deg} d={leaf(0, -47, 28, 6, deg)} fill={k % 2 ? C.leafLight : C.leaf} />)}
+      <P.Rect x={-10} y={-5} width={20} height={5} fill={C.brassDark} />
+      <P.Path d="M -15 -5 C -27 -14 -27 -36 -12 -42 L -8 -46 L 8 -46 L 12 -42 C 27 -36 27 -14 15 -5 Z" fill={C.brass} />
+      <P.Path d="M -16 -34 C -10 -38 10 -38 16 -34" stroke={C.brassLight} strokeWidth={1.4} fill="none" />
+      <P.Path d="M -22 -22 Q 0 -16 22 -22" stroke="#c92a2a" strokeWidth={2} fill="none" />
+      {[-12, 0, 12].map((dx) => <P.Circle key={dx} cx={dx} cy={-19 + Math.abs(dx) * 0.12} r={1.6} fill="#ffd43b" />)}
+      <P.Ellipse cx={0} cy={-46.5} rx={10.5} ry={2.6} fill={C.brassLight} stroke={C.brassDark} strokeWidth={0.6} />
+      <P.Ellipse cx={0} cy={-58} rx={9} ry={11} fill="#8b5a2b" />
+      <P.Path d="M -4 -67 Q 0 -74 4 -67" stroke="#5c3a1a" strokeWidth={1.4} fill="none" />
+      <P.Circle cx={0} cy={-58} r={2} fill="#c92a2a" />
+    </P.G>
+  );
+}
+
+/** Clay oil lamp (agal vilakku) at (x, y), about 22 × s tall with its flame. */
+function Diya({ P, x, y, s }: { P: Prims; x: number; y: number; s: number }) {
+  return (
+    <P.G transform={tf(x, y, s)}>
+      <P.Circle cx={13} cy={-12} r={9} fill={C.flameCore} opacity={0.22} />
+      <P.Path d="M -12 -4 Q -10 4 0 4 Q 10 4 12 -4 L 17 -7 L 11 -6 Q 0 -3 -12 -4 Z" fill="#b5541c" />
+      <P.Ellipse cx={-0.5} cy={-4.4} rx={11.5} ry={2.2} fill="#7a3510" />
+      <P.Path d={leaf(14.5, -7, 13, 3.6, -84)} fill={C.flame} />
+      <P.Path d={leaf(14.5, -7, 7.5, 1.9, -84)} fill={C.flameCore} />
+    </P.G>
+  );
+}
+
+// ─── Mehendi ─────────────────────────────────────────────────────────────────
+
+const PAISLEY_D = "M 0 8 C -8 8 -10 -1 -5 -6 C -1 -10 5 -10 7 -16 C 9 -9 8 -1 5 4 C 3 7 2 8 0 8 Z";
+
+/** Henna corner: quarter rings, a paisley and vines with leaves running along both edges. Drawn for the top-left corner; sx/sy mirror it. */
+function MehendiCorner({ P, x, y, sx, sy, s, color }: { P: Prims; x: number; y: number; sx: 1 | -1; sy: 1 | -1; s: number; color: string }) {
+  const vine = (
+    <P.G>
+      <P.Path d="M 58 7 Q 76 1 94 8 Q 112 15 130 8 Q 140 4 148 7" stroke={color} strokeWidth={1} fill="none" />
+      {[[70, 4, -40], [88, 6, 30], [106, 12, -35], [122, 10, 35]].map(([lx, ly, dd], k) => (
+        <P.Path key={k} d={leaf(lx, ly, 10, 3.4, dd + (k % 2 ? 0 : -10))} fill="none" stroke={color} strokeWidth={0.8} />
+      ))}
+      {[154, 160, 165].map((dx, k) => <P.Circle key={dx} cx={dx} cy={7} r={1.4 - k * 0.3} fill={color} />)}
+    </P.G>
+  );
+  return (
+    <P.G transform={tf(x, y, sx * s, sy * s)}>
+      <P.Path d="M 26 0 A 26 26 0 0 1 0 26" stroke={color} strokeWidth={1.3} fill="none" />
+      <P.Path d="M 34 0 A 34 34 0 0 1 0 34" stroke={color} strokeWidth={0.7} fill="none" />
+      <P.Path d="M 0 0 L 18 0 A 18 18 0 0 1 0 18 Z" fill={color} />
+      {Array.from({ length: 7 }, (_, k) => <P.Circle key={k} cx={Math.cos(rad(k * 15)) * 41} cy={Math.sin(rad(k * 15)) * 41} r={1.6} fill={color} />)}
+      <P.G transform="translate(52, 52) rotate(111) scale(2.7, 2.7)">
+        <P.Path d={PAISLEY_D} fill="none" stroke={color} strokeWidth={0.42} />
+      </P.G>
+      <P.G transform="translate(52, 52) rotate(111) scale(1.6, 1.6)">
+        <P.Path d={PAISLEY_D} fill="none" stroke={color} strokeWidth={0.6} />
+      </P.G>
+      <P.Circle cx={52} cy={52} r={2.2} fill={color} />
+      {vine}
+      <P.G transform="rotate(90) scale(1, -1)">{vine}</P.G>
+    </P.G>
+  );
+}
+
+// ─── Christian: bells, cross, lilies, doves ──────────────────────────────────
+
+function WeddingBells({ P, x, y, s, body, rim, ribbon }: { P: Prims; x: number; y: number; s: number; body: string; rim: string; ribbon: string }) {
+  return (
+    <P.G>
+      <Bell P={P} x={x - 6 * s} y={y} s={s} deg={18} body={body} rim={rim} />
+      <Bell P={P} x={x + 6 * s} y={y} s={s} deg={-18} body={body} rim={rim} />
+      <P.Path d={leaf(x, y - 3, 17 * s, 6.5 * s, 205)} fill={ribbon} />
+      <P.Path d={leaf(x, y - 3, 17 * s, 6.5 * s, -25)} fill={ribbon} />
+      <P.Path d={leaf(x, y - 3, 22 * s, 3 * s, 112)} fill={ribbon} />
+      <P.Path d={leaf(x, y - 3, 22 * s, 3 * s, 68)} fill={ribbon} />
+      <P.Circle cx={x} cy={y - 3} r={3.4 * s} fill={ribbon} />
+    </P.G>
+  );
+}
+
+function Cross({ P, x, y, h, fill }: { P: Prims; x: number; y: number; h: number; fill: string }) {
+  return (
+    <P.G>
+      <P.Rect x={x - h * 0.075} y={y} width={h * 0.15} height={h} fill={fill} />
+      <P.Rect x={x - h * 0.3} y={y + h * 0.24} width={h * 0.6} height={h * 0.15} fill={fill} />
+    </P.G>
+  );
+}
+
+/** Open white lily seen from the front. */
+function Lily({ P, x, y, r, outline }: { P: Prims; x: number; y: number; r: number; outline: string }) {
+  return (
+    <P.G>
+      {Array.from({ length: 6 }, (_, k) => <P.Path key={k} d={leaf(x, y, r, r * 0.3, k * 60 - 90)} fill="#ffffff" stroke={outline} strokeWidth={0.7} />)}
+      {Array.from({ length: 6 }, (_, k) => <P.Path key={`v${k}`} d={leaf(x, y, r * 0.6, r * 0.06, k * 60 - 90)} fill="#f3d9a4" />)}
+      {Array.from({ length: 5 }, (_, k) => {
+        const a = rad(k * 72 - 60);
+        return (
+          <P.G key={`s${k}`}>
+            <P.Line x1={x} y1={y} x2={x + Math.cos(a) * r * 0.45} y2={y + Math.sin(a) * r * 0.45} stroke="#9c6b1a" strokeWidth={0.6} />
+            <P.Circle cx={x + Math.cos(a) * r * 0.45} cy={y + Math.sin(a) * r * 0.45} r={r * 0.06} fill="#9c4a1a" />
+          </P.G>
+        );
+      })}
+      <P.Circle cx={x} cy={y} r={r * 0.1} fill="#a9c46c" />
+    </P.G>
+  );
+}
+
+/** Two lilies on a stem with leaves, rising from a bottom corner at (x, y). `sx` -1 mirrors it for the right. */
+function LilySpray({ P, x, y, sx, outline }: { P: Prims; x: number; y: number; sx: 1 | -1; outline: string }) {
+  return (
+    <P.G transform={tf(x, y, sx, 1)}>
+      <P.Path d="M 0 0 Q 10 -26 30 -42" stroke={C.leaf} strokeWidth={1.4} fill="none" />
+      <P.Path d="M 6 -14 Q 4 -36 10 -52" stroke={C.leaf} strokeWidth={1.2} fill="none" />
+      <P.Path d={curvedLeaf([0, 0], [26, -10], [52, -8], 5)} fill={C.leafLight} />
+      <P.Path d={curvedLeaf([2, -2], [-2, -26], [6, -42], 4)} fill={C.leaf} />
+      <Lily P={P} x={30} y={-46} r={15} outline={outline} />
+      <Lily P={P} x={10} y={-58} r={11} outline={outline} />
+    </P.G>
+  );
+}
+
+/** Dove facing right, centred at (x, y), about 60 × s wide. `flip` faces it left. */
+function Dove({ P, x, y, s, flip, outline }: { P: Prims; x: number; y: number; s: number; flip?: boolean; outline: string }) {
+  const style = { fill: "#ffffff", stroke: outline, strokeWidth: 0.9 };
+  return (
+    <P.G transform={tf(x, y, flip ? -s : s, s)}>
+      <P.Path d="M -20 0 L -34 -8 L -31 2 L -34 10 Z" {...style} />
+      <P.Path d="M -22 0 C -10 -10 10 -10 18 -4 C 24 -2 24 4 18 6 C 6 12 -12 10 -22 0 Z" {...style} />
+      <P.Path d="M -8 -4 C -6 -26 8 -36 24 -34 C 13 -26 9 -14 7 -4 Z" {...style} />
+      <P.Path d="M -2 -10 C 2 -20 8 -26 16 -29" stroke={outline} strokeWidth={0.6} fill="none" />
+      <P.Circle cx={20} cy={-7} r={6} {...style} />
+      <P.Path d="M 25.5 -8.5 L 31 -6.2 L 25.5 -4.6 Z" fill="#e8a33d" />
+      <P.Circle cx={21.5} cy={-8.2} r={0.9} fill="#2b2b2b" />
+    </P.G>
+  );
+}
+
+function Rings({ P, x, y, r, color }: { P: Prims; x: number; y: number; r: number; color: string }) {
+  return (
+    <P.G>
+      <P.Circle cx={x - r * 0.55} cy={y} r={r} stroke={color} strokeWidth={r * 0.24} fill="none" />
+      <P.Circle cx={x + r * 0.55} cy={y} r={r} stroke={color} strokeWidth={r * 0.24} fill="none" />
+      <P.Path d={`M ${pt(x + r * 0.55, y - r * 1.5)} L ${pt(x + r * 0.85, y - r * 1.18)} L ${pt(x + r * 0.55, y - r * 0.98)} L ${pt(x + r * 0.25, y - r * 1.18)} Z`} fill="#e7f5ff" stroke={color} strokeWidth={0.5} />
+    </P.G>
+  );
+}
+
+// ─── Muslim: crescent, eight-point stars, lanterns ───────────────────────────
+
+/** Crescent moon of radius r centred at (x, y), opening to the right, tilted by `deg`. */
+function Crescent({ P, x, y, r, deg = -20, fill }: { P: Prims; x: number; y: number; r: number; deg?: number; fill: string }) {
+  const p1 = pt(r * 0.5, -r * 0.866);
+  const p2 = pt(r * 0.5, r * 0.866);
+  const R = (r * 0.901).toFixed(2);
+  return (
+    <P.G transform={tf(x, y, 1, 1, deg)}>
+      <P.Path d={`M ${p1} A ${r} ${r} 0 1 0 ${p2} A ${R} ${R} 0 1 1 ${p1} Z`} fill={fill} />
+    </P.G>
+  );
+}
+
+/** Rub el Hizb style star: two overlapping squares with a ring inside. */
+function OctoStar({ P, x, y, r, fill, hole }: { P: Prims; x: number; y: number; r: number; fill: string; hole: string }) {
+  const sq = (off: number) => Array.from({ length: 4 }, (_, k) => `${k ? "L" : "M"} ${pt(x + Math.cos(rad(off + k * 90)) * r, y + Math.sin(rad(off + k * 90)) * r)}`).join(" ") + " Z";
+  return (
+    <P.G>
+      <P.Path d={sq(0)} fill={fill} />
+      <P.Path d={sq(45)} fill={fill} />
+      <P.Circle cx={x} cy={y} r={r * 0.42} fill={hole} />
+      <P.Circle cx={x} cy={y} r={r * 0.2} fill={fill} />
+    </P.G>
+  );
+}
+
+/** Hanging lantern (fanoos) on a chain from (x, top) down to (x, y), about 44 × s tall below that. */
+function Lantern({ P, x, y, top, s, metal, glow }: { P: Prims; x: number; y: number; top: number; s: number; metal: string; glow: string }) {
+  return (
+    <P.G>
+      <P.Line x1={x} y1={top} x2={x} y2={y - 8 * s} stroke={metal} strokeWidth={0.8} />
+      <P.G transform={tf(x, y, s)}>
+        <P.Circle cx={0} cy={16} r={20} fill={glow} opacity={0.18} />
+        <P.Circle cx={0} cy={-8} r={2.2} fill="none" stroke={metal} strokeWidth={1.1} />
+        <P.Path d="M -3 -6 L 3 -6 L 7 0 L -7 0 Z" fill={metal} />
+        <P.Path d="M -9 1 L 9 1 L 11.5 14 L 9 29 L -9 29 L -11.5 14 Z" fill={metal} />
+        <P.Path d="M -6 4 L -1.5 4 L -1.5 26 L -6 26 L -8 14 Z" fill={glow} />
+        <P.Path d="M 1.5 4 L 6 4 L 8 14 L 6 26 L 1.5 26 Z" fill={glow} />
+        <P.Path d="M -9 29 L 9 29 L 4 35 L -4 35 Z" fill={metal} />
+        <P.Path d={leaf(0, 35, 9, 1.8, 90)} fill={metal} />
+      </P.G>
+    </P.G>
+  );
+}
+
+// ─── Events: bangles, confetti, fairy lights ─────────────────────────────────
+
+const BANGLES = ["#2b8a3e", "#c92a2a", "#e0a526", "#2b8a3e", "#d6336c", "#e0a526", "#2b8a3e", "#c92a2a"];
+
+/** A stack of glass bangles (valayal), tilted by `deg`. */
+function Bangles({ P, x, y, deg }: { P: Prims; x: number; y: number; deg: number }) {
+  return (
+    <P.G transform={tf(x, y, 1, 1, deg)}>
+      {BANGLES.map((c, k) => (
+        <P.G key={k}>
+          <P.Ellipse cx={0} cy={k * 3.6} rx={20} ry={6.5} fill="none" stroke={c} strokeWidth={2.6} />
+          <P.Circle cx={-11} cy={k * 3.6 + 5} r={0.9} fill="#ffffff" opacity={0.7} />
+        </P.G>
+      ))}
+    </P.G>
+  );
+}
+
+function MarigoldSwag({ P, x0, x1, y, sag, count, rope }: { P: Prims; x0: number; x1: number; y: number; sag: number; count: number; rope: string }) {
+  const p0: [number, number] = [x0, y];
+  const p1: [number, number] = [(x0 + x1) / 2, y + sag * 2];
+  const p2: [number, number] = [x1, y];
+  return (
+    <P.G>
+      <P.Path d={`M ${pt(...p0)} Q ${pt(...p1)} ${pt(...p2)}`} stroke={rope} strokeWidth={1} fill="none" />
+      {Array.from({ length: count }, (_, k) => {
+        const { x, y: yy, deg } = onCurve(p0, p1, p2, (k + 0.5) / count);
+        return (
+          <P.G key={k}>
+            {k % 2 === 0 && <P.Path d={leaf(x, yy, 13, 3.4, deg + 90)} fill={C.leaf} />}
+            {k % 3 === 1 ? <Rose P={P} x={x} y={yy} r={5} /> : <Marigold P={P} x={x} y={yy} r={5.6} />}
+          </P.G>
+        );
+      })}
+    </P.G>
+  );
+}
+
+const CONFETTI = ["#e8590c", "#f59f00", "#0ca678", "#1c7ed6", "#d6336c", "#7048e8"];
+
+/** Confetti scattered in a box, the same every time (seeded). */
+function Confetti({ P, x, y, w, h, n, seed }: { P: Prims; x: number; y: number; w: number; h: number; n: number; seed: number }) {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const bits: ReactNode[] = [];
+  for (let k = 0; k < n; k++) {
+    const cx = x + rnd() * w;
+    const cy = y + rnd() * h;
+    const fill = CONFETTI[k % CONFETTI.length];
+    const kind = k % 3;
+    const a = rnd() * 180;
+    if (kind === 0) bits.push(<P.Circle key={k} cx={cx} cy={cy} r={1.6 + rnd() * 1.4} fill={fill} />);
+    else if (kind === 1) bits.push(<P.Line key={k} x1={cx} y1={cy} x2={cx + Math.cos(rad(a)) * 6} y2={cy + Math.sin(rad(a)) * 6} stroke={fill} strokeWidth={2.4} />);
+    else bits.push(<P.Path key={k} d={`M ${pt(cx, cy - 3)} L ${pt(cx + 3, cy + 2.4)} L ${pt(cx - 3, cy + 2.4)} Z`} fill={fill} />);
+  }
+  return <P.G>{bits}</P.G>;
+}
+
+/** A curly ribbon streamer from (x, y) heading right (dir 1) or left (dir -1). */
+function Streamer({ P, x, y, dir, color }: { P: Prims; x: number; y: number; dir: 1 | -1; color: string }) {
+  let d = `M ${pt(x, y)}`;
+  for (let k = 0; k < 4; k++) {
+    const bx = x + dir * (k * 16);
+    d += ` Q ${pt(bx + dir * 4, y + 14 + k * 5)} ${pt(bx + dir * 10, y + 6 + k * 5)} Q ${pt(bx + dir * 14, y - 2 + k * 5)} ${pt(bx + dir * 16, y + 8 + k * 5)}`;
+  }
+  return <P.Path d={d} stroke={color} strokeWidth={1.6} fill="none" />;
+}
+
+function Bulb({ P, x, y, glow }: { P: Prims; x: number; y: number; glow: string }) {
+  return (
+    <P.G>
+      <P.Circle cx={x} cy={y + 4} r={7.5} fill={glow} opacity={0.28} />
+      <P.Rect x={x - 1.6} y={y - 1} width={3.2} height={2.6} fill="#495057" />
+      <P.Ellipse cx={x} cy={y + 4.6} rx={2.8} ry={3.8} fill="#ffb100" />
+      <P.Ellipse cx={x - 0.8} cy={y + 3.6} rx={0.9} ry={1.6} fill="#fff3bf" />
+    </P.G>
+  );
+}
+
+/** Fairy lights draped in swags from x0 to x1. */
+function LightSwags({ P, x0, x1, y, sag, swags, per, wire, glow }: { P: Prims; x0: number; x1: number; y: number; sag: number; swags: number; per: number; wire: string; glow: string }) {
+  const step = (x1 - x0) / swags;
+  const parts: ReactNode[] = [];
+  for (let k = 0; k < swags; k++) {
+    const p0: [number, number] = [x0 + k * step, y];
+    const p1: [number, number] = [x0 + (k + 0.5) * step, y + sag * 2];
+    const p2: [number, number] = [x0 + (k + 1) * step, y];
+    parts.push(<P.Path key={`w${k}`} d={`M ${pt(...p0)} Q ${pt(...p1)} ${pt(...p2)}`} stroke={wire} strokeWidth={0.9} fill="none" />);
+    for (let b = 0; b < per; b++) {
+      const at = onCurve(p0, p1, p2, (b + 0.5) / per);
+      parts.push(<Bulb key={`b${k}-${b}`} P={P} x={at.x} y={at.y} glow={glow} />);
+    }
+  }
+  return <P.G>{parts}</P.G>;
+}
+
+/** Pointed (mihrab) arch outline at the given inset; `spring` is where the sides start to curve. */
+function mihrab(i: number, spring: number, bottom = H - i) {
+  return `M ${pt(i, bottom)} L ${pt(i, i + spring)} C ${pt(i, i + spring * 0.45)} ${pt(W / 2 - 70, i + 40)} ${pt(W / 2, i)} C ${pt(W / 2 + 70, i + 40)} ${pt(W - i, i + spring * 0.45)} ${pt(W - i, i + spring)} L ${pt(W - i, bottom)} Z`;
+}
+
 // ─── Panel and per-theme composition ─────────────────────────────────────────
 
 function Panel({ P, t }: { P: Prims; t: QuoteTheme }) {
@@ -406,6 +802,7 @@ function Panel({ P, t }: { P: Prims; t: QuoteTheme }) {
     const bottom = H - i - 16;
     return <P.Path d={`M ${pt(i, bottom)} L ${pt(i, i + r)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${pt(W - i, i + r)} L ${pt(W - i, bottom)} Z`} fill={color} {...stroke} />;
   }
+  if (shape === "mihrab") return <P.Path d={mihrab(i, 150)} fill={color} {...stroke} />;
   if (shape === "rounded") return <P.Rect x={i} y={i} width={W - 2 * i} height={H - 2 * i} rx={18} fill={color} {...stroke} />;
   return <P.Rect x={i} y={i} width={W - 2 * i} height={H - 2 * i} fill={color} {...stroke} />;
 }
@@ -482,6 +879,122 @@ function Ornament({ P, t }: { P: Prims; t: QuoteTheme }) {
           <Star P={P} x={i + 42} y={H - i - 44} r={4} fill={BUNTING[4]} />
           <Star P={P} x={i + 20} y={H - i - 30} r={3.4} fill={BUNTING[3]} />
         </P.G>
+      );
+    case "gopuram":
+      return (
+        <P.G>
+          <P.Rect x={i + 8} y={i + 8} width={W - 2 * i - 16} height={H - 2 * i - 16} stroke={a} strokeWidth={0.8} fill="none" />
+          <Gopuram P={P} x={W / 2} y={i + 78} s={0.76} />
+          {[i + 30, W - i - 30].map((bx) => (
+            <P.G key={bx}>
+              <P.Line x1={bx} y1={i} x2={bx} y2={i + 26} stroke={C.brassDark} strokeWidth={0.8} />
+              <Bell P={P} x={bx} y={i + 28} s={0.5} body={C.brass} rim={C.brassDark} />
+            </P.G>
+          ))}
+          {[-1, 1].map((d) => <Diya key={d} P={P} x={W / 2 + d * 26 - 6} y={H - i - 16} s={0.85} />)}
+        </P.G>
+      );
+    case "malligai":
+      return (
+        <P.G>
+          <JasmineString P={P} p0={[i + 4, i + 6]} p1={[W / 2, i + 64]} p2={[W - i - 4, i + 6]} n={46} />
+          <JasmineString P={P} p0={[i + 14, i + 8]} p1={[i + 17, i + 120]} p2={[i + 14, i + 230]} n={24} tassel />
+          <JasmineString P={P} p0={[W - i - 14, i + 8]} p1={[W - i - 17, i + 120]} p2={[W - i - 14, i + 230]} n={24} tassel />
+          <P.Line x1={i + 30} y1={H - i - 14} x2={W - i - 30} y2={H - i - 14} stroke={a} strokeWidth={0.8} />
+          <Rose P={P} x={W / 2} y={H - i - 14} r={4.6} />
+        </P.G>
+      );
+    case "kalasam":
+      return (
+        <P.G>
+          <P.Rect x={i + 8} y={i + 8} width={W - 2 * i - 16} height={H - 2 * i - 16} stroke={a} strokeWidth={0.8} fill="none" />
+          <Kalasam P={P} x={W / 2} y={i + 78} s={0.88} />
+          {[-2, -1, 0, 1, 2].map((d) => <Diya key={d} P={P} x={W / 2 + d * 40 - 6} y={H - i - 16} s={0.9} />)}
+        </P.G>
+      );
+    case "mehendi":
+      return (
+        <P.G>
+          <MehendiCorner P={P} x={i + 6} y={i + 6} sx={1} sy={1} s={0.82} color={a} />
+          <MehendiCorner P={P} x={W - i - 6} y={i + 6} sx={-1} sy={1} s={0.82} color={a} />
+          <MehendiCorner P={P} x={i + 6} y={H - i - 6} sx={1} sy={-1} s={0.82} color={a} />
+          <MehendiCorner P={P} x={W - i - 6} y={H - i - 6} sx={-1} sy={-1} s={0.82} color={a} />
+        </P.G>
+      );
+    case "bells":
+      return (
+        <P.G>
+          <P.Rect x={i + 8} y={i + 8} width={W - 2 * i - 16} height={H - 2 * i - 16} stroke={a} strokeWidth={0.7} fill="none" />
+          <Cross P={P} x={W / 2} y={i + 12} h={20} fill={a} />
+          <WeddingBells P={P} x={W / 2} y={i + 42} s={0.62} body={a} rim={C.brassDark} ribbon={c} />
+          <LilySpray P={P} x={i + 12} y={H - i - 10} sx={1} outline={a} />
+          <LilySpray P={P} x={W - i - 12} y={H - i - 10} sx={-1} outline={a} />
+        </P.G>
+      );
+    case "dove":
+      return (
+        <P.G>
+          <Dove P={P} x={W / 2 - 40} y={i + 54} s={0.9} outline={t.accent} />
+          <Dove P={P} x={W / 2 + 40} y={i + 54} s={0.9} flip outline={t.accent} />
+          <Rings P={P} x={W / 2} y={i + 58} r={7} color={a} />
+          <Branch P={P} p0={[W / 2 - 4, H - i - 16]} p1={[W / 2 - 60, H - i - 8]} p2={[W / 2 - 120, H - i - 22]} tones={[c, "#8aa04a", "#6b5a2e"]} count={8} size={18} />
+          <Branch P={P} p0={[W / 2 + 4, H - i - 16]} p1={[W / 2 + 60, H - i - 8]} p2={[W / 2 + 120, H - i - 22]} tones={[c, "#8aa04a", "#6b5a2e"]} count={8} size={18} />
+        </P.G>
+      );
+    case "nikah":
+      return (
+        <P.G>
+          <P.Path d={mihrab(i + 9, 141)} stroke={a} strokeWidth={0.7} fill="none" />
+          <Crescent P={P} x={W / 2 - 3} y={i + 58} r={15} fill={a} />
+          <Star P={P} x={W / 2 + 7} y={i + 53} r={5.2} n={5} fill={a} />
+          {[[1, 1], [-1, 1]].map(([sx]) =>
+            [[0, 0], [1, 0], [0, 1], [2, 0], [1, 1], [0, 2]].map(([gx, gy], k) => (
+              <OctoStar key={`${sx}-${k}`} P={P} x={(sx > 0 ? i + 24 : W - i - 24) + sx * gx * 20} y={H - i - 24 - gy * 20} r={k < 1 ? 8 : 6} fill={a} hole={t.panel.color} />
+            )),
+          )}
+        </P.G>
+      );
+    case "qandeel":
+      return (
+        <P.G>
+          <P.Rect x={i + 8} y={i + 8} width={W - 2 * i - 16} height={H - 2 * i - 16} stroke={a} strokeWidth={0.7} fill="none" />
+          <Lantern P={P} x={i + 22} y={i + 40} top={i} s={0.85} metal={a} glow={c} />
+          <Lantern P={P} x={i + 46} y={i + 74} top={i} s={0.85} metal={a} glow={c} />
+          <Lantern P={P} x={W - i - 22} y={i + 40} top={i} s={0.85} metal={a} glow={c} />
+          <Lantern P={P} x={W - i - 46} y={i + 74} top={i} s={0.85} metal={a} glow={c} />
+          <Crescent P={P} x={W / 2 - 2} y={i + 32} r={11} fill={a} />
+          {[[-34, 22, 3.2], [30, 18, 2.6], [46, 34, 2], [-50, 36, 2.2]].map(([dx, dy, r], k) => <Star key={k} P={P} x={W / 2 + dx} y={i + dy} r={r} fill={a} />)}
+          {Array.from({ length: Math.floor((W - 2 * i - 60) / 26) + 1 }, (_, k) => <OctoStar key={k} P={P} x={i + 30 + k * 26} y={H - i - 18} r={4.6} fill={a} hole={t.panel.color} />)}
+        </P.G>
+      );
+    case "valaikaapu":
+      return (
+        <P.G>
+          <MarigoldSwag P={P} x0={i + 8} x1={W - i - 8} y={i + 8} sag={14} count={19} rope={b} />
+          <Bangles P={P} x={i + 44} y={H - i - 54} deg={-22} />
+          <Bangles P={P} x={W - i - 44} y={H - i - 54} deg={22} />
+        </P.G>
+      );
+    case "confetti":
+      return (
+        <P.G>
+          <Confetti P={P} x={i + 10} y={i + 8} w={W - 2 * i - 20} h={44} n={46} seed={7} />
+          <Streamer P={P} x={i + 10} y={i + 14} dir={1} color={CONFETTI[4]} />
+          <Streamer P={P} x={W - i - 10} y={i + 14} dir={-1} color={CONFETTI[3]} />
+          <Confetti P={P} x={i + 10} y={H - i - 40} w={70} h={30} n={14} seed={11} />
+          <Confetti P={P} x={W - i - 80} y={H - i - 40} w={70} h={30} n={14} seed={23} />
+        </P.G>
+      );
+    case "lights":
+      return (
+        <P.G>
+          <LightSwags P={P} x0={i + 2} x1={W - i - 2} y={i + 2} sag={12} swags={3} per={6} wire={b} glow={a} />
+          {[i + 12, W - i - 12].map((lx) => (
+            <P.G key={lx}>
+              <P.Path d={`M ${pt(lx, i + 2)} Q ${pt(lx + (lx < W / 2 ? 6 : -6), i + 110)} ${pt(lx, i + 220)}`} stroke={b} strokeWidth={0.9} fill="none" />
+              {Array.from({ length: 8 }, (_, k) => <Bulb key={k} P={P} x={lx + (lx < W / 2 ? 3 : -3) * Math.sin((k / 8) * Math.PI)} y={i + 26 + k * 26} glow={a} />)}
+            </P.G>
+          ))}        </P.G>
       );
     case "aperture":
       return (

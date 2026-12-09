@@ -97,12 +97,12 @@ function TermsPage({ doc, t }: { doc: QuoteDoc; t: QuoteTheme }) {
   const chars = doc.terms.reduce((s, x) => s + x.title.length + x.points.join("").length, 0);
   const base = chars > 2600 ? 7.6 : chars > 1900 ? 8.4 : chars > 1300 ? 9.2 : 10;
   // Themes with less room inside the panel get slightly smaller type so the closing note never runs into the artwork.
-  const room = (W - 2 * f.side) * (H - f.top - f.bottom - (t.panel.shape === "arch" ? 14 : 0));
+  const room = (W - 2 * f.side) * (H - f.top - f.bottom - (t.panel.shape === "arch" || t.panel.shape === "mihrab" ? 14 : 0));
   const size = base * Math.min(1, Math.sqrt(room / 272000));
   return (
     <Page size="A4">
       <Backdrop theme={t} />
-      <View style={{ position: "absolute", top: f.top + (t.panel.shape === "arch" ? 14 : 0), left: f.side, right: f.side, bottom: f.bottom }}>
+      <View style={{ position: "absolute", top: f.top + (t.panel.shape === "arch" || t.panel.shape === "mihrab" ? 14 : 0), left: f.side, right: f.side, bottom: f.bottom }}>
         <Text style={{ fontFamily: t.fonts.body, fontWeight: 600, fontSize: 24, color: t.accent, textAlign: "center", letterSpacing: 1.2, marginBottom: 20 }}>Terms &amp; Conditions</Text>
         <View style={{ flexGrow: 1 }}>
           {doc.terms.map((sec, i) => (
