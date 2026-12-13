@@ -154,13 +154,35 @@ export function Delta({ value, invert, className }: { value: number | null | und
   );
 }
 
-const STAT_ICON: Record<string, string> = {
-  brand: "bg-brand-50 text-brand-600",
-  emerald: "bg-emerald-50 text-emerald-600",
-  amber: "bg-amber-50 text-amber-600",
-  sky: "bg-sky-50 text-sky-600",
-  rose: "bg-rose-50 text-rose-600",
+export type ShapeTone = "brand" | "emerald" | "amber" | "sky" | "rose" | "pink" | "ink";
+
+/** [shape fill, glyph colour] at rest, then on hover of the surrounding `group`. */
+const SHAPE_TONE: Record<ShapeTone, { rest: [string, string]; live: [string, string] }> = {
+  brand: { rest: ["bg-brand-100", "text-brand-700"], live: ["group-hover:bg-brand-600", "group-hover:text-white"] },
+  emerald: { rest: ["bg-emerald-100", "text-emerald-700"], live: ["group-hover:bg-emerald-500", "group-hover:text-white"] },
+  amber: { rest: ["bg-amber-100", "text-amber-700"], live: ["group-hover:bg-amber-500", "group-hover:text-white"] },
+  sky: { rest: ["bg-sky-100", "text-sky-700"], live: ["group-hover:bg-sky-500", "group-hover:text-white"] },
+  rose: { rest: ["bg-rose-100", "text-rose-700"], live: ["group-hover:bg-rose-500", "group-hover:text-white"] },
+  pink: { rest: ["bg-pink-100", "text-pink-700"], live: ["group-hover:bg-pink-500", "group-hover:text-white"] },
+  ink: { rest: ["bg-ink-100", "text-ink-700"], live: ["group-hover:bg-ink-900", "group-hover:text-ink-50"] },
 };
+const SHAPE_SIZE = { sm: "h-8 w-8 [&>svg]:h-4 [&>svg]:w-4", md: "h-10 w-10 [&>svg]:h-5 [&>svg]:w-5", lg: "h-12 w-12 [&>svg]:h-6 [&>svg]:w-6" };
+
+/**
+ * Icon on a Material 3 expressive shape (a soft "cookie" square). With
+ * `live`, hovering the nearest `group` ancestor fills the shape with the
+ * tone and gives it a quarter turn, the way M3 cards answer the pointer.
+ * The Teams style draws a plain rounded square instead.
+ */
+export function IconShape({ children, tone = "brand", size = "md", live = true, className }: { children: ReactNode; tone?: ShapeTone; size?: keyof typeof SHAPE_SIZE; live?: boolean; className?: string }) {
+  const t = SHAPE_TONE[tone];
+  return (
+    <span aria-hidden className={clsx("icon-shape", SHAPE_SIZE[size], t.rest[1], live && t.live[1], className)}>
+      <span className={clsx("icon-shape-bg", t.rest[0], live && clsx("is-live", t.live[0]))} />
+      {children}
+    </span>
+  );
+}
 const STAT_LINE: Record<string, string> = { brand: "rgb(var(--brand-600))", emerald: "#10b981", amber: "#f59e0b", sky: "#0ea5e9", rose: "#f43f5e" };
 
 /** KPI tile: value, change vs previous period and a sparkline trend. */
@@ -169,10 +191,10 @@ export function Stat({ label, value, icon, hint, tone = "brand", loading, delta,
   loading?: boolean; delta?: number | null; invertDelta?: boolean; trend?: number[];
 }) {
   return (
-    <div className="card group relative overflow-hidden classic:p-5 classic:transition classic:duration-200 classic:hover:-translate-y-0.5 classic:hover:shadow-raised teams:p-4">
+    <div className="card group relative overflow-hidden classic:p-5 classic:transition classic:duration-200 classic:[transition-timing-function:var(--ease-emph)] classic:hover:-translate-y-0.5 classic:hover:shadow-raised teams:p-4 teams:transition-shadow teams:hover:shadow-raised">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
-          {icon && <span className={clsx("flex h-8 w-8 shrink-0 items-center justify-center classic:rounded-full [&>svg]:h-4 [&>svg]:w-4 teams:rounded-md", STAT_ICON[tone])}>{icon}</span>}
+          {icon && <IconShape tone={tone} size="sm">{icon}</IconShape>}
           <p className="truncate text-[13px] classic:text-ink-500 teams:font-semibold teams:text-ink-600">{label}</p>
         </div>
         {!loading && <Delta value={delta} invert={invertDelta} />}

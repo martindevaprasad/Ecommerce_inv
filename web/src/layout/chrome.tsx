@@ -101,10 +101,11 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
   const navigate = useNavigate();
   const teams = useUiStyle() === "teams";
   const logo = teams ? (
-    <BokehMark size={26} strokeWidth={1.8} className="shrink-0 text-brand-600" />
+    <BokehMark size={26} motion="glow" className="shrink-0 text-brand-600 dark:text-white" />
   ) : (
-    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-ink-50 shadow-[0_6px_14px_-6px_rgb(var(--ink-900)/0.6)]">
-      <BokehMark size={22} strokeWidth={1.9} />
+    // Light theme: white mark on a black disc. Dark theme: no disc, just the glowing white mark.
+    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#12121a] text-white shadow-[0_6px_14px_-6px_rgb(18_18_26/0.6)] dark:bg-transparent dark:shadow-none">
+      <BokehMark size={22} motion="glow" />
     </span>
   );
   return (

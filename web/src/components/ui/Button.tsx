@@ -40,6 +40,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   return (
     <button
       ref={ref}
+      data-ripple
       disabled={disabled || loading}
       className={clsx(
         "tap-target inline-flex shrink-0 select-none items-center whitespace-nowrap classic:rounded-full classic:font-medium classic:transition-all classic:duration-150 classic:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 teams:rounded-md teams:font-semibold teams:transition-colors teams:duration-100",

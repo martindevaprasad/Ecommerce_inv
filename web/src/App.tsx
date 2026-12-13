@@ -3,7 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { ApiError } from "./lib/api";
 import { OrgProvider, useCan, useMe } from "./lib/session";
 import { AppShell, NotFound } from "./layout/AppShell";
-import { Spinner, Toaster } from "./components/ui";
+import { Toaster } from "./components/ui";
 import { PageErrorBoundary } from "./components/ErrorBoundary";
 import type { Permission } from "@shared/permissions";
 import Login from "./pages/Login";
@@ -36,7 +36,7 @@ const MARKETING_PATHS = ["/", "/features", "/weddings", "/shoots", "/about"];
 function FullScreenLoader({ label = "Loading workspace…" }: { label?: string }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 text-ink-500">
-      <BokehMark size={44} strokeWidth={1.6} className="animate-pulse text-brand-600" />
+      <BokehMark size={52} motion="loading" className="text-ink-900" label="Loading" />
       <p className="text-sm">{label}</p>
     </div>
   );
@@ -44,8 +44,8 @@ function FullScreenLoader({ label = "Loading workspace…" }: { label?: string }
 
 function PageLoader() {
   return (
-    <div className="flex h-64 items-center justify-center text-ink-400">
-      <Spinner />
+    <div className="flex h-64 items-center justify-center text-ink-700">
+      <BokehMark size={36} motion="loading" label="Loading" />
     </div>
   );
 }

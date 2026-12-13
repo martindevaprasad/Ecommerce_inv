@@ -7,9 +7,8 @@ import {
   IconArrowRight,
   IconArrowUpRight,
   IconBuildingStore,
-  IconCalendarEvent,
   IconCalendarMonth,
-  IconCalendarPlus,
+  IconCalendarMonthFilled,
   IconCash,
   IconCheck,
   IconChecklist,
@@ -19,7 +18,6 @@ import {
   IconFilter,
   IconMapPin,
   IconPhone,
-  IconPhoto,
   IconReceipt,
   IconTargetArrow,
 } from "@tabler/icons-react";
@@ -31,7 +29,9 @@ import { useCan, useMe, useOrg } from "@/lib/session";
 import { ago, date, money, moneyCompact, relativeDay, time } from "@/lib/format";
 import type { Payment, Task } from "@/lib/types";
 import { ColumnBars, Funnel, PillBars } from "@/components/charts";
-import { Avatar, AvatarStack, Badge, BOOKING_TONE, Card, CardLink, Dot, EmptyState, LogoTile, MobileCard, Progress, PullToRefresh, Skeleton, SkeletonRows, Stat, StatusBadge, TONE_DOT } from "@/components/ui";
+import { HoverFill, IconAutoFocus, IconAutoFocusFilled, IconCamera, IconCameraFilled, IconPhotoEdit, IconPhotoEditFilled, IconPortrait, IconPortraitFilled, IconTripod, IconTripodFilled } from "@/components/studio-icons";
+import type { Icon as NavIcon } from "@/layout/nav";
+import { Avatar, AvatarStack, Badge, BOOKING_TONE, Card, CardLink, Dot, EmptyState, IconShape, LogoTile, MobileCard, Progress, PullToRefresh, Skeleton, SkeletonRows, Stat, StatusBadge, TONE_DOT, type ShapeTone } from "@/components/ui";
 
 interface Kpis {
   // Optional: an API from before trends were added omits them.
@@ -78,12 +78,12 @@ export default function Dashboard() {
       {/* Row 2 — KPIs */}
       {/* Phones: KPI tiles scroll sideways, snapping tile by tile. */}
       <div className="grid grid-cols-1 gap-5 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:gap-3 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 sm:grid-cols-2 xl:grid-cols-4 max-sm:[&>*]:w-[80%] max-sm:[&>*]:shrink-0 max-sm:[&>*]:snap-start">
-        {sales && <Stat loading={!k} label="New enquiries" value={k?.newLeads} delta={k?.deltas?.leads} hint="This month" trend={k?.trends?.leads} icon={<IconTargetArrow />} />}
+        {sales && <Stat loading={!k} label="New enquiries" value={k?.newLeads} delta={k?.deltas?.leads} hint="This month" trend={k?.trends?.leads} icon={<HoverFill outline={IconPortrait} solid={IconPortraitFilled} />} />}
         {finance && <Stat loading={!k} label="Collected" value={moneyCompact(k?.collectedThisMonth)} delta={k?.deltas?.collected} hint="This month" trend={k?.trends?.collected} icon={<IconCash />} tone="emerald" />}
-        <Stat loading={!k} label="Upcoming shoots" value={k?.upcomingShoots} hint="Next 30 days" trend={k?.trends?.shoots} icon={<IconCalendarEvent />} tone="sky" />
-        <Stat loading={!k} label="In post-production" value={k?.inPostProduction} hint={`${k?.galleriesPending ?? 0} galleries pending`} icon={<IconPhoto />} tone="amber" />
-        {!sales && <Stat loading={!k} label="Active bookings" value={k?.activeBookings} hint="Confirmed to review" icon={<IconCalendarMonth />} />}
-        {!finance && sales && <Stat loading={!k} label="Win rate" value={k?.conversionRate != null ? `${k.conversionRate}%` : "—"} hint="Last 90 days" icon={<IconCheck />} tone="emerald" />}
+        <Stat loading={!k} label="Upcoming shoots" value={k?.upcomingShoots} hint="Next 30 days" trend={k?.trends?.shoots} icon={<HoverFill outline={IconCamera} solid={IconCameraFilled} />} tone="sky" />
+        <Stat loading={!k} label="In post-production" value={k?.inPostProduction} hint={`${k?.galleriesPending ?? 0} galleries pending`} icon={<HoverFill outline={IconPhotoEdit} solid={IconPhotoEditFilled} />} tone="amber" />
+        {!sales && <Stat loading={!k} label="Active bookings" value={k?.activeBookings} hint="Confirmed to review" icon={<HoverFill outline={IconTripod} solid={IconTripodFilled} />} />}
+        {!finance && sales && <Stat loading={!k} label="Win rate" value={k?.conversionRate != null ? `${k.conversionRate}%` : "—"} hint="Last 90 days" icon={<HoverFill outline={IconAutoFocus} solid={IconAutoFocusFilled} />} tone="emerald" />}
       </div>
 
       {/* Row 3 — charts */}
@@ -243,10 +243,10 @@ function WelcomeCard({ k, className }: { k?: Kpis; className?: string }) {
   const { data: me } = useMe();
   const can = useCan();
   const tiles = [
-    can("leads.create") && { to: "/leads?new=1", icon: IconTargetArrow, title: "New enquiry", sub: "Capture a lead", tint: "bg-pink-50 text-pink-600" },
-    can("bookings.create") && { to: "/bookings/new", icon: IconCalendarPlus, title: "New booking", sub: "Hold a date", tint: "bg-sky-50 text-sky-600" },
-    { to: "/calendar", icon: IconCalendarMonth, title: "Calendar", sub: `${k?.upcomingShoots ?? "…"} upcoming`, tint: "bg-amber-50 text-amber-600" },
-  ].filter(Boolean) as { to: string; icon: typeof IconTargetArrow; title: string; sub: string; tint: string }[];
+    can("leads.create") && { to: "/leads?new=1", icon: IconPortrait, solid: IconPortraitFilled, title: "New enquiry", sub: "Capture a lead", tone: "pink" },
+    can("bookings.create") && { to: "/bookings/new", icon: IconCamera, solid: IconCameraFilled, title: "New booking", sub: "Hold a date", tone: "sky" },
+    { to: "/calendar", icon: IconCalendarMonth, solid: IconCalendarMonthFilled, title: "Calendar", sub: `${k?.upcomingShoots ?? "…"} upcoming`, tone: "amber" },
+  ].filter(Boolean) as { to: string; icon: NavIcon; solid: NavIcon; title: string; sub: string; tone: ShapeTone }[];
   return (
     <div className={clsx("card flex flex-col p-6 max-md:p-5", className)}>
       <p className="flex items-center gap-2 text-[12.5px] text-ink-500"><Dot className="bg-emerald-500" pulse /> {date(new Date(), "EEEE, d MMMM")}</p>
@@ -256,8 +256,11 @@ function WelcomeCard({ k, className }: { k?: Kpis; className?: string }) {
       <p className="mt-1 text-[13px] text-ink-500">How can we help your studio today?</p>
       <div className="mt-auto grid grid-cols-3 gap-2.5 pt-5 max-md:gap-2">
         {tiles.slice(0, 3).map((t) => (
-          <Link key={t.to} to={t.to} className="group min-w-0 rounded-2xl border border-ink-200/70 bg-surface/80 p-3 transition hover:-translate-y-0.5 hover:shadow-raised max-md:p-2.5">
-            <span className={clsx("flex h-8 w-8 items-center justify-center classic:rounded-full teams:rounded-md", t.tint)}><t.icon size={16} /></span>
+          <Link key={t.to} to={t.to} data-ripple className="card-interactive group min-w-0 rounded-2xl border border-ink-200/70 bg-surface/80 p-3 max-md:p-2.5">
+            <span className="flex items-start justify-between">
+              <IconShape tone={t.tone} size="sm"><HoverFill outline={t.icon} solid={t.solid} /></IconShape>
+              <IconArrowUpRight size={15} className="text-ink-300 opacity-0 transition duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink-600 group-hover:opacity-100 touch:hidden" aria-hidden />
+            </span>
             {/* Phones: let short labels wrap to two lines instead of cutting them off. */}
             <p className="mt-2.5 truncate text-[12.5px] font-semibold text-ink-900 max-md:line-clamp-2 max-md:whitespace-normal max-md:leading-tight">{t.title}</p>
             <p className="truncate text-[11px] text-ink-500 max-md:mt-0.5 max-md:line-clamp-2 max-md:whitespace-normal max-md:leading-snug">{t.sub}</p>
@@ -398,7 +401,7 @@ interface ActivityItem {
   href: string;
   at: string;
 }
-const KIND_ICON = { booking: IconCalendarEvent, lead: IconTargetArrow, payment: IconCash };
+const KIND_ICON = { booking: IconCamera, lead: IconTargetArrow, payment: IconCash };
 const KIND_TONE = { booking: "bg-sky-50 text-sky-600", lead: "bg-pink-50 text-pink-600", payment: "bg-emerald-50 text-emerald-600" };
 
 function ActivityCard({ branchId, className }: { branchId: string | null; className?: string }) {
@@ -448,7 +451,7 @@ function ScheduleCard({ branchId, className }: { branchId: string | null; classN
       {q.isLoading ? (
         <SkeletonRows rows={4} />
       ) : !q.data?.length ? (
-        <EmptyState icon={<IconCalendarEvent />} title="Nothing scheduled" description="Confirmed shoots will appear here." />
+        <EmptyState icon={<IconCamera />} title="Nothing scheduled" description="Confirmed shoots will appear here." />
       ) : (
         <ul>
           {q.data.map((e) => {

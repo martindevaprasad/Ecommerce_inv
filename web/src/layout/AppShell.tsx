@@ -21,7 +21,7 @@ import { useCan, useMe, useOrg } from "@/lib/session";
 import { useUiStyle, useWorkspace } from "@/lib/store";
 import { useDevice } from "@/lib/device";
 import { Avatar, Breadcrumbs, Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui";
-import { NAV, railLabel } from "./nav";
+import { NAV, navIcon, railLabel } from "./nav";
 import { CommandPalette } from "./CommandPalette";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, ThemeToggle, useCrumbs, useGoBack, useLogout, useNavCounts, useRouteMeta, useScrolled } from "./chrome";
 import { BottomTabBar, MobileFab, MobileTopBar } from "./MobileChrome";
@@ -165,37 +165,55 @@ function Sidebar({ collapsed, rail, onToggle, onSearch, solid }: { collapsed: bo
               {g.group && !collapsed && <p className="mb-1.5 px-3 text-[12px] font-medium text-ink-400">{g.group}</p>}
               {g.group && collapsed && <div className="mx-auto mb-2 h-px w-6 bg-ink-200" />}
               <ul className="space-y-0.5">
-                {items.map(({ to, label, short, icon: Icon }) => (
-                  <li key={to}>
-                    <NavLink
-                      to={to}
-                      title={collapsed && !rail ? label : undefined}
-                      className={({ isActive }) =>
-                        clsx(
-                          "group relative flex items-center transition-all",
-                          rail ? "h-[58px] flex-col justify-center gap-1 rounded-2xl px-1 text-[10.5px] font-medium leading-tight active:scale-95" : "h-10 gap-3 rounded-full px-3 text-[13.5px]",
-                          collapsed && !rail && "justify-center px-0",
-                          isActive
-                            ? "bg-surface font-medium text-ink-900 shadow-[0_2px_8px_-2px_rgb(20_18_50/0.12)] dark:bg-white/[0.08]"
-                            : "text-ink-500 hover:bg-surface/60 hover:text-ink-900 dark:hover:bg-white/[0.04]",
-                        )
-                      }
-                    >
-                      {({ isActive }) => (
-                        <>
-                          <Icon size={rail ? 20 : 18} stroke={isActive ? 2 : 1.7} className={isActive ? "text-ink-900" : "text-ink-400 group-hover:text-ink-700"} />
-                          {rail ? <span className="w-full truncate text-center">{railLabel({ label, short })}</span> : !collapsed && <span className="flex-1">{label}</span>}
-                          {!!counts[to] &&
-                            (collapsed ? (
-                              <span className={clsx("absolute h-2 w-2 rounded-full bg-ink-900", rail ? "right-4 top-2.5" : "right-2 top-2")} />
-                            ) : (
-                              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink-900 px-1.5 text-[10.5px] font-semibold text-ink-50">{counts[to]}</span>
-                            ))}
-                        </>
-                      )}
-                    </NavLink>
-                  </li>
-                ))}
+                {items.map((item) => {
+                  const { to, label, short } = item;
+                  return (
+                    <li key={to}>
+                      <NavLink
+                        to={to}
+                        title={collapsed && !rail ? label : undefined}
+                        // Rail: the ripple belongs to the indicator pill, not the whole cell.
+                        data-ripple={rail ? undefined : ""}
+                        className={({ isActive }) =>
+                          clsx(
+                            "group relative flex items-center transition-colors duration-200",
+                            rail ? "h-[60px] flex-col justify-center gap-1 px-1 text-[11px] leading-tight" : "h-10 gap-3 rounded-full px-3 text-[13.5px]",
+                            collapsed && !rail && "justify-center px-0",
+                            // Expanded / collapsed sidebar: the whole row is the indicator.
+                            !rail && (isActive ? "font-semibold text-brand-700" : "text-ink-500 hover:bg-ink-900/[0.05] hover:text-ink-900 dark:hover:bg-white/[0.06]"),
+                            rail && (isActive ? "font-semibold text-brand-700" : "font-medium text-ink-500 hover:text-ink-900"),
+                          )
+                        }
+                      >
+                        {({ isActive }) => {
+                          const { Icon, stroke } = navIcon(item, isActive);
+                          const icon = <Icon size={rail ? 20 : 18} stroke={stroke} className={clsx("nav-icon relative", isActive ? "is-active text-brand-700" : "text-ink-400 group-hover:text-ink-700")} />;
+                          return (
+                            <>
+                              {/* Material active indicator: a tinted pill that grows out from the icon. */}
+                              {!rail && isActive && <span aria-hidden className="absolute inset-0 nav-indicator animate-indicator-in" />}
+                              {rail ? (
+                                <span data-ripple className={clsx("relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200", !isActive && "group-hover:bg-ink-900/[0.06] dark:group-hover:bg-white/[0.08]")}>
+                                  {isActive && <span aria-hidden className="absolute inset-0 nav-indicator animate-indicator-in" />}
+                                  {icon}
+                                </span>
+                              ) : (
+                                icon
+                              )}
+                              {rail ? <span className="w-full truncate text-center">{railLabel({ label, short })}</span> : !collapsed && <span className="relative flex-1">{label}</span>}
+                              {!!counts[to] &&
+                                (collapsed ? (
+                                  <span className={clsx("absolute h-2 w-2 rounded-full bg-ink-900", rail ? "right-4 top-2.5" : "right-2 top-2")} />
+                                ) : (
+                                  <span className="relative flex h-5 min-w-[20px] items-center justify-center rounded-full bg-ink-900 px-1.5 text-[10.5px] font-semibold text-ink-50">{counts[to]}</span>
+                                ))}
+                            </>
+                          );
+                        }}
+                      </NavLink>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );
@@ -322,7 +340,7 @@ function Topbar({ onSearch }: { onSearch: () => void }) {
           <Menu
             align="right"
             trigger={() => (
-              <button className="tap-target flex h-10 items-center gap-1.5 rounded-full bg-ink-900 pl-3 pr-4 text-[13px] font-medium text-ink-50 shadow-[0_8px_18px_-8px_rgb(var(--ink-900)/0.6)] transition hover:bg-ink-800 active:scale-[0.97]">
+              <button data-ripple className="tap-target flex h-10 items-center gap-1.5 rounded-full bg-ink-900 pl-3 pr-4 text-[13px] font-medium text-ink-50 shadow-[0_8px_18px_-8px_rgb(var(--ink-900)/0.6)] transition hover:bg-ink-800 active:scale-[0.97]">
                 <IconPlus size={16} stroke={2.25} />
                 <span className="hidden sm:inline">Create</span>
               </button>

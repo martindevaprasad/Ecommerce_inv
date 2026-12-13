@@ -22,7 +22,7 @@ import { ROLE_LABEL, type Role } from "@shared/permissions";
 import { useCan, useMe, useOrg } from "@/lib/session";
 import { useWorkspace } from "@/lib/store";
 import { ActionSheet, Avatar, BottomSheet, ListGroup, ListIcon, ListItem, type SheetAction } from "@/components/ui";
-import { NAV, type NavItem } from "./nav";
+import { NAV, navIcon, type NavItem } from "./nav";
 import { InterfaceStylePicker } from "./InterfaceStyle";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, useGoBack, useLogout, useNavCounts, useRouteMeta, useScrolled } from "./chrome";
 
@@ -106,8 +106,10 @@ export function BottomTabBar() {
   useEffect(() => setMoreOpen(false), [pathname]);
 
   const cell = (active: boolean) =>
-    clsx("chrome relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors active:opacity-70", active ? "classic:text-ink-900 teams:font-semibold teams:text-brand-700" : "classic:text-ink-400 teams:text-ink-600");
-  const pill = (active: boolean) => clsx("flex h-7 w-14 items-center justify-center rounded-full transition-colors", active && "classic:bg-ink-900/[0.07] classic:dark:bg-white/10 teams:text-brand-600");
+    clsx("chrome group relative flex h-full w-full flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium transition-colors teams:active:opacity-70", active ? "font-semibold classic:text-brand-700 teams:text-brand-700" : "classic:text-ink-500 teams:text-ink-600");
+  // Material active indicator: tinted pill behind a solid icon. The ripple lives on the pill.
+  const pill = (active: boolean) => clsx("relative flex h-7 w-14 items-center justify-center rounded-full transition-colors", active ? "classic:text-brand-700 teams:text-brand-600 teams:dark:text-brand-700" : "classic:group-active:bg-ink-900/[0.06]");
+  const indicator = (active: boolean) => active && <span aria-hidden className="absolute inset-0 nav-indicator animate-indicator-in teams:hidden" />;
   const badge = (n: number) =>
     !!n && <span className="absolute left-1/2 top-1 ml-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-rose-500 px-1 text-[9.5px] font-bold text-white ring-2 ring-surface">{n > 9 ? "9+" : n}</span>;
 
@@ -115,26 +117,31 @@ export function BottomTabBar() {
     <>
       <nav aria-label="Primary" className="classic:glass-blur fixed inset-x-0 bottom-0 z-nav classic:!rounded-none classic:!border-x-0 classic:!border-b-0 classic:border-t-ink-200/70 pb-safe px-safe classic:dark:border-t-white/[0.06] teams:border-t teams:border-ink-200 teams:bg-surface">
         <ul className="grid h-[58px]" style={{ gridTemplateColumns: `repeat(${tabs.length + (more.length ? 1 : 0)}, minmax(0, 1fr))` }}>
-          {tabs.map(({ to, label, icon: Icon }) => (
-            <li key={to}>
-              <NavLink to={to} className={({ isActive }) => cell(isActive)}>
-                {({ isActive }) => (
+          {tabs.map((item) => (
+            <li key={item.to}>
+              <NavLink to={item.to} className={({ isActive }) => cell(isActive)}>
+                {({ isActive }) => {
+                  const { Icon, stroke } = navIcon(item, isActive);
+                  return (
                   <>
-                    <span className={pill(isActive)}>
-                      <Icon size={22} stroke={isActive ? 2.1 : 1.7} />
+                    <span data-ripple className={pill(isActive)}>
+                      {indicator(isActive)}
+                      <Icon size={22} stroke={stroke} className={clsx("nav-icon relative", isActive && "is-active")} />
                     </span>
-                    <span className="max-w-full truncate px-0.5">{label}</span>
-                    {badge(counts[to] ?? 0)}
+                    <span className="max-w-full truncate px-0.5">{item.label}</span>
+                    {badge(counts[item.to] ?? 0)}
                   </>
-                )}
+                  );
+                }}
               </NavLink>
             </li>
           ))}
           {!!more.length && (
             <li>
               <button onClick={() => setMoreOpen(true)} className={cell(moreActive || moreOpen)} aria-haspopup="dialog" aria-expanded={moreOpen} aria-current={moreActive ? "page" : undefined}>
-                <span className={pill(moreActive)}>
-                  <IconDots size={22} stroke={moreActive ? 2.1 : 1.7} />
+                <span data-ripple className={pill(moreActive)}>
+                  {indicator(moreActive)}
+                  <IconDots size={22} stroke={moreActive ? 2.1 : 1.7} className="relative" />
                 </span>
                 More
                 {badge(moreCount)}
@@ -246,6 +253,7 @@ export function MobileFab() {
     <>
       {action && (
         <button
+          data-ripple
           onClick={action.onClick}
           aria-label={action.label}
           className="chrome fixed bottom-[calc(var(--tabbar-h,0px)+16px)] right-[max(16px,env(safe-area-inset-right))] z-fab flex h-14 w-14 animate-slide-up items-center justify-center classic:rounded-[20px] classic:bg-ink-900 classic:text-ink-50 classic:shadow-[0_12px_28px_-10px_rgb(var(--ink-900)/0.7)] transition classic:active:scale-95 teams:rounded-full teams:bg-brand-600 teams:text-white teams:shadow-pop teams:active:bg-brand-700"

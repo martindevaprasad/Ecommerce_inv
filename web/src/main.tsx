@@ -5,7 +5,10 @@ import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
 import { ApiError } from "./lib/api";
 import { DeviceProvider } from "./lib/device";
+import { installRipple } from "./lib/ripple";
 import "./index.css";
+
+installRipple();
 
 const queryClient = new QueryClient({
   defaultOptions: {

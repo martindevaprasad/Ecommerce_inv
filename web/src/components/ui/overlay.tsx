@@ -354,6 +354,7 @@ export function MenuItem({ children, onClick, active, icon, danger, shortcut }: 
   return (
     <button
       onClick={onClick}
+      data-ripple
       className={clsx(
         "group flex w-full items-center gap-2.5 classic:rounded-xl px-2.5 classic:py-2 text-left classic:text-[13px] transition max-md:min-h-[50px] max-md:gap-3.5 max-md:px-3 max-md:text-[15px] teams:rounded teams:py-1.5 teams:text-[14px]",
         danger ? "text-rose-600 hover:bg-rose-50 active:bg-rose-50" : "text-ink-700 hover:bg-ink-100 hover:text-ink-900 active:bg-ink-100",

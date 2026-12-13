@@ -157,9 +157,10 @@ export function MobileCard({ leading, title, subtitle, aside, children, to, onCl
       {chevron && <IconChevronRight size={17} className="mt-0.5 shrink-0 self-center text-ink-300" aria-hidden />}
     </div>
   );
-  const cls = clsx(!inset && "card block classic:!rounded-[20px] p-4 teams:!rounded-xl", (to || onClick) && "pressable block w-full text-left", className);
-  if (to) return <Link to={to} className={cls}>{body}</Link>;
-  if (onClick) return <button type="button" onClick={onClick} className={cls}>{body}</button>;
+  // Standalone cards get the full hover/press treatment; rows inside a list keep the quieter pressed state.
+  const cls = clsx(!inset && "card block classic:!rounded-[20px] p-4 teams:!rounded-xl", (to || onClick) && clsx("group block w-full text-left", inset ? "pressable" : "card-interactive"), className);
+  if (to) return <Link to={to} data-ripple className={cls}>{body}</Link>;
+  if (onClick) return <button type="button" data-ripple onClick={onClick} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;
 }
 

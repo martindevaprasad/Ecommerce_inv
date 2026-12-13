@@ -193,7 +193,7 @@ export default function CustomerDetail() {
             !galleries.length ? <div className="card"><EmptyState icon={<IconPhoto />} title="No galleries yet" /></div> : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {galleries.map((g) => (
-                  <Link key={g.id} to={`/galleries/${g.id}`} className="card group overflow-hidden">
+                  <Link key={g.id} to={`/galleries/${g.id}`} className="card card-interactive group overflow-hidden">
                     <div className="aspect-[3/2] overflow-hidden bg-ink-100">{g.coverUrl && <img src={g.coverUrl} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" />}</div>
                     <div className="flex items-center justify-between p-3">
                       <div className="min-w-0"><p className="truncate text-sm font-medium">{g.title}</p><p className="text-xs text-ink-500">{g._count.assets} photos</p></div>

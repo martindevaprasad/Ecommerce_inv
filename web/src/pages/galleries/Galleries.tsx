@@ -42,7 +42,7 @@ export default function Galleries() {
         <>
         <div className="grid gap-5 max-md:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {paging.pageRows.map((g) => (
-            <Link key={g.id} to={`/galleries/${g.id}`} className="card group overflow-hidden transition hover:shadow-pop active:scale-[0.99]">
+            <Link key={g.id} to={`/galleries/${g.id}`} className="card card-interactive group overflow-hidden">
               <div className="relative aspect-[3/2] overflow-hidden bg-ink-100">
                 {g.coverUrl && <img src={g.coverUrl} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
                 <div className="absolute left-3 top-3"><StatusBadge status={g.status} /></div>

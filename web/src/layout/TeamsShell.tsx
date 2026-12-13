@@ -20,7 +20,7 @@ import { useCan, useMe, useOrg } from "@/lib/session";
 import { useWorkspace } from "@/lib/store";
 import { useDevice } from "@/lib/device";
 import { Avatar, Breadcrumbs, Menu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui";
-import { NAV, railLabel } from "./nav";
+import { NAV, navIcon, railLabel } from "./nav";
 import { CommandPalette } from "./CommandPalette";
 import { BranchPicker, iconBtn, Notifications, OrgSwitcher, ThemeToggle, useCrumbs, useGoBack, useLogout, useNavCounts, useRouteMeta } from "./chrome";
 import { usePageTransition, useScrollRestoration } from "./shellHooks";
@@ -216,7 +216,9 @@ function Sidebar({ collapsed, rail, onToggle }: { collapsed: boolean; rail?: boo
             <div key={g.group || "main"}>
               {g.group && !collapsed && <p className="mb-1 px-3 text-[12px] font-semibold text-ink-500">{g.group}</p>}
               <ul className={rail ? undefined : "space-y-0.5"}>
-                {items.map(({ to, label, short, icon: Icon }) => (
+                {items.map((item) => {
+                  const { to, label, short } = item;
+                  return (
                   <li key={to}>
                     <NavLink
                       to={to}
@@ -233,9 +235,11 @@ function Sidebar({ collapsed, rail, onToggle }: { collapsed: boolean; rail?: boo
                         )
                       }
                     >
-                      {({ isActive }) => (
+                      {({ isActive }) => {
+                        const { Icon, stroke } = navIcon(item, isActive);
+                        return (
                         <>
-                          <Icon size={rail ? 22 : 18} stroke={isActive ? 2 : 1.6} className={isActive ? "text-brand-600" : "text-ink-500 group-hover:text-brand-600"} />
+                          <Icon size={rail ? 22 : 18} stroke={stroke} className={clsx("nav-icon", isActive ? "is-active text-brand-600 dark:text-brand-700" : "text-ink-500 group-hover:-translate-y-px group-hover:text-brand-600")} />
                           {rail ? <span className="w-full truncate text-center">{railLabel({ label, short })}</span> : <span className="flex-1 truncate">{label}</span>}
                           {!!counts[to] &&
                             (rail ? (
@@ -244,10 +248,12 @@ function Sidebar({ collapsed, rail, onToggle }: { collapsed: boolean; rail?: boo
                               <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-600 px-1.5 text-[11px] font-semibold text-white">{counts[to]}</span>
                             ))}
                         </>
-                      )}
+                        );
+                      }}
                     </NavLink>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           );

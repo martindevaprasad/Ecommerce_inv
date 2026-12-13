@@ -113,6 +113,17 @@ The app has two looks. **Classic** is the default: soft glass cards, pill contro
 - An organization's `brandColor` applies to both styles (`lib/theme.ts`).
 - Logo and product strings: `src/components/Logo.tsx` (`BokehMark`, `BokehLogo`, `PRODUCT_NAME`, `TAGLINE`).
 
+## Interactions (Material 3 style)
+
+A light layer of Material 3 feedback on top of either interface style:
+
+- **Navigation**: the selected item gets a tinted pill (the "active indicator") that grows out from the icon, a solid icon and a coloured label. Give a `NavItem` an `activeIcon` (a Tabler `…Filled` icon) to show the solid version; without one the outline icon is drawn with a heavier stroke. Use `navIcon(item, isActive)` from `layout/nav.ts`.
+- **`card-interactive`**: add it to a clickable card (with `group`). Hover lifts the card, strengthens its shadow and border and adds a faint brand state layer; pressing settles it. Teams: border and shadow only.
+- **`IconShape`**: `<IconShape tone="sky" size="sm"><IconCalendar /></IconShape>` puts an icon on a soft "cookie" shape. Inside a `group`, hovering fills the shape with the tone and turns it a quarter. Pass `live={false}` for a static one. Teams draws a rounded square.
+- **`data-ripple`**: any element with this attribute gets a press ripple (`lib/ripple.ts`, one listener for the app). `Button`, `MenuItem`, `ListItem`, clickable `MobileCard`s and the navigation already have it. No ripple in the Teams style or with reduced motion.
+
+Keep it to things people click: don't put `card-interactive` or a live `IconShape` on cards that do nothing on click, apart from the KPI `Stat` tiles.
+
 ## Public site
 
 The pages shown before sign-in live in `src/marketing` and load as one lazy chunk together with GSAP and anime.js: `/`, `/features`, `/weddings`, `/shoots`, `/about`. Copy is in `marketing/content.ts`. The photo frames are drawn placeholders; pass `src` to `<Frame>` to show a real photograph.

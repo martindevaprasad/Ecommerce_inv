@@ -54,6 +54,8 @@ export default {
         "push-in": { from: { opacity: 0, transform: "translateX(24px)" }, to: { opacity: 1, transform: "none" } },
         shimmer: { "100%": { transform: "translateX(100%)" } },
         "pulse-dot": { "0%,100%": { opacity: 1 }, "50%": { opacity: 0.35 } },
+        // Material 3 navigation indicator: grows out sideways from the icon.
+        "indicator-in": { from: { opacity: 0, transform: "scaleX(.35)" }, to: { opacity: 1, transform: "none" } },
       },
       animation: {
         "fade-in": "fade-in .15s ease-out",
@@ -64,6 +66,7 @@ export default {
         "push-in": "push-in .24s cubic-bezier(.2,.8,.2,1)",
         shimmer: "shimmer 1.4s infinite",
         "pulse-dot": "pulse-dot 2s ease-in-out infinite",
+        "indicator-in": "indicator-in .32s cubic-bezier(.2,0,0,1)",
       },
     },
   },

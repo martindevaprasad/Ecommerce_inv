@@ -41,8 +41,8 @@ export default function Login() {
       <div className="flex flex-col px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:px-12">
         <div className="flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center gap-2.5" aria-label={`${PRODUCT_NAME} home`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gradient-to-br from-violet-500 to-violet-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)]">
-              <BokehMark size={21} strokeWidth={1.9} />
+            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#12121a] text-white/90 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]">
+              <BokehMark size={22} motion="glow" />
             </span>
             <span className="font-display text-lg font-bold text-ink-900">{PRODUCT_NAME}</span>
           </Link>

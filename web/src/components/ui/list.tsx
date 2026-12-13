@@ -36,8 +36,8 @@ export function ListItem({ to, onClick, leading, title, subtitle, trailing, chev
     </>
   );
   const cls = clsx("flex min-h-[52px] w-full items-center gap-3.5 px-4 py-2.5 text-left", interactive && "transition-colors active:bg-ink-100 hover:bg-ink-50", active && "classic:bg-brand-50/60 teams:bg-brand-50", className);
-  if (to) return <Link to={to} className={cls} aria-current={ariaCurrent ? "page" : undefined}>{body}</Link>;
-  if (onClick) return <button type="button" onClick={onClick} className={cls}>{body}</button>;
+  if (to) return <Link to={to} data-ripple className={cls} aria-current={ariaCurrent ? "page" : undefined}>{body}</Link>;
+  if (onClick) return <button type="button" data-ripple onClick={onClick} className={cls}>{body}</button>;
   return <div className={cls}>{body}</div>;
 }
 

@@ -51,6 +51,10 @@
     --r-xl: 0.75rem;
     --r-2xl: 1rem;
     --r-3xl: 1.5rem;
+
+    /* Material 3 motion + the "cookie" shape behind icons (IconShape). */
+    --ease-emph: cubic-bezier(0.2, 0, 0, 1);
+    --shape-cookie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M98.2 50L98.4 54.2L98.8 58.6L99.4 63.2L99.9 68.2L100 73.3L99.5 78.6L98.1 83.7L95.8 88.4L92.5 92.5L88.4 95.8L83.7 98.1L78.6 99.5L73.3 100L68.2 99.9L63.2 99.4L58.6 98.8L54.2 98.4L50 98.2L45.8 98.4L41.4 98.8L36.8 99.4L31.8 99.9L26.7 100L21.4 99.5L16.3 98.1L11.6 95.8L7.5 92.5L4.2 88.4L1.9 83.7L0.5 78.6L0 73.3L0.1 68.2L0.6 63.2L1.2 58.6L1.6 54.2L1.8 50L1.6 45.8L1.2 41.4L0.6 36.8L0.1 31.8L0 26.7L0.5 21.4L1.9 16.3L4.2 11.6L7.5 7.5L11.6 4.2L16.3 1.9L21.4 0.5L26.7 0L31.8 0.1L36.8 0.6L41.4 1.2L45.8 1.6L50 1.8L54.2 1.6L58.6 1.2L63.2 0.6L68.2 0.1L73.3 0L78.6 0.5L83.7 1.9L88.4 4.2L92.5 7.5L95.8 11.6L98.1 16.3L99.5 21.4L100 26.7L99.9 31.8L99.4 36.8L98.8 41.4L98.4 45.8Z'/%3E%3C/svg%3E");
     color-scheme: light;
   }
 
@@ -289,6 +293,199 @@
   .text-gradient {
     @apply bg-gradient-to-br from-ink-900 to-ink-500 bg-clip-text text-transparent;
   }
+
+  /* ─── Material-style interaction layer ───────────────────────────────
+     Borrowed from Material 3, kept quiet: state layers on hover / press,
+     an expressive shape behind icons, and a press ripple (classic only,
+     see lib/ripple.ts). Easing = M3 "emphasized". */
+
+  /* Clickable card: lifts, picks up a faint brand tint and a stronger
+     shadow on hover; settles on press. */
+  :where(.card-interactive) {
+    position: relative;
+    isolation: isolate;
+  }
+  .card-interactive {
+    transition:
+      transform 220ms var(--ease-emph),
+      box-shadow 220ms var(--ease-emph),
+      border-color 220ms var(--ease-emph);
+  }
+  /* State layer: brand-tinted overlay, 0 → 5% (hover) → 9% (pressed). */
+  .card-interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: rgb(var(--brand-600));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms var(--ease-emph);
+  }
+  @media (hover: hover) {
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-raised);
+      border-color: rgb(var(--brand-300) / 0.55);
+    }
+    .card-interactive:hover::after {
+      opacity: 0.05;
+    }
+  }
+  .card-interactive:active {
+    transform: translateY(0) scale(0.99);
+  }
+  .card-interactive:active::after {
+    opacity: 0.09;
+  }
+
+  /* Navigation active indicator (sidebar, rail, phone tab bar). Saturated
+     brand pill; the icon and label on it share one bright brand tint.
+     Hovering the selected item morphs the pill from round to a sharper
+     rounded square (M3 Expressive shape morph). */
+  .nav-indicator {
+    border-radius: 9999px;
+    background-color: rgb(var(--brand-200) / 0.85);
+    box-shadow: inset 0 0 0 1px rgb(var(--brand-300) / 0.4);
+    transition: border-radius 380ms var(--ease-emph);
+  }
+  .dark .nav-indicator {
+    background-color: rgb(var(--brand-300) / 0.85);
+    box-shadow: none;
+  }
+  @media (hover: hover) {
+    .group:hover .nav-indicator {
+      border-radius: 10px;
+    }
+  }
+
+  /* Navigation icons get one stroke level heavier on hover (unselected
+     1.7 → 2.2, selected 2.1 → 2.6). Solid icons have no stroke, so they get
+     a same-colour outline instead, which makes the glyph a step bolder. */
+  .nav-icon {
+    stroke-width: 1.7;
+    transition: stroke-width 220ms var(--ease-emph), color 200ms var(--ease-emph), transform 200ms var(--ease-emph);
+  }
+  .nav-icon.is-active {
+    stroke-width: 2.1;
+  }
+  /* Tabler filled icons */
+  .nav-icon[stroke="none"] {
+    stroke: currentColor;
+    stroke-width: 0;
+    stroke-linejoin: round;
+  }
+  /* Studio solid icons: thicken the kept (white) shapes inside the mask. */
+  .nav-icon.studio-solid mask [fill="#fff"] {
+    stroke: #fff;
+    stroke-width: 0;
+    stroke-linejoin: round;
+    transition: stroke-width 220ms var(--ease-emph);
+  }
+  @media (hover: hover) {
+    .group:hover .nav-icon {
+      stroke-width: 2.2;
+    }
+    .group:hover .nav-icon.is-active {
+      stroke-width: 2.6;
+    }
+    .group:hover .nav-icon[stroke="none"] {
+      stroke-width: 1;
+    }
+    .group:hover .nav-icon.studio-solid mask [fill="#fff"] {
+      stroke-width: 1;
+    }
+  }
+
+  /* Icon on an expressive shape (IconShape in components/ui). The shape is a
+     masked layer so it can turn and recolour without moving the glyph. */
+  .icon-shape {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    transition: color 220ms var(--ease-emph);
+  }
+  .icon-shape > svg {
+    position: relative;
+  }
+  .icon-shape-bg {
+    position: absolute;
+    inset: 0;
+    -webkit-mask: var(--shape-cookie) center / 100% 100% no-repeat;
+    mask: var(--shape-cookie) center / 100% 100% no-repeat;
+    transition:
+      transform 420ms var(--ease-emph),
+      background-color 220ms var(--ease-emph);
+  }
+  @media (hover: hover) {
+    .group:hover .icon-shape-bg.is-live {
+      transform: rotate(90deg);
+    }
+  }
+  .group:active .icon-shape-bg.is-live {
+    transform: rotate(90deg) scale(0.92);
+  }
+
+  /* Bokeh mark (components/Logo.tsx). Per-part --o (resting brightness)
+     and --i (0 = trail … 3 = head) stagger the light from left to right. */
+  .bokeh-glow .bokeh-part {
+    opacity: var(--o, 1);
+    animation: bokeh-beam 3.2s ease-in-out calc(var(--i, 0) * 0.28s) infinite both;
+  }
+  .bokeh-loading .bokeh-part {
+    opacity: 0.15;
+    animation: bokeh-beam-deep 1.3s var(--ease-emph) calc(var(--i, 0) * 0.16s) infinite both;
+  }
+  /* Dark mode: the white mark glows like a light and breathes with the beam. */
+  .dark :is(.bokeh-glow, .bokeh-loading) {
+    animation: bokeh-halo 3.2s ease-in-out infinite;
+  }
+  .dark .bokeh-loading {
+    animation-duration: 1.3s;
+  }
+  @keyframes bokeh-beam {
+    0%, 100% { opacity: var(--o, 1); }
+    45% { opacity: 1; }
+    70% { opacity: calc(var(--o, 1) * 0.6); }
+  }
+  @keyframes bokeh-beam-deep {
+    0%, 100% { opacity: 0.15; }
+    40% { opacity: 1; }
+  }
+  @keyframes bokeh-halo {
+    0%, 100% { filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.25)); }
+    50% { filter: drop-shadow(0 0 4px rgb(255 255 255 / 0.7)) drop-shadow(0 0 10px rgb(255 255 255 / 0.25)); }
+  }
+
+  /* Press ripple (lib/ripple.ts adds the layer on pointer-down). */
+  :where([data-ripple]) {
+    position: relative;
+  }
+  .ripple-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .ripple-layer > span {
+    position: absolute;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.12;
+    transform: scale(0);
+    animation: ripple-grow 450ms var(--ease-emph) forwards;
+    transition: opacity 300ms linear;
+  }
+  .ripple-layer.is-out > span {
+    opacity: 0;
+  }
+  @keyframes ripple-grow {
+    to { transform: scale(1); }
+  }
 }
 
 /* ─── Dark-mode compatibility for fixed palette tints ──────────────────────
@@ -502,6 +699,27 @@
   html[data-ui="teams"] .pressable:active {
     transform: none;
     background-color: rgb(var(--ink-100));
+  }
+  /* Fluent: no lift and no tint, just the stronger border and elevation;
+     icon shapes are plain rounded squares that recolour without turning. */
+  html[data-ui="teams"] .card-interactive:hover {
+    transform: none;
+    border-color: rgb(var(--ink-300));
+  }
+  html[data-ui="teams"] .card-interactive::after {
+    content: none;
+  }
+  html[data-ui="teams"] .card-interactive:active {
+    transform: none;
+    background-color: rgb(var(--ink-50));
+  }
+  html[data-ui="teams"] .icon-shape-bg {
+    -webkit-mask: none;
+    mask: none;
+    border-radius: var(--r-md);
+  }
+  html[data-ui="teams"] .group .icon-shape-bg.is-live {
+    transform: none;
   }
   html[data-ui="teams"] .text-gradient {
     @apply from-brand-700 to-brand-500;
