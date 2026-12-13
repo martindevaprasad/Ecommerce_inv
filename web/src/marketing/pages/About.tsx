@@ -46,7 +46,7 @@ export default function About() {
 
       <section className="mx-auto max-w-[1040px] px-5 py-24 sm:px-8 sm:py-36">
         <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
-          <div data-mark className="mx-auto text-[#7c3aed] will-change-transform"><BokehMark size={150} strokeWidth={0.9} /></div>
+          <div data-mark className="mx-auto text-[#7c3aed] will-change-transform"><BokehMark size={150} motion="glow" /></div>
           <p data-focus className="font-display text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-[44px]">
             A studio has its own background noise: follow-ups, crew sheets, proofs, balances. {PRODUCT_NAME} holds all of it softly out of focus, <span className="mk-serif font-normal text-[#7c3aed]">so the work in front of you stays sharp.</span>
           </p>

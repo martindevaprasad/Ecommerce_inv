@@ -48,14 +48,14 @@ export default function Features() {
         <BokehField count={14} seed={7} />
       </PageHero>
 
-      <nav aria-label="Features" className="sticky top-0 z-30 border-b border-black/[0.06] bg-[#f5f4f8]/90 backdrop-blur">
+      <nav aria-label="Features" className="sticky top-16 z-30 border-b border-[var(--md-outline-variant)] bg-[color-mix(in_srgb,var(--md-surface)_88%,transparent)] backdrop-blur">
         <div className="mx-auto flex max-w-[1180px] gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
-          {FEATURES.map((f) => <a key={f.id} href={`#${f.id}`} className="shrink-0 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-[14px] font-medium hover:bg-white">{f.eyebrow}</a>)}
+          {FEATURES.map((f) => <a key={f.id} href={`#${f.id}`} className="md-chip md-state shrink-0">{f.eyebrow}</a>)}
         </div>
       </nav>
 
       {FEATURES.map((f, i) => (
-        <section key={f.id} id={f.id} className={clsx("scroll-mt-16", i % 2 && "bg-white/60")}>
+        <section key={f.id} id={f.id} className={clsx("scroll-mt-32", i % 2 && "bg-white/60")}>
           <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
             <div data-reveal className={clsx(i % 2 && "lg:order-2")}>
               <Eyebrow>{f.eyebrow}</Eyebrow>
