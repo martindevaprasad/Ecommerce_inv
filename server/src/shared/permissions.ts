@@ -31,6 +31,7 @@ export const PERMISSIONS = [
   "media.publish",
   "tasks.read",
   "tasks.manage",
+  "meetings.manage",
   "branches.read",
   "branches.manage",
   "users.read",
@@ -80,14 +81,14 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   SALES_MANAGER: [
     "dashboard.view", "customers.read", "customers.create", "customers.update",
     "leads.read", "leads.create", "leads.update", "leads.assign", "leads.convert", "leads.delete",
-    "quotations.read", "quotations.manage",
+    "quotations.read", "quotations.manage", "meetings.manage",
     "bookings.read", "bookings.create", "bookings.update", "catalog.read",
     "finance.read", "tasks.read", "tasks.manage", "branches.read", "users.read", "reports.view", "data.import",
   ],
   SALES_EXECUTIVE: [
     "dashboard.view", "customers.read", "customers.create", "customers.update",
     "leads.read", "leads.create", "leads.update", "leads.convert",
-    "quotations.read", "quotations.manage",
+    "quotations.read", "quotations.manage", "meetings.manage",
     "bookings.read", "bookings.create", "catalog.read", "tasks.read", "tasks.manage", "branches.read",
   ],
   PHOTOGRAPHER: ["dashboard.view", "bookings.read", "media.read", "media.upload", "tasks.read", "tasks.manage", "branches.read"],
@@ -97,7 +98,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     "quotations.read", "payments.record", "payments.refund", "tasks.read", "branches.read", "reports.view",
   ],
   COORDINATOR: [
-    "dashboard.view", "customers.read", "bookings.read", "bookings.update", "catalog.read",
+    "dashboard.view", "customers.read", "bookings.read", "bookings.update", "catalog.read", "meetings.manage",
     "media.read", "tasks.read", "tasks.manage", "branches.read", "users.read",
   ],
   FREELANCER: ["bookings.read", "media.read", "media.upload", "tasks.read", "tasks.manage"],

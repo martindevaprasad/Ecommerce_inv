@@ -9,7 +9,7 @@
  *   1. what the studio saved in the app
  *   2. the server's environment variables (see config.ts) — a deployment-wide default
  */
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { isIP } from "node:net";
 import { config } from "../config.js";
 import { prisma } from "../db.js";
@@ -79,6 +79,26 @@ export function unseal<T>(sealed: string): T | null {
     return JSON.parse(Buffer.concat([decipher.update(Buffer.from(body, "base64")), decipher.final()]).toString("utf8")) as T;
   } catch {
     return null; // wrong key or damaged data
+  }
+}
+
+/** Tamper-proof token (e.g. OAuth state): base64url JSON + HMAC with the settings key. */
+export function signToken(value: object, ttlSeconds: number): string {
+  const body = Buffer.from(JSON.stringify({ ...value, exp: Date.now() + ttlSeconds * 1000 })).toString("base64url");
+  return `${body}.${createHmac("sha256", key).update(body).digest("base64url")}`;
+}
+
+export function verifyToken<T>(token: string): T | null {
+  const [body, mac] = token.split(".");
+  if (!body || !mac) return null;
+  const expected = createHmac("sha256", key).update(body).digest();
+  const given = Buffer.from(mac, "base64url");
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as T & { exp: number };
+    return data.exp > Date.now() ? data : null;
+  } catch {
+    return null;
   }
 }
 

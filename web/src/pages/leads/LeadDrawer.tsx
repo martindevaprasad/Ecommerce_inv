@@ -26,6 +26,7 @@ import { useMembers } from "@/lib/queries";
 import { ago, date, dateTime, money } from "@/lib/format";
 import type { Customer, Lead } from "@/lib/types";
 import { RecordMenu } from "@/components/RecordMenu";
+import { MeetingsPanel } from "@/components/MeetingsPanel";
 import { Avatar, BookingStatusBadge, Button, Drawer, Input, KeyValue, LeadStatusBadge, Select, SkeletonRows, Textarea } from "@/components/ui";
 
 interface LeadDetail extends Lead {
@@ -154,6 +155,8 @@ export function LeadDrawer({ id, onClose, onConvert, onLost }: { id: string | nu
           )}
 
           {lead.notes && <p className="rounded-lg bg-ink-50 p-3 text-sm text-ink-700">{lead.notes}</p>}
+
+          <MeetingsPanel leadId={lead.id} defaultTitle={`${lead.eventType} consultation — ${lead.name}`} />
 
           {/* Activity logger */}
           {can("leads.update") && (

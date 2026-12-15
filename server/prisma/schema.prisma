@@ -49,47 +49,49 @@ model Session {
 // ─── Tenancy ─────────────────────────────────────────────────────────────────
 
 model Organization {
-  id             String          @id @default(cuid())
-  name           String
-  slug           String          @unique
-  businessType   String
-  email          String?
-  phone          String?
-  country        String          @default("India")
-  currency       String          @default("INR")
-  timezone       String          @default("Asia/Kolkata")
-  plan           String          @default("TRIAL")
-  brandColor     String          @default("#6d28d9")
+  id                 String               @id @default(cuid())
+  name               String
+  slug               String               @unique
+  businessType       String
+  email              String?
+  phone              String?
+  country            String               @default("India")
+  currency           String               @default("INR")
+  timezone           String               @default("Asia/Kolkata")
+  plan               String               @default("TRIAL")
+  brandColor         String               @default("#6d28d9")
   // Comma-separated onboarding steps already completed.
-  onboarding     String          @default("")
+  onboarding         String               @default("")
   // Printed on quotations, invoices and receipts.
-  address        String?
-  gstin          String?
-  bankDetails    String?
+  address            String?
+  gstin              String?
+  bankDetails        String?
   // Quotation defaults: theme key, heading line and terms (JSON, see shared/documents.ts).
-  quoteTheme     String          @default("sage")
-  quoteHeading   String?
-  quoteTerms     String?
+  quoteTheme         String               @default("sage")
+  quoteHeading       String?
+  quoteTerms         String?
   // Which client messages are sent, per event and channel (JSON).
-  notifySettings String          @default("{}")
-  createdAt      DateTime        @default(now())
-  outbox         OutboxMessage[]
-  integrations   IntegrationSetting[]
-  branches       Branch[]
-  memberships    Membership[]
-  customers      Customer[]
-  leads          Lead[]
-  services       Service[]
-  packages       Package[]
-  bookings       Booking[]
-  invoices       Invoice[]
-  payments       Payment[]
-  expenses       Expense[]
-  tasks          Task[]
-  galleries      Gallery[]
-  resources      Resource[]
-  quotations     Quotation[]
-  auditLogs      AuditLog[]
+  notifySettings     String               @default("{}")
+  createdAt          DateTime             @default(now())
+  outbox             OutboxMessage[]
+  integrations       IntegrationSetting[]
+  meetingConnections MeetingConnection[]
+  meetings           Meeting[]
+  branches           Branch[]
+  memberships        Membership[]
+  customers          Customer[]
+  leads              Lead[]
+  services           Service[]
+  packages           Package[]
+  bookings           Booking[]
+  invoices           Invoice[]
+  payments           Payment[]
+  expenses           Expense[]
+  tasks              Task[]
+  galleries          Gallery[]
+  resources          Resource[]
+  quotations         Quotation[]
+  auditLogs          AuditLog[]
 }
 
 model Branch {
@@ -215,6 +217,8 @@ model Lead {
   activities LeadActivity[]
   quotations Quotation[]
 
+  meetings Meeting[]
+
   @@index([organizationId, status])
   @@index([organizationId, branchId])
 }
@@ -315,6 +319,7 @@ model Booking {
   galleries    Gallery[]
   quotations   Quotation[]
   history      BookingHistory[]
+  meetings     Meeting[]
 
   @@unique([organizationId, number])
   @@index([organizationId, status])
@@ -640,4 +645,54 @@ model IntegrationSetting {
   updatedAt      DateTime     @updatedAt
 
   @@unique([organizationId, kind])
+}
+
+// Video-meeting providers (Google Meet, Zoom…) connected in Settings → Integrations.
+// One connection per studio per provider. `data` is AES-256-GCM sealed JSON
+// holding OAuth tokens or pasted API credentials; it never reaches the browser.
+model MeetingConnection {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  provider       String // google_meet | zoom
+  accountEmail   String?
+  data           String
+  status         String       @default("ACTIVE") // ACTIVE | NEEDS_REAUTH
+  lastError      String?
+  connectedBy    String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([organizationId, provider])
+}
+
+// An online meeting created through a provider, linked to an enquiry or a booking.
+model Meeting {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchId       String?
+  provider       String
+  externalId     String
+  joinUrl        String
+  // Zoom's host link starts the meeting as the host: staff only, never sent to clients.
+  hostUrl        String?
+  passcode       String?
+  title          String
+  agenda         String?
+  startsAt       DateTime
+  endsAt         DateTime
+  status         String       @default("SCHEDULED") // SCHEDULED | STARTED | ENDED | CANCELLED
+  leadId         String?
+  lead           Lead?        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  bookingId      String?
+  booking        Booking?     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  createdByName  String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([organizationId, startsAt])
+  @@index([provider, externalId])
+  @@index([leadId])
+  @@index([bookingId])
 }

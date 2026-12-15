@@ -10,6 +10,7 @@ import { Badge, Button, Card, Field, Input, PageHeader, Pagination, SkeletonRows
 import { InterfaceStylePicker } from "@/layout/InterfaceStyle";
 import { DocumentsCard, JobsCard, MessageLogCard, NotificationsCard } from "./settings/SettingsPanels";
 import { IntegrationsCard } from "./settings/IntegrationsCard";
+import { MeetingsCard } from "./settings/MeetingsCard";
 
 const COLORS = ["#7c3aed", "#5b5fc7", "#2563eb", "#0891b2", "#059669", "#d97706", "#e11d48", "#18181b"];
 
@@ -46,6 +47,7 @@ export default function Settings() {
 
         {admin && <DocumentsCard />}
         {admin && <IntegrationsCard />}
+        {admin && <MeetingsCard />}
         {admin && <NotificationsCard />}
         {admin && <JobsCard />}
         {admin && <MessageLogCard />}

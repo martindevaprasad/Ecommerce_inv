@@ -291,12 +291,60 @@ A five-minute schedule means a message can wait up to five minutes before it is 
 
 ---
 
+## 5. Online meetings (Google Meet and Zoom)
+
+Staff schedule a video call from an enquiry (the lead drawer) or a booking (the customer card). The app creates the meeting at the provider, saves the join link, adds it to the Calendar, and sends it to the client by email and WhatsApp. A reminder goes out about an hour before.
+
+### How it works
+
+- **Providers are plug-ins.** Each one is a file in `server/src/services/meetings/` implementing `MeetingProvider` (create, update, delete, refresh, optional webhooks) and is listed in `index.ts`. The Settings card draws its form and setup steps from the provider's manifest, so adding Microsoft Teams means one new server file and no web changes.
+- **One connection per studio per provider** (`MeetingConnection`). Tokens and keys are sealed with the same AES-256-GCM key as the other integrations and never reach the browser.
+- **Tokens refresh on demand**, just before a call to the provider, so nothing has to stay in memory between requests (this matters on Vercel). If the provider refuses the connection (password changed, access revoked), it is marked *Reconnect needed* and Settings says so.
+- **Who can do what:** owners and admins connect providers. Owners, admins, branch managers, sales and coordinators can schedule (`meetings.manage`). Anyone who can see the enquiry or booking can see its meetings and join links. Zoom's *Start as host* link is shown only to people who can schedule.
+- The meeting is created at the provider first and saved here only if that worked. If saving here then fails, the provider meeting is deleted again.
+
+### Google Meet (OAuth: each studio signs in with Google)
+
+Set up once per deployment:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Google Calendar API**.
+2. Under **APIs & Services → OAuth consent screen**, choose *External*, then add the scopes `openid`, `email` and `https://www.googleapis.com/auth/calendar.events`.
+3. Under **Credentials → Create credentials → OAuth client ID → Web application**, add this authorised redirect URI:
+   `<APP_URL>/api/v1/meetings/oauth/google_meet/callback`
+   For local development that is `http://localhost:5173/api/v1/meetings/oauth/google_meet/callback`.
+4. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `APP_URL` (the public address, e.g. `https://app.yourdomain.in`) on the server.
+5. While the app is in *Testing* mode, only test users listed on the consent screen (at most 100) can connect. `calendar.events` is a sensitive scope, so before other studios can use it, submit the app for Google's verification, which takes a few days to a few weeks.
+
+Each studio then opens **Settings → Online meetings → Google Meet → Connect** and signs in. Meetings go on that account's primary calendar with a Meet link. Google does not email guests itself (`sendUpdates=none`); the studio's own messages do that.
+
+### Zoom (Server-to-Server OAuth: each studio pastes its own app keys)
+
+Nothing to set up on the server. Each studio:
+
+1. Signs in at [marketplace.zoom.us](https://marketplace.zoom.us/) with the Zoom account that should host the meetings, then goes to **Develop → Build App → Server-to-Server OAuth App**.
+2. Adds the scopes `meeting:write:meeting:admin`, `meeting:update:meeting:admin`, `meeting:delete:meeting:admin` and `user:read:user:admin`, then activates the app.
+3. Pastes the **Account ID**, **Client ID** and **Client Secret** into **Settings → Online meetings → Zoom**. The app checks them with Zoom before saving.
+4. Optional, for two-way sync: under **Feature → Event Subscriptions**, copies the *Secret Token* into the form and saves. Then pastes the webhook address that Settings shows (`<APP_URL>/api/v1/webhooks/zoom/<id>`) and subscribes to *Meeting started, ended, updated* and *deleted*. Zoom validates the address when it is saved. After that, changes made in Zoom show up in the app.
+
+### WhatsApp templates
+
+Online meetings add three messages to **Settings → Client notifications**, each with its own template to approve in Meta (`meeting_invite`, `meeting_reminder`, `meeting_cancelled`). Their variables are listed there. Email works without templates.
+
+### Not built yet
+
+- Microsoft Teams (Graph `onlineMeetings`): add `services/meetings/teams.ts`.
+- Google push notifications (Calendar `watch` channels) so changes made in Google Calendar sync back. Zoom already syncs through its webhook.
+- Per-staff connections, so each photographer hosts from their own account.
+
+---
+
 ## Checklist
 
 - [ ] `SETTINGS_ENCRYPTION_KEY` set on the server and a copy kept safe
 - [ ] Bucket created, connected in Settings, CORS policy added, *Test connection* passes, one real photo uploaded and downloaded
 - [ ] Sending domain verified, email connected in Settings, test email received (not in spam)
 - [ ] Meta business verified, number added, WhatsApp connected in Settings with a permanent token, `hello_world` test received
-- [ ] Seven templates approved; names match **Settings → Client notifications**
+- [ ] Seven templates approved (ten with online meetings); names match **Settings → Client notifications**
 - [ ] On Vercel: `CRON_SECRET` set and a scheduler calling `/api/v1/jobs/cron`
+- [ ] Online meetings: `APP_URL` set; for Google Meet, `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` set and the consent screen verified; a test meeting created from an enquiry
 - [ ] Studio address, GSTIN, payment details and standard terms filled in under **Settings → Quotations, invoices & receipts**

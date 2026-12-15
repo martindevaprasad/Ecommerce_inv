@@ -95,6 +95,35 @@ export const JOBS: Job[] = [
     },
   },
   {
+    name: "meetings.reminder",
+    description: "Send the join link to clients about an hour before each online meeting",
+    everyMinutes: 10,
+    async run() {
+      const now = Date.now();
+      const meetings = await prisma.meeting.findMany({
+        // Skip meetings booked at short notice: the client just got the invite.
+        where: { status: "SCHEDULED", startsAt: { gte: new Date(now), lte: new Date(now + 75 * 60_000) }, createdAt: { lte: new Date(now - 2 * 3600_000) } },
+        include: {
+          organization: { select: { timezone: true } },
+          lead: { select: { name: true, email: true, phone: true } },
+          booking: { select: { customer: { select: { name: true, email: true, phone: true } } } },
+        },
+        take: 200,
+      });
+      let reminders = 0;
+      for (const m of meetings) {
+        const client = m.lead ?? m.booking?.customer;
+        if (!client) continue;
+        reminders += await queueMessage(prisma, m.organizationId, "meeting.reminder", client, [client.name, m.title, fmtDateTime(m.startsAt, m.organization.timezone), m.joinUrl], {
+          entity: "Meeting",
+          entityId: m.id,
+          once: true,
+        });
+      }
+      return { meetings: meetings.length, reminders };
+    },
+  },
+  {
     name: "leads.followup",
     description: "Open a call task for every enquiry whose follow-up date has passed",
     everyMinutes: 60,

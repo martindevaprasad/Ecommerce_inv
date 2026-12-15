@@ -28,6 +28,7 @@ import { toast } from "@/lib/store";
 import { date, dateTime, money, relativeDay, time } from "@/lib/format";
 import { Avatar, Badge, BookingStatusBadge, Button, Card, EmptyState, ErrorState, KeyValue, Menu, MenuItem, Modal, Progress, Select, SkeletonRows, StatusBadge, StickyActionBar, Textarea } from "@/components/ui";
 import { ArchivedNote, RecordMenu } from "@/components/RecordMenu";
+import { MeetingsPanel } from "@/components/MeetingsPanel";
 import { RecordPaymentModal, type PayableInvoice } from "../finance/RecordPaymentModal";
 import { RaiseInvoiceModal, runDownload } from "../finance/FinanceModals";
 
@@ -314,6 +315,7 @@ export default function BookingDetail() {
               {b.customer.phone && <a href={`tel:${b.customer.phone}`} className="flex-1"><Button size="sm" className="w-full justify-center" icon={<IconPhone size={15} />}>Call</Button></a>}
               {digits && <a href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer" className="flex-1"><Button size="sm" className="w-full justify-center" icon={<IconBrandWhatsapp size={15} />}>WhatsApp</Button></a>}
             </div>
+            <MeetingsPanel bookingId={b.id} defaultTitle={`${b.title} — planning call`} className="mt-5 border-t border-ink-100 pt-4" />
           </Card>
 
           {b.totalAmount != null && (

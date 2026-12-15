@@ -52,6 +52,9 @@ const COPY: Record<NotifyEvent, (p: string[], studio: string) => { subject: stri
   "event.reminder": (p, s) => ({ subject: `Reminder: ${p[1]} tomorrow`, body: `A reminder that ${p[1]} is on ${p[2]}${p[3] ? ` at ${p[3]}` : ""}. Our team will arrive ahead of time.\n\nSee you there — ${s}` }),
   "gallery.proofing": (p, s) => ({ subject: `Your photos are ready for selection — ${p[1]}`, body: `Your photos from "${p[1]}" are ready. Please share your selections with us so we can start the final edit.\n\n— ${s}` }),
   "gallery.published": (p, s) => ({ subject: `Your final gallery is ready — ${p[1]}`, body: `Your final gallery "${p[1]}" has been delivered. Thank you for choosing ${s}.` }),
+  "meeting.scheduled": (p, s) => ({ subject: `Online meeting: ${p[1]} — ${p[2]}`, body: `${s} has scheduled an online meeting with you: "${p[1]}" on ${p[2]}.\n\nJoin here: ${p[3]}\n\nReply to this message if the time does not suit you.` }),
+  "meeting.reminder": (p, s) => ({ subject: `Starting soon: ${p[1]}`, body: `A reminder that "${p[1]}" starts at ${p[2]}.\n\nJoin here: ${p[3]}\n\n— ${s}` }),
+  "meeting.cancelled": (p, s) => ({ subject: `Meeting cancelled — ${p[1]}`, body: `The online meeting "${p[1]}" on ${p[2]} has been cancelled. We will be in touch to find another time.\n\n— ${s}` }),
   "invoice.overdue": (p, s) => ({ subject: `Payment reminder — invoice ${p[1]}`, body: `This is a gentle reminder that ${p[2]} is due on invoice ${p[1]} (due date ${p[3]}).\n\nPlease ignore this message if you have already paid. — ${s}` }),
 };
 

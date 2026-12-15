@@ -249,6 +249,9 @@ export const NOTIFY_EVENTS = {
   "gallery.proofing": { label: "Photos ready for selection", template: "gallery_selection", params: ["client name", "gallery title", "studio name"] },
   "gallery.published": { label: "Final gallery delivered", template: "gallery_delivered", params: ["client name", "gallery title", "studio name"] },
   "invoice.overdue": { label: "Balance reminder", template: "payment_reminder", params: ["client name", "invoice number", "balance due", "due date"] },
+  "meeting.scheduled": { label: "Online meeting invite", template: "meeting_invite", params: ["client name", "meeting title", "date and time", "join link", "studio name"] },
+  "meeting.reminder": { label: "Online meeting reminder (1 hour before)", template: "meeting_reminder", params: ["client name", "meeting title", "date and time", "join link"] },
+  "meeting.cancelled": { label: "Online meeting cancelled", template: "meeting_cancelled", params: ["client name", "meeting title", "date and time", "studio name"] },
 } as const;
 export type NotifyEvent = keyof typeof NOTIFY_EVENTS;
 export const NOTIFY_EVENT_KEYS = Object.keys(NOTIFY_EVENTS) as NotifyEvent[];

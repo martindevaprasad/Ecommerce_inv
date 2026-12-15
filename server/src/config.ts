@@ -49,6 +49,23 @@ export const config = {
     templatePrefix: process.env.WHATSAPP_TEMPLATE_PREFIX ?? "",
   },
 
+  /**
+   * Public address of this app, used to build OAuth redirect and webhook URLs.
+   * Defaults to WEB_ORIGIN (the API is served under /api on the same host).
+   */
+  appUrl: (env("APP_URL") ?? env("WEB_ORIGIN") ?? "http://localhost:5173").replace(/\/+$/, ""),
+
+  /**
+   * Video meetings. Google Meet needs one OAuth client for the whole deployment
+   * (Google Cloud → APIs & Services → Credentials); each studio then signs in
+   * with its own Google account. Zoom needs nothing here: each studio pastes its
+   * own Server-to-Server OAuth app credentials. See docs/INTEGRATIONS.md.
+   */
+  meetings: {
+    googleClientId: env("GOOGLE_CLIENT_ID"),
+    googleClientSecret: env("GOOGLE_CLIENT_SECRET"),
+  },
+
   jobs: {
     /** The long-running server runs jobs on a timer; serverless deployments call /jobs/cron instead. */
     inProcess: process.env.JOBS_IN_PROCESS !== "false" && !process.env.VERCEL,
