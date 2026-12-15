@@ -66,16 +66,16 @@ export function MobileTopBar({ onSearch }: { onSearch: () => void }) {
         <div
           aria-hidden={!showTitle}
           className={clsx(
-            "pointer-events-none truncate text-center font-sans text-[16px] font-semibold tracking-normal text-ink-900 transition-opacity duration-200",
-            // With a back button the title takes the space between it and the icons, so the two
-            // can never overlap; root pages centre it on the screen.
-            back ? "min-w-0 flex-1" : "absolute left-1/2 max-w-[44%] -translate-x-1/2",
+            "pointer-events-none min-w-0 flex-1 truncate font-sans text-[16px] font-semibold tracking-normal text-ink-900 transition-opacity duration-200",
+            // The title always takes only the space left between the leading control and the
+            // trailing ones (branch, search, alerts), so it truncates instead of running under them.
+            back ? "text-center" : "text-left",
             showTitle ? "opacity-100" : "opacity-0",
           )}
         >
           {title}
         </div>
-        <div className={clsx("flex shrink-0 items-center classic:gap-2 teams:gap-0.5", !back && "ml-auto")}>
+        <div className="flex shrink-0 items-center classic:gap-2 teams:gap-0.5">
           {!back && <BranchPicker />}
           <button onClick={onSearch} className={iconBtn} aria-label="Search">
             <IconSearch size={18} />

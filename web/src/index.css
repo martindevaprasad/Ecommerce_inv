@@ -429,7 +429,7 @@
     transform: rotate(90deg) scale(0.92);
   }
 
-  /* Bokeh mark (components/Logo.tsx). Per-part --o (resting brightness)
+  /* Kromac mark (components/Logo.tsx). Per-part --o (resting brightness)
      and --i (0 = trail … 3 = head) stagger the light from left to right. */
   .bokeh-glow .bokeh-part {
     opacity: var(--o, 1);

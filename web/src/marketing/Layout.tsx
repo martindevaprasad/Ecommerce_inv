@@ -16,7 +16,7 @@ import "./site.css";
 gsap.registerPlugin(ScrollTrigger);
 
 type SiteTheme = "dark" | "light";
-const THEME_KEY = "bokeh-site-theme";
+const THEME_KEY = "kromac-site-theme";
 const readTheme = (): SiteTheme => (typeof localStorage !== "undefined" && localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark");
 
 /**

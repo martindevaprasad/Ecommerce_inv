@@ -40,7 +40,7 @@ export default function About() {
 
   return (
     <div ref={root}>
-      <PageHero eyebrow="The studio" title="Named after" accent="the beautiful blur." body="Bokeh is the soft, out-of-focus light behind a sharp subject. It is what makes a portrait feel like a portrait.">
+      <PageHero eyebrow="The studio" title="Named after" accent="colour." body="Kromac takes its name from chroma, the colour that gives a photograph its life. We build it so studios keep their attention on the pictures, not the paperwork.">
         <BokehField count={18} seed={13} />
       </PageHero>
 

@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import clsx from "clsx";
 
-export const PRODUCT_NAME = "Bokeh";
+export const PRODUCT_NAME = "Kromac";
 export const TAGLINE = "Your studio, in sharp focus.";
 
 /**
- * The Bokeh mark: a disc moving to the right, leaving a trail of thinner
+ * The Kromac mark: a disc moving to the right, leaving a trail of thinner
  * slices behind it. Based on the Material Symbols "motion_mode" glyph
  * (Apache 2.0), split into its four parts (trail → head) so each can light
  * up on its own. 48-unit grid.

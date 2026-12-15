@@ -122,10 +122,10 @@ export const ROLES = [
 ];
 
 export const FAQ = [
-  { q: "Who is Bokeh for?", a: "Photography studios that shoot weddings and other sessions and have outgrown spreadsheets and chat threads: solo photographers with an assistant, and multi-branch studios with sales, crew, editors and an accountant." },
+  { q: "Who is Kromac for?", a: "Photography studios that shoot weddings and other sessions and have outgrown spreadsheets and chat threads: solo photographers with an assistant, and multi-branch studios with sales, crew, editors and an accountant." },
   { q: "Does it handle weddings with several functions?", a: "Yes. A single booking holds every event, such as haldi, mehndi, sangeet, the wedding and the reception, each with its own date, venue, timings and crew." },
   { q: "Can my photographers use it on their phones?", a: "Yes. The app adapts to phones and tablets with a tab bar, bottom sheets and large touch targets, and it can be added to the home screen." },
   { q: "Can I limit what each person sees?", a: "Yes. Access is role-based. A photographer sees assigned shoots without prices, a branch manager sees one branch, and the accountant sees the finance screens." },
-  { q: "Does Bokeh store my photographs?", a: "Not yet. Galleries track proofing, selections and delivery status for each booking. Photo storage is planned." },
-  { q: "How do I start?", a: "Sign in with your studio account. If your account has no workspace yet, Bokeh takes you through setting one up." },
+  { q: "Does Kromac store my photographs?", a: "Not yet. Galleries track proofing, selections and delivery status for each booking. Photo storage is planned." },
+  { q: "How do I start?", a: "Sign in with your studio account. If your account has no workspace yet, Kromac takes you through setting one up." },
 ];

@@ -142,7 +142,7 @@ export function OrgSwitcher({ collapsed }: { collapsed: boolean }) {
             <MenuItem
               key={m.id}
               active={m.organization.id === organization.id}
-              icon={<span className="flex h-6 w-6 items-center justify-center classic:rounded-full text-[10px] font-bold text-white teams:rounded" style={{ background: m.organization.brandColor }}>{m.organization.name[0]}</span>}
+              icon={<span className="flex aspect-square h-6 w-6 shrink-0 items-center justify-center classic:rounded-full text-[10px] font-bold text-white teams:rounded" style={{ background: m.organization.brandColor }}>{m.organization.name[0]}</span>}
               onClick={() => {
                 close();
                 if (m.organization.id !== organization.id) {

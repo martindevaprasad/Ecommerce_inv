@@ -54,7 +54,7 @@ export default function Weddings() {
 
   return (
     <div ref={root}>
-      <PageHero eyebrow="Weddings" title="One wedding." accent="Eight frames." body="Follow a single booking from the first message to the final payment, and see what Bokeh is doing for you at every stage.">
+      <PageHero eyebrow="Weddings" title="One wedding." accent="Eight frames." body="Follow a single booking from the first message to the final payment, and see what Kromac is doing for you at every stage.">
         <BokehField count={16} seed={5} />
       </PageHero>
 

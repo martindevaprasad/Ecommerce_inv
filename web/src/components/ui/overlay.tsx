@@ -361,7 +361,7 @@ export function MenuItem({ children, onClick, active, icon, danger, shortcut }: 
         active && "bg-brand-50 font-medium text-brand-700 hover:bg-brand-50",
       )}
     >
-      {icon && <span className={clsx("flex w-4 justify-center max-md:w-5", danger ? "text-rose-500" : "text-ink-400 group-hover:text-ink-600")}>{icon}</span>}
+      {icon && <span className={clsx("flex min-w-4 shrink-0 justify-center max-md:min-w-5", danger ? "text-rose-500" : "text-ink-400 group-hover:text-ink-600")}>{icon}</span>}
       <span className="min-w-0 flex-1">{children}</span>
       {shortcut && <span className="kbd max-md:hidden">{shortcut}</span>}
       {active && <IconCheck size={15} className="text-brand-600" />}

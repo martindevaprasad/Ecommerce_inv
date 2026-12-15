@@ -1,6 +1,6 @@
 /**
  * Product screens for the marketing site: a faithful, illustrative copy of the
- * Bokeh app (sidebar, top bar and the main views), drawn at a fixed design size
+ * Kromac app (sidebar, top bar and the main views), drawn at a fixed design size
  * and scaled to fit, so it reads the same on a phone as on a desktop.
  *
  * Always dark (it sits inside the camera-body hero and viewfinder), and kept off

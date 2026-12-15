@@ -134,7 +134,7 @@ export default function Onboarding() {
               </Field>
               <Field label="Workspace URL" required className="sm:col-span-2" error={slugCheck.data?.available === false ? "That URL is taken" : undefined} hint={slugCheck.data?.available ? "Available ✓" : undefined}>
                 <div className="flex items-center overflow-hidden bg-surface classic:rounded-lg classic:border classic:border-ink-200 classic:focus-within:border-brand-500 classic:focus-within:ring-4 classic:focus-within:ring-brand-500/10 teams:rounded-md teams:border teams:border-ink-300 teams:focus-within:border-b-2 teams:focus-within:border-b-brand-600">
-                  <span className="border-r border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-500">app.bokeh.studio/o/</span>
+                  <span className="border-r border-ink-200 bg-ink-50 px-3 py-2 text-sm text-ink-500">app.kromac.studio/o/</span>
                   <input className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label="Workspace URL" value={d.slug} onChange={(e) => (setSlugTouched(true), set({ slug: slugify(e.target.value) }))} />
                 </div>
               </Field>
